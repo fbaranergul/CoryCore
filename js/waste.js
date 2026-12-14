@@ -153,6 +153,33 @@
     renderWizard();
   }
 
+  /**
+   * Haritadaki bir istasyondan "QR ile Bağlan" tıklandığında o istasyonu seçili açar
+   */
+  function openModalWithStation(stationId) {
+    const stations = getAccessibleStations();
+    const chosen = stations.find((s) => s.id === stationId);
+    if (!chosen) {
+      openModal();
+      return;
+    }
+    if (chosen.locked) {
+      CoryCore.toast('Derin su istasyonu için onaylı Pro Dalgıç lisansı gerekir.', 'warning');
+      return;
+    }
+
+    wizard = createInitialWizardState();
+    wizard.station = chosen;
+    wizard.step = 2;
+
+    const backdrop = qs('waste-modal-backdrop');
+    if (!backdrop) return;
+    backdrop.classList.remove('is-hidden');
+    document.body.style.overflow = 'hidden';
+    renderWizard();
+    CoryCore.toast(`${chosen.name} QR bağlandı!`, 'success');
+  }
+
   function closeModal() {
     const backdrop = qs('waste-modal-backdrop');
     if (backdrop) backdrop.classList.add('is-hidden');
@@ -716,6 +743,7 @@
     AI_SAMPLES,
     calculateScientificScore,
     openModal,
+    openModalWithStation,
     closeModal,
     renderCollectionGrid,
     init

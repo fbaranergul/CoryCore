@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Leaflet.js Harita & Heatmap Kütüphanesi -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+
   <!-- Tasarım Sistemi ve Ana Stiller -->
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
@@ -169,30 +172,57 @@
         </button>
       </section>
 
-      <!-- SEKME 2: HARİTALAR (Adım 3 Yer Tutucu — Desktop - 4) -->
+      <!-- SEKME 2: HARİTALAR (İstasyonlar + Kirlilik Yoğunluğu + CoryAI Önerileri) -->
       <section class="cc-page is-hidden" data-page="map" aria-labelledby="map-heading">
         <h1 id="map-heading" class="cc-page__title">En Yakın İstasyonlar</h1>
-        <div class="cc-placeholder-box cc-placeholder-box--map">
-          <span class="cc-placeholder-badge">Adım 3</span>
-          <img src="assets/map-pin.svg" alt="CoryCore Harita Pini" class="cc-placeholder-pin" />
-          <div class="cc-placeholder-chips">
-            <span class="cc-chip">İstanbul İstasyonları</span>
-            <span class="cc-chip">Kıyı / Derin Su</span>
-          </div>
+
+        <div class="cc-map-controls" role="tablist" aria-label="Harita Görünümü">
+          <button type="button" id="btn-map-stations" class="cc-map-mode-btn cc-fill cc-fill--ink is-active" role="tab">
+            <span class="cc-icon cc-icon--sm" data-icon="map-pin"></span>
+            <span>İstasyonlar</span>
+          </button>
+          <button type="button" id="btn-map-heatmap" class="cc-map-mode-btn cc-fill cc-fill--ink" role="tab">
+            <span class="cc-icon cc-icon--sm" data-icon="flame"></span>
+            <span>Kirlilik Yoğunluğu</span>
+          </button>
         </div>
+
+        <div class="cc-map-frame">
+          <div id="istanbul-map" class="cc-leaflet-canvas"></div>
+
+          <div id="map-heat-legend" class="cc-heat-legend is-hidden" aria-label="Kirlilik Seviyeleri">
+            <span class="cc-heat-legend__item"><span class="cc-heat-dot cc-heat-dot--critical"></span>Kritik</span>
+            <span class="cc-heat-legend__item"><span class="cc-heat-dot cc-heat-dot--high"></span>Yüksek</span>
+            <span class="cc-heat-legend__item"><span class="cc-heat-dot cc-heat-dot--medium"></span>Orta</span>
+            <span class="cc-heat-legend__item"><span class="cc-heat-dot cc-heat-dot--low"></span>Düşük</span>
+          </div>
+
+          <div id="map-drawer" class="cc-map-drawer is-hidden" aria-live="polite"></div>
+        </div>
+
+        <!-- CoryAI Akıllı Bölge & Hedef Ürün Öneri Paneli -->
+        <div id="coryai-panel" class="cc-coryai-panel" aria-live="polite"></div>
       </section>
 
-      <!-- SEKME 3: ETKİNLİKLER (Adım 3 Yer Tutucu) -->
+      <!-- SEKME 3: ETKİNLİKLER & TOPLULUK -->
       <section class="cc-page is-hidden" data-page="community" aria-labelledby="community-heading">
         <h1 id="community-heading" class="cc-page__title">Etkinlikler</h1>
-        <div class="cc-placeholder-box">
-          <span class="cc-placeholder-badge">Adım 3</span>
-          <span class="cc-icon cc-icon--xl" data-icon="message-circle"></span>
-          <div class="cc-placeholder-chips">
-            <span class="cc-chip">Toplu Temizlik</span>
-            <span class="cc-chip">CoryAI Danışman</span>
+
+        <div class="cc-events-toolbar">
+          <div class="cc-filter-bar" role="tablist">
+            <button type="button" class="cc-filter-pill cc-fill cc-fill--ink is-active" data-event-filter="all">Tümü</button>
+            <button type="button" class="cc-filter-pill cc-fill cc-fill--ink" data-event-filter="amateur">Amatör Açık</button>
+            <button type="button" class="cc-filter-pill cc-fill cc-fill--ink" data-event-filter="pro">Pro Dalgıç</button>
+            <button type="button" class="cc-filter-pill cc-fill cc-fill--ink" data-event-filter="joined">Katıldıklarım</button>
           </div>
+
+          <button type="button" id="btn-open-create-event" class="cc-create-event-btn cc-fill cc-fill--ink">
+            <span class="cc-icon cc-icon--sm" data-icon="plus"></span>
+            <span>Etkinlik / İhbar</span>
+          </button>
         </div>
+
+        <div id="events-grid" class="cc-events-grid" aria-live="polite"></div>
       </section>
 
       <!-- SEKME 4: KOLEKSİYON / ATIK KÜTÜPHANESİ (Figma Desktop - 3 — Canlı Grid) -->
@@ -371,8 +401,84 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       MODAL 4: YENİ TOPLULUK ETKİNLİĞİ / KİRLİLİK İHBARI
+       ====================================================================== -->
+  <div id="event-modal-backdrop" class="cc-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+    <div class="cc-modal">
+      <div class="cc-modal__header">
+        <h2 id="event-modal-title" class="cc-modal__title">Etkinlik / İhbar</h2>
+        <button type="button" id="event-modal-close" class="cc-modal__close cc-fill cc-fill--ink" aria-label="Kapat">
+          <span class="cc-icon cc-icon--sm" data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="cc-auth-tabs" role="tablist">
+        <button type="button" id="tab-kind-event" class="cc-auth-tab is-active" role="tab">Etkinlik</button>
+        <button type="button" id="tab-kind-report" class="cc-auth-tab" role="tab">Kirlilik İhbarı</button>
+      </div>
+
+      <form id="form-create-event" class="cc-form" novalidate>
+        <div class="cc-field">
+          <label for="event-title-input" class="cc-label">Başlık</label>
+          <input id="event-title-input" type="text" class="cc-input" placeholder="Moda Sahil Kıyı Temizliği" maxlength="46" required />
+        </div>
+
+        <div class="cc-role-grid">
+          <div class="cc-field">
+            <label for="event-region-select" class="cc-label">Bölge</label>
+            <select id="event-region-select" class="cc-input">
+              <option value="Kadıköy">Kadıköy</option>
+              <option value="Karaköy / Haliç">Karaköy / Haliç</option>
+              <option value="Beşiktaş">Beşiktaş</option>
+              <option value="Zeytinburnu">Zeytinburnu</option>
+              <option value="Büyükçekmece">Büyükçekmece</option>
+              <option value="Adalar">Adalar</option>
+              <option value="Sarıyer">Sarıyer</option>
+            </select>
+          </div>
+
+          <div class="cc-field">
+            <label for="event-date-input" class="cc-label">Tarih / Saat</label>
+            <input id="event-date-input" type="text" class="cc-input" placeholder="28 Ara · 10:00" />
+          </div>
+        </div>
+
+        <div class="cc-role-grid">
+          <div class="cc-field">
+            <label for="event-role-select" class="cc-label">Katılım Rolü</label>
+            <select id="event-role-select" class="cc-input">
+              <option value="amateur">Amatör Açık</option>
+              <option value="pro">Pro Dalgıç</option>
+            </select>
+          </div>
+
+          <div class="cc-field">
+            <label for="event-waste-select" class="cc-label">Baskın Atık</label>
+            <select id="event-waste-select" class="cc-input">
+              <option value="plastic">Plastik</option>
+              <option value="metal">Metal</option>
+              <option value="line">Misina</option>
+              <option value="wood">Ahşap</option>
+              <option value="glass">Cam</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="cc-submit-btn cc-fill cc-fill--green">
+          <span class="cc-icon cc-icon--sm" data-icon="plus"></span>
+          <span id="event-submit-label">Etkinliği Yayınla</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Bildirim Alanı -->
   <div id="toast-container" class="cc-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Leaflet & Heatmap CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 
   <!-- Modüler Vanilla JS Dosyaları -->
   <script defer src="js/icons.js"></script>
@@ -381,6 +487,9 @@
   <script defer src="js/router.js"></script>
   <script defer src="js/auth.js"></script>
   <script defer src="js/waste.js"></script>
+  <script defer src="js/recommendations.js"></script>
+  <script defer src="js/map.js"></script>
+  <script defer src="js/community.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>

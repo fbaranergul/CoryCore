@@ -150,3 +150,25 @@ Tüm modüller `window.CoryCore` global ad alanı altında izole biçimde (IIFE)
   "createdAt": "2026-12-14T11:18:00.000Z"
 }
 ```
+
+
+---
+
+## 8. Adım 3 — Harita, Kirlilik Yoğunluğu, CoryAI Öneri Algoritması ve Etkinlikler
+
+### 8.1 `js/map.js` (`CoryCore.Map`)
+- **Harita Motoru:** `Leaflet 1.9.4` + `OpenStreetMap` karoları + `leaflet.heat 0.2.0`.
+- **İki Katmanlı Görünüm (`setMode`):**
+  - `stations`: `assets/map-pin.svg` tabanlı özel `L.divIcon` işaretçileri; `canAccessDeepWater()` kontrolüyle derin su istasyonlarında kilit rozeti gösterir. Pin tıklandığında açılan yüzen kartta `CoryCore.Waste.openModalWithStation(stationId)` derin bağlantısı bulunur.
+  - `heatmap`: `L.heatLayer` + şiddet renkli (`#EF4444`, `#F97316`, `#EAB308`, `#1AE86D`) tıklanabilir `L.circle` / `L.circleMarker` yoğunluk katmanı. Gizli tuvalde (`offsetWidth === 0`) `IndexSizeError` oluşmaması için görünürlük koruması (`isMapVisible` + `needsLayerSync`) barındırır.
+- **`flyToZone(zoneId)`:** CoryAI öneri kartlarından çağrıldığında haritayı hedef koordinata `map.flyTo` ile kaydırır ve bölge detay kartını açar.
+
+### 8.2 `js/recommendations.js` (`CoryCore.Recommendations`)
+- **Skorlama Algoritması (`computeRecommendations`):**
+  1. `wasteLibrary` içindeki baskın atık türü (`topType`) ve ziyaret edilmiş istasyonlar (`visitedStationIds`) çıkarılır.
+  2. `pollutionZones` dizisi aktif rol güvenliğine göre filtrelenir (onaysız/amatör için derin su bölgeleri elenir).
+  3. Her güvenli bölge şu ağırlıklarla puanlanır: `kirlilik yoğunluğu × 25` + `baskın atık türü eşleşmesi (+45)` + `henüz ziyaret edilmemiş bölge (+18)` + `onaylı Pro derin su bonusu (+30)`.
+  4. En yüksek puanlı 3 bölge + baskın atık türüne uygun 3 hedef atık/ekipman kartı canlı render edilir.
+
+### 8.3 `js/community.js` (`CoryCore.Community`)
+- `state.communityEvents` ve `state.joinedEventIds` üzerinden filtreleme (`Tümü`, `Amatör Açık`, `Pro Dalgıç`, `Katıldıklarım`), güvenli rol bazlı katılım (`toggleJoinEvent`) ve yeni etkinlik / kirlilik ihbarı oluşturma (`createCommunityEvent`) akışını yönetir. Yeni oluşturulan kirlilik ihbarları ilgili İstanbul semt koordinatıyla `state.pollutionZones` dizisine de otomatik eklenir.

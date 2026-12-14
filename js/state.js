@@ -1,6 +1,6 @@
 /* ==========================================================================
    CoryCore Merkezi Durum Yönetimi (State Store) ve localStorage Kalıcılığı
-   Adım 2: wasteLibrary, Akıllı İstasyonlar ve Reaktif Bakiye Güncellemesi
+   Adım 3: İstanbul İstasyonları, Kirlilik Yoğunluğu, Etkinlikler & Katılım
    ========================================================================== */
 
 (function (global) {
@@ -21,13 +21,269 @@
     VERIFIED: 'verified'
   };
 
+  // İstanbul Akıllı İstasyonları (Gerçek koordinatlar + doluluk + baskın atık)
   const DEFAULT_STATIONS = [
-    { id: 'st_kadikoy_04', name: 'Kadıköy Sahil #04', district: 'Kadıköy', zone: 'shallow', zoneLabel: 'Kıyı · Sığ Su' },
-    { id: 'st_karakoy_02', name: 'Karaköy İskele #02', district: 'Beyoğlu', zone: 'shallow', zoneLabel: 'Kıyı · Sığ Su' },
-    { id: 'st_besiktas_07', name: 'Beşiktaş Sahil #07', district: 'Beşiktaş', zone: 'shallow', zoneLabel: 'Kıyı · Sığ Su' },
-    { id: 'st_adalar_11', name: 'Adalar Dalış #11', district: 'Adalar', zone: 'deep', zoneLabel: 'Derin Su · Pro' },
-    { id: 'st_sariyer_15', name: 'Sarıyer Boğaz #15', district: 'Sarıyer', zone: 'deep', zoneLabel: 'Derin Su · Pro' }
+    {
+      id: 'st_kadikoy_04',
+      name: 'Kadıköy Sahil #04',
+      district: 'Kadıköy',
+      lat: 40.9906,
+      lng: 29.0235,
+      zone: 'shallow',
+      zoneLabel: 'Kıyı / Sığ Su',
+      fillRate: 62,
+      dominantWaste: 'metal',
+      dominantLabel: 'Metal & Plastik',
+      avgAge: 14
+    },
+    {
+      id: 'st_karakoy_02',
+      name: 'Karaköy Rıhtım #02',
+      district: 'Beyoğlu',
+      lat: 41.0226,
+      lng: 28.9765,
+      zone: 'shallow',
+      zoneLabel: 'Kıyı / Sığ Su',
+      fillRate: 78,
+      dominantWaste: 'metal',
+      dominantLabel: 'Yoğun Metal',
+      avgAge: 21
+    },
+    {
+      id: 'st_besiktas_07',
+      name: 'Beşiktaş Sahil #07',
+      district: 'Beşiktaş',
+      lat: 41.0418,
+      lng: 29.0075,
+      zone: 'shallow',
+      zoneLabel: 'Kıyı / Sığ Su',
+      fillRate: 48,
+      dominantWaste: 'plastic',
+      dominantLabel: 'Plastik & Cam',
+      avgAge: 15
+    },
+    {
+      id: 'st_zeytinburnu_09',
+      name: 'Zeytinburnu Kıyı #09',
+      district: 'Zeytinburnu',
+      lat: 40.9862,
+      lng: 28.9052,
+      zone: 'shallow',
+      zoneLabel: 'Kıyı / Sığ Su',
+      fillRate: 71,
+      dominantWaste: 'plastic',
+      dominantLabel: 'Yoğun Plastik',
+      avgAge: 22
+    },
+    {
+      id: 'st_buyukcekmece_12',
+      name: 'Büyükçekmece Sahil #12',
+      district: 'Büyükçekmece',
+      lat: 41.0165,
+      lng: 28.5842,
+      zone: 'shallow',
+      zoneLabel: 'Kıyı / Sığ Su',
+      fillRate: 54,
+      dominantWaste: 'line',
+      dominantLabel: 'Plastik & Misina',
+      avgAge: 17
+    },
+    {
+      id: 'st_adalar_11',
+      name: 'Adalar Dalış #11',
+      district: 'Adalar',
+      lat: 40.8695,
+      lng: 29.1275,
+      zone: 'deep',
+      zoneLabel: 'Derin Su',
+      fillRate: 41,
+      dominantWaste: 'line',
+      dominantLabel: 'Hayalet Ağ & Misina',
+      avgAge: 26
+    },
+    {
+      id: 'st_sariyer_15',
+      name: 'Sarıyer Boğaz #15',
+      district: 'Sarıyer',
+      lat: 41.1672,
+      lng: 29.0572,
+      zone: 'deep',
+      zoneLabel: 'Derin Su',
+      fillRate: 35,
+      dominantWaste: 'plastic',
+      dominantLabel: 'Derin Plastik & Metal',
+      avgAge: 24
+    }
   ];
+
+  // Bölgesel Kirlilik Yoğunluğu Noktaları (Heatmap + Tıklanabilir Bölgeler)
+  const DEFAULT_POLLUTION_ZONES = [
+    {
+      id: 'pz_halic',
+      name: 'Haliç Kıyısı',
+      lat: 41.0285,
+      lng: 28.958,
+      severity: 'critical',
+      severityLabel: 'Kritik',
+      intensity: 0.96,
+      radius: 1700,
+      dominantWaste: 'metal',
+      dominantLabel: 'Yoğun Metal',
+      avgAge: 22,
+      zone: 'shallow',
+      stationId: 'st_karakoy_02'
+    },
+    {
+      id: 'pz_zeytinburnu',
+      name: 'Zeytinburnu Sahil',
+      lat: 40.9862,
+      lng: 28.9052,
+      severity: 'critical',
+      severityLabel: 'Kritik',
+      intensity: 0.9,
+      radius: 1600,
+      dominantWaste: 'plastic',
+      dominantLabel: 'Plastik & Ambalaj',
+      avgAge: 21,
+      zone: 'shallow',
+      stationId: 'st_zeytinburnu_09'
+    },
+    {
+      id: 'pz_buyukcekmece',
+      name: 'Büyükçekmece Koyu',
+      lat: 41.0165,
+      lng: 28.5842,
+      severity: 'high',
+      severityLabel: 'Yüksek',
+      intensity: 0.8,
+      radius: 2100,
+      dominantWaste: 'line',
+      dominantLabel: 'Plastik & Misina',
+      avgAge: 17,
+      zone: 'shallow',
+      stationId: 'st_buyukcekmece_12'
+    },
+    {
+      id: 'pz_adalar',
+      name: 'Büyükada Güney',
+      lat: 40.858,
+      lng: 29.126,
+      severity: 'high',
+      severityLabel: 'Yüksek',
+      intensity: 0.84,
+      radius: 1900,
+      dominantWaste: 'line',
+      dominantLabel: 'Hayalet Ağ',
+      avgAge: 26,
+      zone: 'deep',
+      stationId: 'st_adalar_11'
+    },
+    {
+      id: 'pz_kadikoy',
+      name: 'Kadıköy Kurbağalıdere',
+      lat: 40.9865,
+      lng: 29.0335,
+      severity: 'high',
+      severityLabel: 'Yüksek',
+      intensity: 0.78,
+      radius: 1500,
+      dominantWaste: 'metal',
+      dominantLabel: 'Metal & Ahşap',
+      avgAge: 15,
+      zone: 'shallow',
+      stationId: 'st_kadikoy_04'
+    },
+    {
+      id: 'pz_sariyer',
+      name: 'Sarıyer Açıkları',
+      lat: 41.1672,
+      lng: 29.0572,
+      severity: 'medium',
+      severityLabel: 'Orta',
+      intensity: 0.64,
+      radius: 1800,
+      dominantWaste: 'plastic',
+      dominantLabel: 'Sürüklenen Plastik',
+      avgAge: 24,
+      zone: 'deep',
+      stationId: 'st_sariyer_15'
+    },
+    {
+      id: 'pz_besiktas',
+      name: 'Beşiktaş İskele',
+      lat: 41.0418,
+      lng: 29.0075,
+      severity: 'medium',
+      severityLabel: 'Orta',
+      intensity: 0.58,
+      radius: 1300,
+      dominantWaste: 'glass',
+      dominantLabel: 'Cam & Plastik',
+      avgAge: 14,
+      zone: 'shallow',
+      stationId: 'st_besiktas_07'
+    }
+  ];
+
+  function createSeedEvents() {
+    return [
+      {
+        id: 'evt_kadikoy_magnet',
+        kind: 'event',
+        title: 'Kadıköy Sahil Magnet Buluşması',
+        region: 'Kadıköy',
+        dateTime: '20 Ara · 10:00',
+        participants: 24,
+        roleScope: 'amateur',
+        bonusCoin: 150,
+        wasteType: 'metal'
+      },
+      {
+        id: 'evt_halic_metal',
+        kind: 'event',
+        title: 'Haliç Kıyı Metal Temizliği',
+        region: 'Karaköy / Haliç',
+        dateTime: '22 Ara · 09:30',
+        participants: 19,
+        roleScope: 'amateur',
+        bonusCoin: 180,
+        wasteType: 'metal'
+      },
+      {
+        id: 'evt_adalar_ghostnet',
+        kind: 'event',
+        title: 'Büyükada Hayalet Ağ Dalışı',
+        region: 'Adalar',
+        dateTime: '24 Ara · 08:30',
+        participants: 11,
+        roleScope: 'pro',
+        bonusCoin: 420,
+        wasteType: 'line'
+      },
+      {
+        id: 'evt_buyukcekmece_shore',
+        kind: 'event',
+        title: 'Büyükçekmece Kıyı Gönüllüleri',
+        region: 'Büyükçekmece',
+        dateTime: '27 Ara · 11:00',
+        participants: 31,
+        roleScope: 'amateur',
+        bonusCoin: 160,
+        wasteType: 'plastic'
+      },
+      {
+        id: 'evt_sariyer_deep',
+        kind: 'event',
+        title: 'Sarıyer Boğaz Dip Taraması',
+        region: 'Sarıyer',
+        dateTime: '29 Ara · 09:00',
+        participants: 8,
+        roleScope: 'pro',
+        bonusCoin: 380,
+        wasteType: 'plastic'
+      }
+    ];
+  }
 
   function createSeedWasteLibrary() {
     return [
@@ -55,7 +311,7 @@
         typeLabel: 'Metal',
         icon: 'wrench',
         stationId: 'st_karakoy_02',
-        stationName: 'Karaköy İskele #02',
+        stationName: 'Karaköy Rıhtım #02',
         metricLabel: 'Oksit / Pas',
         metricPercent: 68,
         metricDisplay: '3.4 mm',
@@ -87,7 +343,7 @@
 
   function createDefaultState() {
     return {
-      version: 2,
+      version: 3,
       session: {
         isAuthenticated: false,
         currentUserId: null
@@ -115,7 +371,9 @@
       ],
       wasteLibrary: createSeedWasteLibrary(),
       stations: DEFAULT_STATIONS,
-      communityEvents: [],
+      pollutionZones: DEFAULT_POLLUTION_ZONES,
+      communityEvents: createSeedEvents(),
+      joinedEventIds: ['evt_kadikoy_magnet'],
       coupons: [],
       badges: [
         { id: 'bdg_first_step', title: 'İlk Kıyı Temizliği', earned: true },
@@ -145,21 +403,39 @@
       const parsed = JSON.parse(raw);
       const defaults = createDefaultState();
 
-      // Eski wasteCollection kaydını wasteLibrary alanına geçir
       const existingLibrary = Array.isArray(parsed.wasteLibrary)
         ? parsed.wasteLibrary
         : (Array.isArray(parsed.wasteCollection) && parsed.wasteCollection.length > 0
           ? parsed.wasteCollection
           : defaults.wasteLibrary);
 
+      // Koordinatsız eski istasyon listesini güncel koordinatlı İstanbul ağıyla yükselt
+      const hasCoords = Array.isArray(parsed.stations) && parsed.stations.length >= 6 && typeof parsed.stations[0]?.lat === 'number';
+      const stations = hasCoords ? parsed.stations : DEFAULT_STATIONS;
+
+      const pollutionZones = Array.isArray(parsed.pollutionZones) && parsed.pollutionZones.length > 0
+        ? parsed.pollutionZones
+        : DEFAULT_POLLUTION_ZONES;
+
+      const communityEvents = Array.isArray(parsed.communityEvents) && parsed.communityEvents.length > 0
+        ? parsed.communityEvents
+        : createSeedEvents();
+
+      const joinedEventIds = Array.isArray(parsed.joinedEventIds)
+        ? parsed.joinedEventIds
+        : defaults.joinedEventIds;
+
       return {
         ...defaults,
         ...parsed,
-        version: 2,
+        version: 3,
         session: { ...defaults.session, ...(parsed.session || {}) },
         aiContext: { ...defaults.aiContext, ...(parsed.aiContext || {}) },
         users: Array.isArray(parsed.users) && parsed.users.length > 0 ? parsed.users : defaults.users,
-        stations: Array.isArray(parsed.stations) && parsed.stations.length > 0 ? parsed.stations : DEFAULT_STATIONS,
+        stations,
+        pollutionZones,
+        communityEvents,
+        joinedEventIds,
         wasteLibrary: existingLibrary
       };
     } catch {
@@ -258,9 +534,6 @@
     return updatedUser;
   }
 
-  /**
-   * Yeni atık kaydını wasteLibrary'ye ekler ve CoryCoin bakiyesini canlı günceller.
-   */
   function addWasteItem(item) {
     const user = getCurrentUser();
     if (!user) return null;
@@ -296,6 +569,92 @@
     return record;
   }
 
+  function toggleJoinEvent(eventId) {
+    const target = (state.communityEvents || []).find((e) => e.id === eventId);
+    if (!target) return { ok: false, reason: 'not_found' };
+
+    const isJoined = (state.joinedEventIds || []).includes(eventId);
+
+    // Onaysız veya Amatör kullanıcı derin su (Pro) etkinliğine katılamaz
+    if (!isJoined && target.roleScope === 'pro' && !canAccessDeepWater()) {
+      return { ok: false, reason: 'pro_required' };
+    }
+
+    const nextJoined = isJoined
+      ? state.joinedEventIds.filter((id) => id !== eventId)
+      : [...state.joinedEventIds, eventId];
+
+    const nextEvents = state.communityEvents.map((evt) => {
+      if (evt.id !== eventId) return evt;
+      return {
+        ...evt,
+        participants: Math.max(1, (evt.participants || 1) + (isJoined ? -1 : 1))
+      };
+    });
+
+    setState({
+      joinedEventIds: nextJoined,
+      communityEvents: nextEvents
+    });
+
+    return { ok: true, joined: !isJoined, event: target };
+  }
+
+  function createCommunityEvent(payload) {
+    const record = {
+      id: `evt_${Date.now()}`,
+      kind: payload.kind || 'event',
+      title: payload.title,
+      region: payload.region,
+      dateTime: payload.dateTime || 'Yakında',
+      participants: 1,
+      roleScope: payload.roleScope || 'amateur',
+      bonusCoin: payload.kind === 'report' ? 90 : (payload.roleScope === 'pro' ? 320 : 140),
+      wasteType: payload.wasteType || 'plastic'
+    };
+
+    const nextJoined = [...(state.joinedEventIds || []), record.id];
+    const nextEvents = [record, ...(state.communityEvents || [])];
+
+    // Kirlilik ihbarı ise harita yoğunluk noktalarına da ekle
+    let nextZones = state.pollutionZones || DEFAULT_POLLUTION_ZONES;
+    if (record.kind === 'report' && payload.coords) {
+      const wasteLabels = {
+        plastic: 'Plastik İhbarı',
+        metal: 'Metal İhbarı',
+        wood: 'Ahşap İhbarı',
+        glass: 'Cam İhbarı',
+        line: 'Misina İhbarı'
+      };
+      nextZones = [
+        {
+          id: `pz_rep_${Date.now()}`,
+          name: `${record.region} (İhbar)`,
+          lat: payload.coords.lat,
+          lng: payload.coords.lng,
+          severity: 'high',
+          severityLabel: 'Yeni İhbar',
+          intensity: 0.85,
+          radius: 1350,
+          dominantWaste: record.wasteType,
+          dominantLabel: wasteLabels[record.wasteType] || 'Kıyı İhbarı',
+          avgAge: 12,
+          zone: record.roleScope === 'pro' ? 'deep' : 'shallow',
+          stationId: payload.stationId || 'st_kadikoy_04'
+        },
+        ...nextZones
+      ];
+    }
+
+    setState({
+      communityEvents: nextEvents,
+      joinedEventIds: nextJoined,
+      pollutionZones: nextZones
+    });
+
+    return record;
+  }
+
   function subscribe(listener) {
     listeners.add(listener);
     return () => listeners.delete(listener);
@@ -306,6 +665,7 @@
     ROLE_TYPES,
     LICENSE_STATUS,
     DEFAULT_STATIONS,
+    DEFAULT_POLLUTION_ZONES,
     getState,
     getCurrentUser,
     canAccessDeepWater,
@@ -313,6 +673,8 @@
     setState,
     updateCurrentUser,
     addWasteItem,
+    toggleJoinEvent,
+    createCommunityEvent,
     subscribe
   };
 })(window);

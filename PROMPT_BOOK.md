@@ -106,3 +106,34 @@ Mevcut çalışan hiçbir JS fonksiyonu, state yapısı veya SPA yönlendirmesi 
 - `js/waste.js` (yeni)
 - `index.html`, `css/tokens.css`, `css/style.css`, `js/icons.js`, `js/state.js`, `js/auth.js`, `js/app.js`
 - `PROMPT_BOOK.md`, `ARCHITECTURE.md`
+
+
+---
+
+## ADIM 3 — İkon Titreme Düzeltmesi, Mobil Bottom Bar Fade-Out + İstanbul İstasyon & Kirlilik Haritası, CoryAI Öneri Motoru ve Etkinlikler
+
+### Tarih
+14 Aralık 2026
+
+### Yapılan Görsel Düzeltmeler
+1. **İkon Titreme (Jitter) Düzeltmesi:** Sol sidebar ve kartlardaki SketchyIcons ikonlarından `rotate`/`scale` hover animasyonları tamamen kaldırıldı; `.cc-icon` ve `svg` üzerine `transform: translateZ(0); backface-visibility: hidden;` uygulanarak yalnızca fareye duyarlı `::before` dolgu katmanının genişlemesi sağlandı.
+2. **Mobil Alt Menü (`<768px`) Yeşil Fade-Out:** Keskin alt bar ve gölge kaldırıldı; aşağıdan yukarıya beyaza/şeffafa eriyen `linear-gradient(0deg, #1AE86D 0%, rgba(140, 245, 181, 0.85) 55%, rgba(255, 255, 255, 0) 100%)` gradyanı üzerinde yüzen beyaz squircle butonlar eklendi.
+
+### Haritalar Sekmesi (`js/map.js`) & CoryAI Öneri Motoru (`js/recommendations.js`)
+1. **Çift Görünümlü İstanbul Haritası (Leaflet.js + OpenStreetMap + `leaflet.heat`):**
+   - **`İstasyonlar` Görünümü:** 7 İstanbul noktası (*Kadıköy, Karaköy/Haliç, Beşiktaş, Zeytinburnu, Büyükçekmece, Adalar, Sarıyer*) üzerinde özel `assets/map-pin.svg` işaretçileri. Amatör/onaysız Pro kullanıcılar derin su istasyonlarını kilitli görür; pine tıklanınca doluluk oranı, derinlik etiketi ve doğrudan o istasyonla Adım 2 analizini başlatan **`QR ile Bağlan`** butonu açılır.
+   - **`Kirlilik Yoğunluğu` Görünümü:** `leaflet.heat` termal katmanı + tıklanabilir çok katmanlı yoğunluk daireleri + 4 seviyeli lejant (*Kritik, Yüksek, Orta, Düşük*). Kirlilik bölgesine tıklandığında baskın atık türü, tahmini ortalama yaş ve istasyon/QR bağlantısı açılır.
+2. **CoryAI Akıllı Bölge & Hedef Ürün Öneri Paneli:**
+   - `localStorage.wasteLibrary` koleksiyonunu, aktif dalış rolünü ve geçmiş ziyaret edilen istasyonları analiz ederek rol güvenliğine uygun 3 İstanbul bölgesini skorlayıp önerir; kartlara tıklandığında harita `map.flyTo(...)` ile o noktaya odaklanır.
+   - Altında baskın atık türüne göre 3 hedef atık/ekipman kartı sunar; yeni atık eklendiğinde veya rol değiştiğinde canlı yenilenir.
+
+### Etkinlikler & Topluluk Sekmesi (`js/community.js`)
+- İstanbul toplu temizlik etkinlikleri (`Amatör Açık` / `Pro Dalgıç` rozeti, bonus CoryCoin, katılımcı sayısı, filtreler ve `localStorage` kalıcılı **`Katıl` / `Katıldın`** düğmesi) eklendi. Onaysız kullanıcılar derin su etkinliklerine katılmak istediğinde güvenli sığ su uyarısı alır.
+- **`+ Etkinlik / İhbar`** modalı ile yeni topluluk etkinliği veya doğrudan haritanın kirlilik katmanına da yansıyan yeni **Kirlilik İhbarı** oluşturma akışı eklendi.
+
+### Eklenen / Güncellenen Dosyalar
+- `js/recommendations.js` (yeni)
+- `js/map.js` (yeni)
+- `js/community.js` (yeni)
+- `index.html`, `css/style.css`, `js/icons.js`, `js/state.js`, `js/waste.js`, `js/app.js`
+- `PROMPT_BOOK.md`, `ARCHITECTURE.md`

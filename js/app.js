@@ -114,8 +114,10 @@
       CoryCore.CursorFill?.bindElement(rolePill);
     }
 
-    // Koleksiyon ızgarasını canlı senkronize et
+    // Koleksiyon, Harita / CoryAI ve Etkinlikleri canlı senkronize et
     CoryCore.Waste?.renderCollectionGrid(state);
+    CoryCore.Map?.sync();
+    CoryCore.Community?.render(state);
 
     // Aktif sekmeyi koru
     CoryCore.Router.renderActiveTab(state.activeTab || 'home');
@@ -155,6 +157,8 @@
     CoryCore.Auth.init();
     CoryCore.Router.init();
     CoryCore.Waste.init();
+    CoryCore.Map.init();
+    CoryCore.Community.init();
     bindQuickActions();
 
     CoryCore.State.subscribe(syncUI);

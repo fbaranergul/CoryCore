@@ -73,12 +73,17 @@ svg {
   justify-content: center;
   flex-shrink: 0;
   line-height: 1;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .cc-icon svg {
   width: 100%;
   height: 100%;
   stroke: currentColor;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .cc-icon--xs { width: 16px; height: 16px; }
@@ -523,15 +528,11 @@ svg {
 }
 
 .cc-nav-btn .cc-icon {
-  transition: color 220ms ease, transform var(--cc-fill-duration) var(--cc-spring);
+  transition: color 220ms ease;
 }
 
 .cc-nav-btn:hover {
   box-shadow: 0 10px 24px rgba(10, 110, 74, 0.22);
-}
-
-.cc-nav-btn:hover .cc-icon {
-  transform: rotate(-8deg);
 }
 
 .cc-nav-btn.is-active {
@@ -603,7 +604,7 @@ svg {
 
 .cc-page {
   width: 100%;
-  max-width: 820px;
+  max-width: 920px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1997,33 +1998,34 @@ svg {
     left: 0;
     right: 0;
     width: 100%;
-    height: var(--cc-mobile-nav-height);
+    height: 88px;
     flex-direction: row;
+    align-items: flex-end;
     justify-content: space-around;
-    padding: 6px 10px;
+    padding: 16px 10px 8px;
     gap: 4px;
-    background: linear-gradient(90deg, rgba(26, 232, 109, 0.96) 0%, rgba(92, 214, 200, 0.96) 100%);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 -6px 20px rgba(10, 24, 18, 0.12);
+    background: linear-gradient(0deg, #1AE86D 0%, rgba(140, 245, 181, 0.85) 55%, rgba(255, 255, 255, 0) 100%);
+    border-top: none;
+    box-shadow: none;
   }
 
   .cc-nav-item {
     flex: 1;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
   }
 
   .cc-nav-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 15px;
-    box-shadow: none;
-    background-color: rgba(255, 255, 255, 0.88);
+    width: 44px;
+    height: 44px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(10, 84, 58, 0.14);
+    background-color: var(--cc-white);
   }
 
   .cc-nav-btn.is-active {
     background-color: var(--cc-white);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 6px 16px rgba(10, 24, 18, 0.18), 0 0 0 2.5px rgba(255, 255, 255, 0.92);
   }
 
   .cc-nav-tooltip {
@@ -2033,14 +2035,14 @@ svg {
   .cc-nav-mobile-label {
     display: block;
     font-family: var(--cc-font-display);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     font-weight: 700;
     color: var(--cc-ink);
     line-height: 1;
   }
 
   .cc-main {
-    padding: calc(var(--cc-navbar-height) + 28px) 16px calc(var(--cc-mobile-nav-height) + 28px);
+    padding: calc(var(--cc-navbar-height) + 28px) 16px 104px;
   }
 
   .cc-home-actions-container {
@@ -2104,5 +2106,610 @@ svg {
     left: 16px;
     right: 16px;
     bottom: calc(var(--cc-mobile-nav-height) + 12px);
+  }
+}
+
+
+/* ==========================================================================
+   ADIM 3: HARİTALAR (İSTASYONLAR + KİRLİLİK YOĞUNLUĞU) & CORYAI ÖNERİ MOTORU
+   ========================================================================== */
+.cc-map-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-grad-action-box);
+  margin-bottom: 18px;
+  box-shadow: 0 8px 22px rgba(0, 200, 140, 0.16);
+}
+
+.cc-map-mode-btn {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-white);
+  color: var(--cc-ink);
+  font-family: var(--cc-font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-map-mode-btn.is-active {
+  background-color: var(--cc-ink);
+  color: var(--cc-white);
+}
+
+.cc-map-frame {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  border-radius: 36px 36px 18px 18px;
+  overflow: hidden;
+  border: 2px solid var(--cc-border);
+  background-color: #E7F5F2;
+  box-shadow: var(--cc-shadow-md);
+}
+
+.cc-leaflet-canvas {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Leaflet custom pin marker (assets/map-pin.svg) */
+.cc-map-pin-wrap {
+  position: relative;
+  width: 38px;
+  height: 52px;
+  cursor: pointer;
+}
+
+.cc-map-pin-wrap img {
+  width: 38px;
+  height: 52px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgba(10, 24, 18, 0.28));
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.cc-map-pin-wrap.is-locked img {
+  filter: grayscale(1) opacity(0.65) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.24));
+}
+
+.cc-map-pin-lock {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background-color: var(--cc-ink);
+  color: var(--cc-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--cc-white);
+}
+
+/* Kirlilik Isı Haritası Lejantı */
+.cc-heat-legend {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 420;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--cc-radius-pill);
+  background-color: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--cc-shadow-sm);
+  font-family: var(--cc-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cc-ink);
+}
+
+.cc-heat-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cc-heat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.cc-heat-dot--critical { background-color: #EF4444; }
+.cc-heat-dot--high { background-color: #F97316; }
+.cc-heat-dot--medium { background-color: #EAB308; }
+.cc-heat-dot--low { background-color: #1AE86D; }
+
+/* Harita İçi Yüzen Detay Kartı (İstasyon veya Kirlilik Bölgesi) */
+.cc-map-drawer {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 450;
+  max-width: 440px;
+  margin: 0 auto;
+  border-radius: 28px 28px 14px 14px;
+  background-color: var(--cc-white);
+  border: 2px solid var(--cc-ink);
+  padding: 16px 18px;
+  box-shadow: var(--cc-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: cc-page-in 180ms var(--cc-ease);
+}
+
+.cc-map-drawer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cc-map-drawer__title {
+  font-family: var(--cc-font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cc-ink);
+}
+
+.cc-map-drawer__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cc-map-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-surface-soft);
+  color: var(--cc-ink);
+  font-family: var(--cc-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.cc-map-chip--dark {
+  background-color: var(--cc-ink);
+  color: var(--cc-white);
+}
+
+.cc-map-chip--critical {
+  background-color: #FEE2E2;
+  color: #B91C1C;
+}
+
+.cc-map-chip--high {
+  background-color: #FFEDD5;
+  color: #C2410C;
+}
+
+.cc-map-chip--medium {
+  background-color: #FEF9C3;
+  color: #A16207;
+}
+
+.cc-fill-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cc-fill-bar-label {
+  font-family: var(--cc-font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cc-ink);
+  white-space: nowrap;
+}
+
+.cc-fill-bar-track {
+  flex: 1;
+  height: 10px;
+  border-radius: var(--cc-radius-pill);
+  background-color: #DCEEE8;
+  overflow: hidden;
+}
+
+.cc-fill-bar-val {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cc-grad-action-box);
+}
+
+/* ==========================================================================
+   CoryAI Akıllı Bölge & Hedef Ürün Öneri Paneli
+   ========================================================================== */
+.cc-coryai-panel {
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 34px 34px 16px 16px;
+  background: var(--cc-grad-action-box);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 12px 28px rgba(0, 200, 140, 0.16);
+}
+
+.cc-coryai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cc-coryai-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-ink);
+  color: var(--cc-white);
+  font-family: var(--cc-font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cc-coryai-profile-pill {
+  padding: 6px 14px;
+  border-radius: var(--cc-radius-pill);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--cc-ink);
+  font-family: var(--cc-font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.cc-coryai-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.cc-rec-card {
+  border-radius: 26px 26px 14px 14px;
+  background: var(--cc-grad-card-face);
+  color: var(--cc-ink);
+  padding: 15px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  box-shadow: 0 6px 14px rgba(10, 72, 56, 0.08);
+}
+
+.cc-rec-card__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cc-rec-card__title {
+  font-family: var(--cc-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cc-rec-card__badge {
+  padding: 3px 9px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-ink);
+  color: var(--cc-white);
+  font-family: var(--cc-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.cc-rec-card:hover .cc-rec-card__badge {
+  background-color: var(--cc-green-fill);
+  color: var(--cc-ink);
+}
+
+.cc-rec-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--cc-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cc-rec-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--cc-radius-pill);
+  background-color: rgba(17, 24, 39, 0.08);
+  transition: background-color 220ms ease;
+}
+
+.cc-rec-card:hover .cc-rec-card__tag {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.cc-coryai-targets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.cc-target-card {
+  border-radius: 22px 22px 12px 12px;
+  background-color: var(--cc-ink);
+  color: var(--cc-white);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+.cc-target-card__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cc-target-card__name {
+  font-family: var(--cc-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-target-card__val {
+  padding: 4px 10px;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-grad-action-box);
+  color: var(--cc-ink);
+  font-family: var(--cc-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ETKİNLİKLER & TOPLULUK SEKMESİ
+   ========================================================================== */
+.cc-events-toolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cc-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cc-filter-pill {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-surface-soft);
+  color: var(--cc-ink);
+  font-family: var(--cc-font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.cc-filter-pill.is-active {
+  background-color: var(--cc-ink);
+  color: var(--cc-white);
+}
+
+.cc-create-event-btn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-grad-action-box);
+  color: var(--cc-ink);
+  font-family: var(--cc-font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--cc-shadow-xs);
+}
+
+.cc-events-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.cc-event-card {
+  border-radius: 30px 30px 14px 14px;
+  background: var(--cc-grad-card-face);
+  border: 1.5px solid var(--cc-border);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--cc-shadow-xs);
+}
+
+.cc-event-card--report {
+  background: linear-gradient(180deg, #FFF3E0 0%, #FFFDF9 100%);
+  border-color: #FBD38D;
+}
+
+.cc-event-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cc-event-role-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--cc-radius-pill);
+  font-family: var(--cc-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cc-event-role-tag--amateur {
+  background-color: var(--cc-success-bg);
+  color: var(--cc-success-ink);
+}
+
+.cc-event-role-tag--pro {
+  background-color: var(--cc-ink);
+  color: var(--cc-white);
+}
+
+.cc-event-role-tag--report {
+  background-color: #FEE2E2;
+  color: #B91C1C;
+}
+
+.cc-event-bonus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-grad-action-box);
+  color: var(--cc-ink);
+  font-family: var(--cc-font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.cc-event-card__title {
+  font-family: var(--cc-font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cc-ink);
+  line-height: 1.2;
+}
+
+.cc-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cc-event-meta__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-white);
+  border: 1px solid var(--cc-border);
+  font-family: var(--cc-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cc-ink);
+}
+
+.cc-event-join-btn {
+  margin-top: auto;
+  width: 100%;
+  height: 44px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-ink);
+  color: var(--cc-white);
+  font-family: var(--cc-font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cc-event-join-btn.is-joined {
+  background: var(--cc-grad-action-box);
+  color: var(--cc-ink);
+}
+
+@media (max-width: 920px) {
+  .cc-coryai-grid,
+  .cc-coryai-targets {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .cc-map-controls {
+    gap: 6px;
+    padding: 5px;
+  }
+
+  .cc-map-mode-btn {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  .cc-map-frame {
+    height: 320px;
+    border-radius: 28px 28px 16px 16px;
+  }
+
+  .cc-heat-legend {
+    top: 10px;
+    right: 10px;
+    gap: 6px;
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+
+  .cc-events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-events-toolbar {
+    justify-content: center;
   }
 }
