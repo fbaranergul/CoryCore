@@ -78,7 +78,7 @@
       title: 'Paslı Demir Çapa',
       type: 'metal',
       metricPercent: 78,
-      photoDataUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=640&q=80',
+      photoDataUrl: './assets/photos/rusty-metal.jpg',
       fallbackUrl: svgToDataUrl(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#063744"/><g stroke="#D96B27" stroke-width="11" stroke-linecap="round" fill="none"><circle cx="120" cy="40" r="14"/><line x1="120" y1="54" x2="120" y2="124"/><line x1="92" y1="74" x2="148" y2="74"/><path d="M74 102c8 22 28 32 46 32s38-10 46-32"/></g></svg>'
       )
@@ -89,7 +89,7 @@
       title: 'Yosunlu PET Şişe',
       type: 'plastic',
       metricPercent: 84,
-      photoDataUrl: 'https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&w=640&q=80',
+      photoDataUrl: './assets/photos/plastic-bottle.jpg',
       fallbackUrl: svgToDataUrl(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#0B4F5C"/><path d="M98 30h44v12l12 18v66c0 10-8 16-18 16h-32c-10 0-18-6-18-16V60l12-18V30z" fill="#7AE6D4" opacity="0.85"/></svg>'
       )
@@ -100,7 +100,7 @@
       title: 'Aşınmış İskele Tahtası',
       type: 'wood',
       metricPercent: 66,
-      photoDataUrl: 'https://images.unsplash.com/photo-1509225770129-fbcf8a696c0b?auto=format&fit=crop&w=640&q=80',
+      photoDataUrl: './assets/photos/driftwood.jpg',
       fallbackUrl: svgToDataUrl(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#063744"/><path d="M36 62l156-22 14 48-152 34-18-60z" fill="#9E7348"/></svg>'
       )

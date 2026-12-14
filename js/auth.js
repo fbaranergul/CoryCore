@@ -261,14 +261,22 @@
     renderAccountMenu(user);
     isAccountOpen = true;
     const card = qs('account-morph-card');
-    if (card) card.classList.add('is-open');
+    if (card) {
+      card.classList.add('is-open');
+      card.setAttribute('aria-hidden', 'false');
+      card.parentElement?.classList.add('is-open');
+    }
     qs('account-trigger-btn')?.setAttribute('aria-expanded', 'true');
   }
 
   function closeAccountMenu() {
     isAccountOpen = false;
     const card = qs('account-morph-card');
-    if (card) card.classList.remove('is-open');
+    if (card) {
+      card.classList.remove('is-open');
+      card.setAttribute('aria-hidden', 'true');
+      card.parentElement?.classList.remove('is-open');
+    }
     qs('account-trigger-btn')?.setAttribute('aria-expanded', 'false');
   }
 
@@ -280,6 +288,9 @@
   function renderAccountMenu(user = CoryCore.State.getCurrentUser()) {
     const body = qs('account-morph-inner');
     if (!body || !user) return;
+
+    const panelName = qs('account-panel-username');
+    if (panelName) panelName.textContent = user.username;
 
     const state = CoryCore.State.getState();
     const summary = CoryCore.State.getUserAccessSummary(user);
@@ -464,10 +475,15 @@
     qs('form-login')?.addEventListener('submit', handleLoginSubmit);
     qs('form-register')?.addEventListener('submit', handleRegisterSubmit);
 
-    // Sağ üst morphing hesap menüsü
+    // Sağ üst hesap paneli aç/kapa
     qs('account-trigger-btn')?.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleAccountMenu();
+    });
+
+    qs('account-panel-close')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeAccountMenu();
     });
 
     document.addEventListener('click', (e) => {

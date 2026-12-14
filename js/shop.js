@@ -32,7 +32,7 @@
       price: 600,
       prefix: 'SABUN',
       icon: 'sparkles',
-      imageUrl: 'https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=640&q=80',
+      imageUrl: './assets/photos/natural-soap.jpg',
       fallbackUrl: makeFallbackSvg('#0D6B7D', '#12B89A', '🧼')
     },
     {
@@ -42,7 +42,7 @@
       price: 350,
       prefix: 'CANTA',
       icon: 'shopping-bag',
-      imageUrl: 'https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=640&q=80',
+      imageUrl: './assets/photos/tote-bag.jpg',
       fallbackUrl: makeFallbackSvg('#063744', '#0ABAB5', '👜')
     },
     {
@@ -52,7 +52,7 @@
       price: 520,
       prefix: 'ADALAR',
       icon: 'award',
-      imageUrl: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=640&q=80',
+      imageUrl: './assets/photos/jam-jars.jpg',
       fallbackUrl: makeFallbackSvg('#0B4F5C', '#24B3A8', '🍯')
     },
     {
@@ -82,7 +82,7 @@
       price: 850,
       prefix: 'MAGNET',
       icon: 'wrench',
-      imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=80',
+      imageUrl: './assets/photos/magnet-kit.jpg',
       fallbackUrl: makeFallbackSvg('#0B4F5C', '#0ABAB5', '🧲')
     },
     {

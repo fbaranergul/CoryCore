@@ -14,9 +14,9 @@
   <!-- Leaflet.js Harita & Heatmap Kütüphanesi -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
 
-  <!-- Tasarım Sistemi ve Ana Stiller -->
-  <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/style.css" />
+  <!-- Tasarım Sistemi ve Ana Stiller (Göreli Yollar — GitHub Pages Uyumlu) -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
 
@@ -28,7 +28,7 @@
 
     <header class="cc-navbar">
       <a href="#home" class="cc-navbar__brand" aria-label="CoryCore Ana Sayfa">
-        <img src="assets/logo.svg" alt="CoryCore Logosu" class="cc-navbar__logo" />
+        <img src="./assets/logo.svg" alt="CoryCore Logosu" class="cc-navbar__logo" />
         <span class="cc-navbar__title">CoryCore</span>
       </a>
 
@@ -40,7 +40,7 @@
 
     <main class="cc-welcome-stage">
       <div class="cc-welcome-hero-left">
-        <img src="assets/logo.svg" alt="CoryCore Büyük Logo" class="cc-welcome-logo-big" />
+        <img src="./assets/logo.svg" alt="CoryCore Büyük Logo" class="cc-welcome-logo-big" />
       </div>
 
       <div class="cc-welcome-hero-right">
@@ -150,7 +150,7 @@
     </div>
 
     <!-- Sağ Alt Büyük, Yatay Çevrilmiş Yarı Opak CoryCore Logosu -->
-    <img src="assets/logo.svg" alt="" class="cc-bg-watermark-logo" aria-hidden="true" />
+    <img src="./assets/logo.svg" alt="" class="cc-bg-watermark-logo" aria-hidden="true" />
 
     <!-- Arka Planda Yüzen 14 Balık (Ambient Su Altı Akışı) -->
     <div class="cc-ambient-fish" aria-hidden="true">
@@ -175,10 +175,10 @@
       <div class="cc-page-wipe__wave"></div>
     </div>
 
-    <!-- Üst Bar: Sabit 72px — CoryCoin + Sağ Üst Morphing Hesap Kartı (Referans 1) -->
+    <!-- Üst Bar: Sabit 72px — CoryCoin + Sağ Üst Hesap Paneli -->
     <header class="cc-navbar">
       <a href="#home" id="app-brand-link" class="cc-navbar__brand" aria-label="CoryCore Ana Sayfa">
-        <img src="assets/logo.svg" alt="CoryCore Logosu" class="cc-navbar__logo" />
+        <img src="./assets/logo.svg" alt="CoryCore Logosu" class="cc-navbar__logo" />
         <span class="cc-navbar__title">CoryCore</span>
       </a>
 
@@ -189,22 +189,32 @@
         </button>
 
         <div class="cc-account-wrap">
-          <div id="account-morph-card" class="cc-account-morph">
-            <button
-              type="button"
-              id="account-trigger-btn"
-              class="cc-account-trigger cc-fill cc-fill--ink"
-              aria-expanded="false"
-              aria-label="Hesap Menüsü"
-            >
-              <span class="cc-user-avatar">
-                <span class="cc-icon cc-icon--xs" data-icon="user"></span>
-              </span>
-              <span id="nav-user-name" class="cc-user-name">kullanıcıadı</span>
-            </button>
-            <div class="cc-account-body">
-              <div id="account-morph-inner" class="cc-account-body__inner"></div>
+          <button
+            type="button"
+            id="account-trigger-btn"
+            class="cc-pill cc-pill--white cc-pill--user cc-fill cc-fill--ink"
+            aria-expanded="false"
+            aria-label="Hesap Menüsü"
+          >
+            <span class="cc-user-avatar">
+              <span class="cc-icon cc-icon--xs" data-icon="user"></span>
+            </span>
+            <span id="nav-user-name" class="cc-user-name">kullanıcıadı</span>
+          </button>
+
+          <div id="account-morph-card" class="cc-account-panel" aria-hidden="true">
+            <div class="cc-account-panel__head">
+              <div class="cc-account-panel__user">
+                <span class="cc-user-avatar">
+                  <span class="cc-icon cc-icon--xs" data-icon="user"></span>
+                </span>
+                <span id="account-panel-username" class="cc-user-name">kullanıcıadı</span>
+              </div>
+              <button type="button" id="account-panel-close" class="cc-account-close-btn" aria-label="Kapat">
+                <span class="cc-icon cc-icon--xs" data-icon="x"></span>
+              </button>
             </div>
+            <div id="account-morph-inner" class="cc-account-panel__body"></div>
           </div>
         </div>
       </div>
@@ -538,19 +548,19 @@
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
-  <!-- Modüler Vanilla JS Dosyaları -->
-  <script defer src="js/icons.js"></script>
-  <script defer src="js/cursor-fill.js"></script>
-  <script defer src="js/state.js"></script>
-  <script defer src="js/router.js"></script>
-  <script defer src="js/ocr.js"></script>
-  <script defer src="js/auth.js"></script>
-  <script defer src="js/waste.js"></script>
-  <script defer src="js/badges.js"></script>
-  <script defer src="js/recommendations.js"></script>
-  <script defer src="js/map.js"></script>
-  <script defer src="js/community.js"></script>
-  <script defer src="js/shop.js"></script>
-  <script defer src="js/app.js"></script>
+  <!-- Modüler Vanilla JS Dosyaları (Göreli Yollar — GitHub Pages Uyumlu) -->
+  <script defer src="./js/icons.js"></script>
+  <script defer src="./js/cursor-fill.js"></script>
+  <script defer src="./js/state.js"></script>
+  <script defer src="./js/router.js"></script>
+  <script defer src="./js/ocr.js"></script>
+  <script defer src="./js/auth.js"></script>
+  <script defer src="./js/waste.js"></script>
+  <script defer src="./js/badges.js"></script>
+  <script defer src="./js/recommendations.js"></script>
+  <script defer src="./js/map.js"></script>
+  <script defer src="./js/community.js"></script>
+  <script defer src="./js/shop.js"></script>
+  <script defer src="./js/app.js"></script>
 </body>
 </html>

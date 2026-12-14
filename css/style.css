@@ -296,9 +296,11 @@ svg {
   transition: background-color 220ms ease, color 220ms ease;
 }
 
-.cc-pill--user:hover .cc-user-avatar {
+.cc-pill--user:hover .cc-user-avatar,
+.cc-pill--user:hover .cc-user-avatar .cc-icon,
+.cc-pill--user:hover .cc-user-avatar svg {
   background: var(--cc-white);
-  color: var(--cc-ink);
+  color: var(--cc-ocean) !important;
 }
 
 .cc-user-name {
@@ -3609,93 +3611,96 @@ svg {
 }
 
 /* ==========================================================================
-   SAĞ ÜST MORPHING HESAP MENÜSÜ (REFERANS GÖRSEL 1 — POPUP'SIZ)
+   SAĞ ÜST HESAP PANELİ (GLITCH'SİZ ABSOLUTE DROPDOWN — HEADER'DA CURSOR-FILL KAPALI)
    ========================================================================== */
 .cc-account-wrap {
   position: relative;
-  height: 40px;
-  min-width: 146px;
+  display: inline-flex;
+  align-items: center;
 }
 
-.cc-account-morph {
+.cc-account-wrap.is-open #account-trigger-btn::before {
+  display: none !important;
+}
+
+.cc-account-panel {
   position: absolute;
   top: 0;
   right: 0;
-  width: auto;
-  min-width: 146px;
+  width: 312px;
   background-color: var(--cc-white);
   color: var(--cc-ocean);
-  border-radius: 20px;
-  box-shadow: var(--cc-shadow-xs);
-  overflow: hidden;
-  transition: width 280ms var(--cc-spring),
-              border-radius 260ms var(--cc-ease),
-              box-shadow 260ms ease;
-  z-index: 60;
-}
-
-.cc-account-morph.is-open {
-  width: 316px;
   border-radius: 24px 24px 28px 28px;
   box-shadow: 0 18px 46px rgba(6, 55, 68, 0.22);
+  padding: 10px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 65;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 180ms ease, transform 200ms var(--cc-spring), visibility 180ms ease;
 }
 
-.cc-account-trigger {
-  width: 100%;
-  height: 40px;
-  padding: 0 14px 0 9px;
+.cc-account-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Ana kapsayıcı ve üst başlıkta cursor-fill tamamen kapalı */
+.cc-account-panel::before,
+.cc-account-panel__head::before {
+  display: none !important;
+}
+
+.cc-account-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 2px 6px;
+  border-bottom: 1.5px solid var(--cc-surface-soft);
+}
+
+.cc-account-panel__user {
   display: flex;
   align-items: center;
   gap: 8px;
   font-family: var(--cc-font-display);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--cc-ocean);
-  border-radius: 20px;
-  text-align: left;
+  min-width: 0;
 }
 
-.cc-account-morph.is-open .cc-account-trigger {
-  height: 48px;
-  padding: 0 16px 0 12px;
-  border-radius: 24px 24px 0 0;
+.cc-account-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background-color: var(--cc-surface-soft);
+  color: var(--cc-ocean);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.cc-account-morph.is-open .cc-account-trigger:hover {
-  color: var(--cc-white) !important;
+.cc-account-close-btn:hover {
+  background-color: var(--cc-ocean);
+  color: var(--cc-white);
 }
 
-.cc-account-trigger:hover .cc-user-avatar,
-.cc-account-trigger:hover .cc-user-avatar .cc-icon,
-.cc-account-trigger:hover .cc-user-avatar svg {
-  background-color: var(--cc-white);
-  color: var(--cc-ocean) !important;
-}
-
-.cc-account-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 280ms var(--cc-spring), opacity 200ms ease;
-}
-
-.cc-account-morph.is-open .cc-account-body {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.cc-account-body__inner {
-  overflow: hidden;
+.cc-account-panel__body {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  padding: 0 14px;
-  transition: padding 240ms ease;
-}
-
-.cc-account-morph.is-open .cc-account-body__inner {
-  padding: 4px 14px 16px;
 }
 
 .cc-account-row {
@@ -3982,23 +3987,8 @@ svg {
     opacity: 0.1;
   }
 
-  .cc-account-wrap {
-    min-width: 112px;
-    height: 36px;
-  }
-
-  .cc-account-morph {
-    min-width: 112px;
-  }
-
-  .cc-account-morph.is-open {
+  .cc-account-panel {
     width: min(300px, calc(100vw - 24px));
-  }
-
-  .cc-account-trigger {
-    height: 36px;
-    font-size: 0.86rem;
-    padding: 0 10px 0 6px;
   }
 
   .cc-ocr-actions {

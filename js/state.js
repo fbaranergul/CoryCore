@@ -301,9 +301,9 @@
   }
 
   const SEED_WASTE_PHOTOS = {
-    wst_seed_1: 'https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&w=640&q=80',
-    wst_seed_2: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=640&q=80',
-    wst_seed_3: 'https://images.unsplash.com/photo-1484291470158-b8f8d608850d?auto=format&fit=crop&w=640&q=80'
+    wst_seed_1: './assets/photos/plastic-bottle.jpg',
+    wst_seed_2: './assets/photos/rusty-metal.jpg',
+    wst_seed_3: './assets/photos/fishing-line.jpg'
   };
 
   function createSeedWasteLibrary() {
@@ -430,9 +430,9 @@
           ? parsed.wasteCollection
           : defaults.wasteLibrary);
 
-      // Eski boş fotoğraflı örnek kayıtları gerçek stok fotoğraflarla zenginleştir
+      // Örnek kayıtları daima birebir tutarlı yerel fotoğraflarla güncelle
       const existingLibrary = rawLibrary.map((w) => {
-        if (!w.photoDataUrl && SEED_WASTE_PHOTOS[w.id]) {
+        if (SEED_WASTE_PHOTOS[w.id]) {
           return { ...w, photoDataUrl: SEED_WASTE_PHOTOS[w.id] };
         }
         return w;

@@ -9,12 +9,12 @@
   const CoryCore = (global.CoryCore = global.CoryCore || {});
 
   const ISTANBUL_CENTER = [41.0082, 28.9784];
-  // assets/ klasöründeki birebir özel kirlilik SVG dosya adları
+  // GitHub Pages / Linux uyumlu göreli ASCII dosya yolları
   const POLLUTION_PIN_URLS = {
-    critical: encodeURI('assets/kırmızıKirli.svg'),
-    high: encodeURI('assets/turuncuKirli.svg'),
-    medium: encodeURI('assets/sarıKirli.svg'),
-    low: encodeURI('assets/yesilKirli.svg')
+    critical: './assets/kirmizi-kirli.svg',
+    high: './assets/turuncu-kirli.svg',
+    medium: './assets/sari-kirli.svg',
+    low: './assets/yesil-kirli.svg'
   };
 
   let mapInstance = null;
@@ -72,7 +72,7 @@
 
     return global.L.divIcon({
       className: 'cc-leaflet-pin-icon',
-      html: `<div class="cc-map-pin-wrap ${isLocked ? 'is-locked' : ''}"><img src="assets/map-pin.svg" alt="İstasyon" />${lockBadge}</div>`,
+      html: `<div class="cc-map-pin-wrap ${isLocked ? 'is-locked' : ''}"><img src="./assets/map-pin.svg" alt="İstasyon" />${lockBadge}</div>`,
       iconSize: [38, 52],
       iconAnchor: [19, 52]
     });
@@ -150,7 +150,7 @@
         html: `
           <div class="cc-pollution-pin-wrap">
             <img class="cc-pollution-pin-bg" src="${iconUrl}" alt="${escapeHtml(z.severityLabel)}" />
-            <img class="cc-pollution-pin-logo" src="assets/logo.svg" alt="CoryCore" />
+            <img class="cc-pollution-pin-logo" src="./assets/logo.svg" alt="CoryCore" />
           </div>
         `,
         iconSize: [40, 56],
