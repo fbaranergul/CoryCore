@@ -137,15 +137,15 @@ svg {
   transform: scale(0.96);
 }
 
-/* Dolgu Renk Varyantları */
+/* Dolgu Renk Varyantları (Sunum Paleti: Koyu Petrol #0B4F5C & Canlı Yeşil #16D974) */
 .cc-fill--ink {
-  --fill-bg: var(--cc-ink);
+  --fill-bg: var(--cc-ocean);
   --fill-fg: var(--cc-white);
 }
 
 .cc-fill--green {
   --fill-bg: var(--cc-green-fill);
-  --fill-fg: var(--cc-ink);
+  --fill-fg: var(--cc-deep-navy);
 }
 
 .cc-fill--brand {
@@ -155,7 +155,7 @@ svg {
 
 .cc-fill--white {
   --fill-bg: var(--cc-white);
-  --fill-fg: var(--cc-ink);
+  --fill-fg: var(--cc-ocean);
 }
 
 .cc-fill--danger {
@@ -237,7 +237,7 @@ svg {
 }
 
 .cc-pill--black {
-  background-color: var(--cc-ink);
+  background-color: var(--cc-deep-navy);
   color: var(--cc-white);
   box-shadow: var(--cc-shadow-xs);
 }
@@ -271,7 +271,7 @@ svg {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--cc-ink);
+  background: var(--cc-deep-navy);
   color: var(--cc-white);
   display: inline-flex;
   align-items: center;
@@ -318,11 +318,11 @@ svg {
   inset: 0;
   background: linear-gradient(
     90deg,
-    #1AE86D 0%,
-    #4BEF8E 22%,
-    #8CF5B5 38%,
-    #D6FCE6 50%,
-    rgba(255, 255, 255, 0) 62%
+    #16D974 0%,
+    #4EE49B 22%,
+    #8CEFC0 38%,
+    #D9F7EA 50%,
+    rgba(249, 252, 251, 0) 62%
   );
 }
 
@@ -335,9 +335,9 @@ svg {
   height: 148px;
   background: linear-gradient(
     180deg,
-    #1D9A94 0%,
-    #5CD6C8 44%,
-    rgba(255, 255, 255, 0) 100%
+    #0F6E7D 0%,
+    #24B3A8 44%,
+    rgba(249, 252, 251, 0) 100%
   );
 }
 
@@ -423,7 +423,7 @@ svg {
 }
 
 .cc-welcome-btn--black {
-  background-color: var(--cc-ink);
+  background-color: var(--cc-deep-navy);
   color: var(--cc-white);
 }
 
@@ -471,9 +471,9 @@ svg {
   z-index: 1;
   background: linear-gradient(
     90deg,
-    #1AE86D 0%,
-    #8CF5B5 48%,
-    rgba(255, 255, 255, 0) 100%
+    #16D974 0%,
+    #8CEFC0 48%,
+    rgba(249, 252, 251, 0) 100%
   );
 }
 
@@ -487,9 +487,9 @@ svg {
   z-index: 2;
   background: linear-gradient(
     180deg,
-    #1D9A94 0%,
-    #5CD6C8 46%,
-    rgba(255, 255, 255, 0) 100%
+    #0F6E7D 0%,
+    #24B3A8 46%,
+    rgba(249, 252, 251, 0) 100%
   );
 }
 
@@ -730,7 +730,7 @@ svg {
 .cc-collection-card {
   border-radius: 26px 26px 16px 16px;
   overflow: hidden;
-  background-color: var(--cc-ink);
+  background-color: var(--cc-deep-navy);
   color: var(--cc-white);
   display: flex;
   flex-direction: column;
@@ -742,7 +742,7 @@ svg {
   position: relative;
   height: 136px;
   width: 100%;
-  background-color: var(--cc-ink);
+  background-color: var(--cc-deep-navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -813,7 +813,7 @@ svg {
 .cc-collection-add-card {
   border-radius: 26px 26px 16px 16px;
   overflow: hidden;
-  background-color: var(--cc-ink);
+  background-color: var(--cc-deep-navy);
   color: var(--cc-white);
   display: flex;
   flex-direction: column;
@@ -1694,7 +1694,7 @@ svg {
   width: 100%;
   height: 50px;
   border-radius: var(--cc-radius-pill);
-  background: var(--cc-ink);
+  background: var(--cc-deep-navy);
   color: var(--cc-white);
   font-family: var(--cc-font-display);
   font-size: 1.06rem;
@@ -1943,9 +1943,9 @@ svg {
     padding: 0 12px;
     background: linear-gradient(
       180deg,
-      rgba(29, 154, 148, 0.96) 0%,
-      rgba(92, 214, 200, 0.86) 76%,
-      rgba(92, 214, 200, 0) 100%
+      rgba(15, 110, 125, 0.96) 0%,
+      rgba(36, 179, 168, 0.86) 76%,
+      rgba(249, 252, 251, 0) 100%
     );
   }
 
@@ -2004,7 +2004,7 @@ svg {
     justify-content: space-around;
     padding: 16px 10px 8px;
     gap: 4px;
-    background: linear-gradient(0deg, #1AE86D 0%, rgba(140, 245, 181, 0.85) 55%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(0deg, #16D974 0%, rgba(140, 239, 192, 0.85) 55%, rgba(249, 252, 251, 0) 100%);
     border-top: none;
     box-shadow: none;
   }
@@ -3250,5 +3250,195 @@ svg {
 
   .cc-coupons-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   ADIM 5: "HOŞ GELDİN KAŞİF!", "SANA ÖZEL DALIŞ NOKTASI" & KİRLİLİK PİN LOGOSU
+   ========================================================================== */
+.cc-home-greeting {
+  font-family: var(--cc-font-display);
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cc-ocean);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.cc-page--home .cc-page__title {
+  margin-bottom: 20px;
+}
+
+/* Ana Sayfa: Sana Özel Dalış Noktası (Etkinlik Tabanlı Canlı Öneri Kartı) */
+.cc-home-dive-card {
+  width: 100%;
+  border-radius: 30px 30px 14px 14px;
+  background-color: var(--cc-deep-navy);
+  color: var(--cc-white);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--cc-shadow-sm);
+}
+
+.cc-home-dive-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cc-home-dive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-grad-action-box);
+  color: var(--cc-deep-navy);
+  font-family: var(--cc-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.cc-home-dive-match {
+  padding: 4px 12px;
+  border-radius: var(--cc-radius-pill);
+  background-color: rgba(228, 245, 242, 0.14);
+  color: #B6F8DB;
+  font-family: var(--cc-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cc-home-dive-card__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cc-home-dive-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cc-home-dive-card__title {
+  font-family: var(--cc-font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cc-white);
+  line-height: 1.2;
+}
+
+.cc-home-dive-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cc-home-dive-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--cc-radius-pill);
+  background-color: rgba(249, 252, 251, 0.12);
+  color: var(--cc-warm-white);
+  font-family: var(--cc-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.cc-home-dive-chip--coin {
+  background: var(--cc-grad-action-box);
+  color: var(--cc-deep-navy);
+}
+
+.cc-home-dive-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cc-home-dive-btn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--cc-radius-pill);
+  font-family: var(--cc-font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.cc-home-dive-btn--map {
+  background-color: var(--cc-surface-soft);
+  color: var(--cc-ocean);
+}
+
+.cc-home-dive-btn--join {
+  background: var(--cc-grad-action-box);
+  color: var(--cc-deep-navy);
+}
+
+.cc-home-dive-btn--join.is-joined {
+  background-color: var(--cc-white);
+  color: var(--cc-ocean);
+}
+
+/* Kirlilik Haritası L.divIcon Pin + Merkezde Keskin Beyaz CoryCore Logosu */
+.cc-pollution-pin-wrap {
+  position: relative;
+  width: 40px;
+  height: 56px;
+  cursor: pointer;
+}
+
+.cc-pollution-pin-bg {
+  width: 40px;
+  height: 56px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgba(6, 55, 68, 0.3));
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.cc-pollution-pin-logo {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  transform: translateX(-50%) translateZ(0);
+  backface-visibility: hidden;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(6, 55, 68, 0.25));
+}
+
+@media (max-width: 768px) {
+  .cc-home-dive-card__main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-home-dive-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }

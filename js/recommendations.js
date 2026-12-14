@@ -16,6 +16,17 @@
     line: 'Misina'
   };
 
+  // Topluluk etkinlik bölgeleri -> harita odak koordinatları ve eşleşen kirlilik/istasyon noktası
+  const REGION_LOOKUP = {
+    'Kadıköy': { lat: 40.9906, lng: 29.0235, zoneId: 'pz_kadikoy', stationId: 'st_kadikoy_04' },
+    'Karaköy / Haliç': { lat: 41.0285, lng: 28.958, zoneId: 'pz_halic', stationId: 'st_karakoy_02' },
+    'Beşiktaş': { lat: 41.0418, lng: 29.0075, zoneId: 'pz_besiktas', stationId: 'st_besiktas_07' },
+    'Zeytinburnu': { lat: 40.9862, lng: 28.9052, zoneId: 'pz_zeytinburnu', stationId: 'st_zeytinburnu_09' },
+    'Büyükçekmece': { lat: 41.0165, lng: 28.5842, zoneId: 'pz_buyukcekmece', stationId: 'st_buyukcekmece_12' },
+    'Adalar': { lat: 40.8695, lng: 29.1275, zoneId: 'pz_adalar', stationId: 'st_adalar_11' },
+    'Sarıyer': { lat: 41.1672, lng: 29.0572, zoneId: 'pz_sariyer', stationId: 'st_sariyer_15' }
+  };
+
   const TARGET_CATALOG = {
     metal: [
       { title: 'Paslı Demir / Çapa', icon: 'wrench', badge: '+260', action: 'waste' },
@@ -53,11 +64,20 @@
 
     const typeCounts = {};
     const visitedStationIds = new Set();
+    const visitedRegions = new Set();
 
     library.forEach((item) => {
       const t = item.type || 'plastic';
       typeCounts[t] = (typeCounts[t] || 0) + 1;
       if (item.stationId) visitedStationIds.add(item.stationId);
+      if (item.stationName) {
+        Object.keys(REGION_LOOKUP).forEach((reg) => {
+          const shortKey = reg.split('/')[0].trim().toLowerCase();
+          if (item.stationName.toLowerCase().includes(shortKey)) {
+            visitedRegions.add(reg);
+          }
+        });
+      }
     });
 
     let topType = allowDeep ? 'line' : 'metal';
@@ -73,9 +93,70 @@
       topType,
       topTypeLabel: WASTE_LABELS[topType] || 'Plastik',
       visitedStationIds,
+      visitedRegions,
       allowDeep,
       totalCollected: library.length
     };
+  }
+
+  /**
+   * Kaşifin toplama geçmişi ve kullanıcı rolüne göre Topluluk Etkinliklerinden
+   * en uygun dalış / temizlik noktasını seçer (Ana Sayfa "Sana Özel Dalış Noktası")
+   */
+  function recommendDiveEvent(state = CoryCore.State.getState()) {
+    const profile = analyzeUserProfile(state);
+    const events = state.communityEvents || [];
+    const joinedIds = state.joinedEventIds || [];
+
+    // Güvenlik Kuralı: Amatör veya onaysız Pro yalnızca Sığ Su / Amatör Açık etkinlikleri görür
+    const eligible = events.filter((evt) => profile.allowDeep || evt.roleScope !== 'pro');
+    if (eligible.length === 0) return null;
+
+    const scored = eligible
+      .map((evt) => {
+        let score = 10;
+        const reasons = [];
+        const isJoined = joinedIds.includes(evt.id);
+
+        if (evt.wasteType === profile.topType) {
+          score += 45;
+          reasons.push(`${profile.topTypeLabel} Geçmişin`);
+        }
+
+        if (profile.visitedRegions.has(evt.region)) {
+          score += 24;
+          reasons.push('Tanıdık Bölge');
+        }
+
+        if (profile.allowDeep && evt.roleScope === 'pro') {
+          score += 28;
+          reasons.push('Pro Derin Su');
+        }
+
+        if (!isJoined) {
+          score += 14;
+        }
+
+        if (evt.kind === 'event') {
+          score += 8;
+        }
+
+        const spot = REGION_LOOKUP[evt.region] || REGION_LOOKUP['Kadıköy'];
+        return {
+          event: evt,
+          score,
+          isJoined,
+          matchReason: reasons[0] || (evt.roleScope === 'pro' ? 'Pro Dalgıç' : 'Sığ Su Uygun'),
+          roleLabel: evt.roleScope === 'pro' ? 'Pro Dalgıç' : 'Sığ Su',
+          lat: spot.lat,
+          lng: spot.lng,
+          zoneId: spot.zoneId,
+          stationId: spot.stationId
+        };
+      })
+      .sort((a, b) => b.score - a.score);
+
+    return scored[0] || null;
   }
 
   /**
@@ -213,8 +294,10 @@
   }
 
   CoryCore.Recommendations = {
+    REGION_LOOKUP,
     analyzeUserProfile,
     computeRecommendations,
+    recommendDiveEvent,
     render
   };
 })(window);

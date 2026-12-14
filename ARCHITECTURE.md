@@ -192,3 +192,24 @@ Tüm modüller `window.CoryCore` global ad alanı altında izole biçimde (IIFE)
 ### 9.4 `js/shop.js` (`CoryCore.Shop`)
 - `SHOP_CATALOG`: 8 ödül kartı (4 Kadın Kooperatifi, Sıfır Atık, Dalış Ekipmanı, Kıyı Ekipmanı, Doğa Katkısı).
 - `handlePurchase(itemId)` → `CoryCore.State.redeemShopItem(item, code)`: Yeterli bakiye kontrolü yapar, bakiyeyi canlı düşürür, `CORY-<PREFIX>-<4 HANE>` kodunu `state.coupons` dizisine (`localStorage`) kaydeder ve kopyalanabilir dijital kupon modalını açar.
+
+
+---
+
+## 10. Adım 5 — Sunum Renk Sistemi, Etkinlik Tabanlı Öneri ve `L.divIcon` Kirlilik Pin Mimarisi
+
+### 10.1 Sunum Uyumlu Renk Token'ları (`css/tokens.css`)
+- `--cc-ocean` / `--cc-ink`: `#0B4F5C` (ana başlıklar ve metinler)
+- `--cc-deep-navy`: `#063744` (yüksek kontrastlı koyu butonlar, koleksiyon kart üstleri, ana sayfa dalış öneri kartı)
+- `--cc-teal-top` → `--cc-turquoise` → `--cc-warm-white`: `#0F6E7D → #24B3A8 → #F9FCFB` (üst bar gradyanı)
+- `--cc-green` → `--cc-green-soft` → `--cc-warm-white`: `#16D974 → #8CEFC0 → #F9FCFB` (sol kenar ve mobil alt menü fade-out)
+- `--cc-surface-soft` / `--cc-ocean-soft`: `#E4F5F2` (ikincil kart ve rozet yüzeyleri)
+
+### 10.2 Etkinlik Tabanlı Dalış Noktası Önerisi (`js/recommendations.js` → `recommendDiveEvent`)
+- **Güvenlik Filtresi:** `!CoryCore.State.canAccessDeepWater()` ise yalnızca `roleScope !== 'pro'` (Sığ Su / Amatör Açık) topluluk etkinlikleri aday havuzuna alınır.
+- **Puanlama:** Baskın atık türü eşleşmesi (`+45`), geçmişte ziyaret edilen semt eşleşmesi (`+24`), onaylı Pro derin su önceliği (`+28`), henüz katılınmamış olma (`+14`) ve organize etkinlik türü (`+8`).
+- Ana sayfadaki `#home-dive-rec` kartı `Haritada Gör` (`CoryCore.Map.flyToEventSpot`) ve `Etkinliğe Katıl` (`CoryCore.State.toggleJoinEvent`) aksiyonlarıyla tam reaktif çalışır.
+
+### 10.3 `L.divIcon` Kirlilik Pin Logo Katmanı & Resize Koruması (`js/map.js`)
+- Her kirlilik noktası `.cc-pollution-pin-wrap` (`40×56px`) içinde alt katmanda `encodeURI`-korumalı renkli pin SVG (`kırmızıKirli.svg`, `turuncuKirli.svg`, `sarıKirli.svg`, `yesilKirli.svg`) ve üst merkezde (`top: 7px; width: 25px; height: 25px`) beyaz `assets/logo.svg` katmanıyla çizilir.
+- `L.HeatLayer.prototype._redraw` üzerine eklenen sıfır boyut tuval koruması (`width === 0 || height === 0` kontrolü) ile mobil/masaüstü pencere yeniden boyutlandırmalarında dahi konsol hatası oluşmaz.

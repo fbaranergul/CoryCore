@@ -168,3 +168,26 @@ Mevcut çalışan hiçbir JS fonksiyonu, state yapısı veya SPA yönlendirmesi 
 - `js/shop.js` (yeni)
 - `index.html`, `css/tokens.css`, `css/style.css`, `js/icons.js`, `js/state.js`, `js/waste.js`, `js/map.js`, `js/app.js`
 - `PROMPT_BOOK.md`, `ARCHITECTURE.md`
+
+
+---
+
+## ADIM 5 — Sunum Renk Uyumu, "Hoş Geldin Kaşif!", Etkinlik Tabanlı Dalış Noktası Önerisi ve Kirlilik Pin Logo Düzeltmesi
+
+### Tarih
+14 Aralık 2026
+
+### Yapılan Final Cila ve Bugfix'ler
+1. **Sunum Slaydıyla Renk ve Ton Uyumu (`css/tokens.css`, `css/style.css`):**
+   - Ana metin ve başlıklarda sert siyah yerine derin okyanus petrolü (`#0B4F5C`), yüksek kontrastlı butonlar ve koleksiyon kart üstlerinde derin deniz laciverti (`#063744`) uygulandı.
+   - Üst bar `#0F6E7D → #24B3A8 → #F9FCFB`, sol kenar ve mobil alt bar `#16D974 → #8CEFC0 → #F9FCFB` geçişine çekildi; zemin `#F9FCFB`, ikincil kart/rozet yüzeyleri `#E4F5F2` deniz köpüğü tonuna sabitlendi.
+   - Cursor-origin dolgu renkleri koyu petrol (`#0B4F5C`) ve canlı CoryCore yeşili (`#16D974`) ile harmonize edildi.
+2. **Ana Sayfa "Hoş geldin Kaşif!" Karşılaması (`index.html`):**
+   - Ana sayfanın en üstüne derin okyanus petrolü renginde **"Hoş geldin Kaşif!"** karşılaması ve hemen altına **"Ne yapmak istersin?"** hiyerarşisi eklendi.
+3. **Etkinlik Tabanlı Canlı "Sana Özel Dalış Noktası" Önerisi (`js/recommendations.js`, `js/app.js`, `js/map.js`):**
+   - `recommendDiveEvent(state)` fonksiyonu kaşifin `wasteLibrary` toplama geçmişini (baskın atık türü + geçmiş bölgeler) ve aktif rol güvenlik kuralını analiz ederek Topluluk Etkinlikleri arasından en uygun dalış/temizlik noktasını seçer (Amatör veya onaysız Pro kullanıcıya asla derin su etkinliği önerilmez).
+   - Ana sayfada **`Haritada Gör`** (`CoryCore.Map.flyToEventSpot`) ve **`Etkinliğe Katıl`** / **`Katıldın`** aksiyonlarını içeren canlı kart eklendi.
+4. **Kirlilik Haritası Pin Logo Hatası Düzeltmesi (`js/map.js`, `css/style.css`):**
+   - Kirlilik yoğunluğu pinleri `L.divIcon` yapısına geçirilerek alt katmanda `encodeURI(...)` ile yüklenen renkli kirlilik SVG'si (`kırmızıKirli.svg`, `turuncuKirli.svg`, `sarıKirli.svg`, `yesilKirli.svg`), tam merkez üstünde ise `assets/logo.svg` (beyaz CoryCore logosu, `25×25px`) taşmadan ve 0×404 ile hizalandı.
+   - Gizli sekmede pencere yeniden boyutlandırmasında `leaflet-heat` `0px` tuval hatasını engelleyen `_redraw` koruması eklendi.
+5. **Jüriye Hazır Dokümantasyon:** `README.md`, `PROMPT_BOOK.md` ve `ARCHITECTURE.md` final sunuma uygun biçimde güncellendi.

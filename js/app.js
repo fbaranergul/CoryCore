@@ -141,6 +141,9 @@
       CoryCore.CursorFill?.bindElement(rolePill);
     }
 
+    // Orta Satır: Kaşifin geçmişi ve rolüne göre Topluluk Etkinliklerinden "Sana Özel Dalış Noktası"
+    renderHomeDiveRec(state);
+
     // Alt Satır: Son 2 Atık + 1 CoryAI Bölge Önerisi
     const quickRow = document.getElementById('home-quick-row');
     if (!quickRow) return;
@@ -207,6 +210,94 @@
 
     CoryCore.Icons.hydrateAll(quickRow);
     CoryCore.CursorFill?.bindAll(quickRow);
+  }
+
+  /**
+   * Ana Sayfa "Sana Özel Dalış Noktası" kartını topluluk etkinlikleri + geçmişe göre canlı çizer
+   */
+  function renderHomeDiveRec(state) {
+    const host = document.getElementById('home-dive-rec');
+    if (!host || !CoryCore.Recommendations?.recommendDiveEvent) return;
+
+    const rec = CoryCore.Recommendations.recommendDiveEvent(state);
+    if (!rec || !rec.event) {
+      host.innerHTML = '';
+      return;
+    }
+
+    const evt = rec.event;
+    const joinBtnCls = rec.isJoined
+      ? 'cc-home-dive-btn cc-home-dive-btn--join is-joined cc-fill cc-fill--ink'
+      : 'cc-home-dive-btn cc-home-dive-btn--join cc-fill cc-fill--white';
+
+    host.innerHTML = `
+      <article class="cc-home-dive-card">
+        <div class="cc-home-dive-card__top">
+          <span class="cc-home-dive-badge">
+            <span class="cc-icon cc-icon--xs" data-icon="sparkles"></span>
+            <span>Sana Özel Dalış Noktası</span>
+          </span>
+          <span class="cc-home-dive-match">${escapeHtml(rec.matchReason)}</span>
+        </div>
+
+        <div class="cc-home-dive-card__main">
+          <div class="cc-home-dive-card__info">
+            <h2 class="cc-home-dive-card__title">${escapeHtml(evt.title)}</h2>
+            <div class="cc-home-dive-chips">
+              <span class="cc-home-dive-chip">
+                <span class="cc-icon cc-icon--xs" data-icon="map-pin"></span>
+                <span>${escapeHtml(evt.region)}</span>
+              </span>
+              <span class="cc-home-dive-chip">
+                <span class="cc-icon cc-icon--xs" data-icon="clock"></span>
+                <span>${escapeHtml(evt.dateTime)}</span>
+              </span>
+              <span class="cc-home-dive-chip">
+                <span class="cc-icon cc-icon--xs" data-icon="${evt.roleScope === 'pro' ? 'anchor' : 'compass'}"></span>
+                <span>${rec.roleLabel}</span>
+              </span>
+              <span class="cc-home-dive-chip cc-home-dive-chip--coin">
+                <span class="cc-icon cc-icon--xs" data-icon="fish"></span>
+                <span>+${evt.bonusCoin}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="cc-home-dive-actions">
+            <button type="button" id="home-dive-map-btn" class="cc-home-dive-btn cc-home-dive-btn--map cc-fill cc-fill--ink">
+              <span class="cc-icon cc-icon--sm" data-icon="map"></span>
+              <span>Haritada Gör</span>
+            </button>
+            <button type="button" id="home-dive-join-btn" class="${joinBtnCls}">
+              <span class="cc-icon cc-icon--sm" data-icon="${rec.isJoined ? 'check' : 'plus'}"></span>
+              <span>${rec.isJoined ? 'Katıldın' : 'Etkinliğe Katıl'}</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+
+    host.querySelector('#home-dive-map-btn')?.addEventListener('click', () => {
+      CoryCore.Router.navigate('map');
+      setTimeout(() => CoryCore.Map?.flyToEventSpot(rec), 140);
+    });
+
+    host.querySelector('#home-dive-join-btn')?.addEventListener('click', () => {
+      const res = CoryCore.State.toggleJoinEvent(evt.id);
+      if (!res.ok && res.reason === 'pro_required') {
+        CoryCore.toast('Derin su etkinliği için onaylı Pro Dalgıç lisansı gerekir.', 'warning');
+        return;
+      }
+      if (res.ok) {
+        CoryCore.toast(
+          res.joined ? `${evt.title} etkinliğine katıldın!` : 'Katılım iptal edildi.',
+          res.joined ? 'success' : 'info'
+        );
+      }
+    });
+
+    CoryCore.Icons.hydrateAll(host);
+    CoryCore.CursorFill?.bindAll(host);
   }
 
   function escapeHtml(text) {

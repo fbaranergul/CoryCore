@@ -142,14 +142,19 @@
       });
     }
 
-    // 2) Özel CoryCore kirlilik SVG işaretçileri (L.icon — kırmızı/turuncu/sarı/yeşil)
+    // 2) L.divIcon Kirlilik Pin İşaretçisi: Alt katmanda renkli kirlilik SVG + merkezde beyaz CoryCore logosu
     zones.forEach((z) => {
       const iconUrl = POLLUTION_PIN_URLS[z.severity] || POLLUTION_PIN_URLS.high;
-      const pollutionIcon = global.L.icon({
-        iconUrl,
-        iconSize: [38, 53],
-        iconAnchor: [19, 53],
-        className: 'cc-pollution-pin-icon'
+      const pollutionIcon = global.L.divIcon({
+        className: 'cc-leaflet-pin-icon',
+        html: `
+          <div class="cc-pollution-pin-wrap">
+            <img class="cc-pollution-pin-bg" src="${iconUrl}" alt="${escapeHtml(z.severityLabel)}" />
+            <img class="cc-pollution-pin-logo" src="assets/logo.svg" alt="CoryCore" />
+          </div>
+        `,
+        iconSize: [40, 56],
+        iconAnchor: [20, 56]
       });
 
       const marker = global.L.marker([z.lat, z.lng], {
@@ -332,6 +337,21 @@
     openPollutionDrawer(z);
   }
 
+  /**
+   * Ana Sayfa "Sana Özel Dalış Noktası" kartından Haritada Gör tıklandığında odaklanır
+   */
+  function flyToEventSpot(rec) {
+    if (!rec) return;
+    ensureMap();
+    if (rec.zoneId) {
+      flyToZone(rec.zoneId);
+      return;
+    }
+    if (mapInstance && typeof rec.lat === 'number' && typeof rec.lng === 'number') {
+      mapInstance.flyTo([rec.lat, rec.lng], 13, { duration: 0.85 });
+    }
+  }
+
   function sync() {
     if (mapInstance) {
       renderLayers();
@@ -348,6 +368,16 @@
   }
 
   function init() {
+    // Gizli sekmede pencere yeniden boyutlanınca leaflet.heat 0px canvas hatasını önle
+    if (global.L && global.L.HeatLayer && global.L.HeatLayer.prototype && !global.L.HeatLayer.prototype._ccSafePatched) {
+      const origRedraw = global.L.HeatLayer.prototype._redraw;
+      global.L.HeatLayer.prototype._redraw = function () {
+        if (!this._canvas || this._canvas.width === 0 || this._canvas.height === 0) return;
+        return origRedraw.apply(this, arguments);
+      };
+      global.L.HeatLayer.prototype._ccSafePatched = true;
+    }
+
     document.getElementById('btn-map-stations')?.addEventListener('click', () => setMode('stations'));
     document.getElementById('btn-map-heatmap')?.addEventListener('click', () => setMode('heatmap'));
 
@@ -364,6 +394,7 @@
     setMode,
     sync,
     flyToZone,
+    flyToEventSpot,
     closeDrawer
   };
 })(window);

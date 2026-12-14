@@ -1,51 +1,52 @@
 /* ==========================================================================
-   CoryCore Design Tokens — Adım 2 (Minimal Figma Dili & Cursor-Origin Dolgu)
+   CoryCore Design Tokens — Adım 5 (Sunum Slaydı Renk Uyumu & Final Cila)
    ========================================================================== */
 
 :root {
-  /* Ana Marka Renkleri (Figma + Marka Afişi Harmanı) */
-  --cc-green: #1AE86D;
-  --cc-green-vivid: #00E66B;
-  --cc-green-fill: #00D964;
-  --cc-green-soft: #8CF5B5;
-  --cc-mint: #00E5C8;
-  --cc-turquoise: #5CD6C8;
-  --cc-teal-top: #1D9A94;
+  /* Sunum Slaydıyla Harmonize Marka Renkleri */
+  --cc-green: #16D974;
+  --cc-green-vivid: #16D974;
+  --cc-green-fill: #16D974;
+  --cc-green-soft: #8CEFC0;
+  --cc-mint: #24B3A8;
+  --cc-turquoise: #24B3A8;
+  --cc-teal-top: #0F6E7D;
   --cc-ocean: #0B4F5C;
-  --cc-ocean-deep: #073842;
-  --cc-ocean-soft: #E9F5F6;
+  --cc-ocean-deep: #063744;
+  --cc-ocean-soft: #E4F5F2;
 
-  /* Nötr ve Yüksek Kontrast Renkler */
+  /* Sıcak Temiz Beyaz Zemin & Derin Okyanus Metin Hiyerarşisi */
   --cc-white: #FFFFFF;
-  --cc-warm-white: #FAFDFB;
-  --cc-surface: #F7FEFC;
-  --cc-surface-soft: #EEF8F5;
-  --cc-border: #DFEFEA;
-  --cc-black: #0A0D0C;
-  --cc-ink: #111827;
-  --cc-ink-muted: #52635D;
+  --cc-warm-white: #F9FCFB;
+  --cc-surface: #F3FAF8;
+  --cc-surface-soft: #E4F5F2;
+  --cc-border: #D2EBE6;
+  --cc-black: #0B4F5C;
+  --cc-ink: #0B4F5C;
+  --cc-deep-navy: #063744;
+  --cc-ink-muted: #3A6D77;
 
   /* Durum Renkleri */
   --cc-warning-bg: #FFF7E0;
   --cc-warning-border: #F5C85B;
   --cc-warning-ink: #8A5800;
 
-  --cc-success-bg: #E6FDF0;
-  --cc-success-border: #4EE592;
+  --cc-success-bg: #E4F9EE;
+  --cc-success-border: #4EE095;
   --cc-success-ink: #086B34;
 
-  --cc-info-bg: #E7F9FB;
+  --cc-info-bg: #E4F5F2;
   --cc-info-border: #6DDCE6;
-  --cc-info-ink: #0B5E6B;
+  --cc-info-ink: #0B4F5C;
 
-  --cc-danger: #E03E4E;
+  --cc-danger: #D93848;
   --cc-danger-bg: #FDECEF;
 
-  /* İmzalı Figma Gradyanları */
-  --cc-grad-action-box: linear-gradient(180deg, #00E5C8 0%, #00E66B 100%);
-  --cc-grad-card-face: linear-gradient(180deg, #D8FAF5 0%, #F7FEFC 100%);
-  --cc-grad-welcome-pill: linear-gradient(180deg, #10F070 0%, #00E666 100%);
-  --cc-grad-brand-accent: linear-gradient(135deg, #1AE86D 0%, #00E5C8 100%);
+  /* Sunumla Uyumlu Gradyanlar */
+  --cc-grad-action-box: linear-gradient(180deg, #24B3A8 0%, #16D974 100%);
+  --cc-grad-card-face: linear-gradient(180deg, #E4F5F2 0%, #F9FCFB 100%);
+  --cc-grad-welcome-pill: linear-gradient(180deg, #24B3A8 0%, #16D974 100%);
+  --cc-grad-brand-accent: linear-gradient(135deg, #16D974 0%, #24B3A8 100%);
 
   /* Tipografi */
   --cc-font-display: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
@@ -70,11 +71,11 @@
   --cc-radius-pill: 9999px;
 
   /* Yumuşak Gölgeler */
-  --cc-shadow-xs: 0 2px 8px rgba(10, 24, 18, 0.06);
-  --cc-shadow-sm: 0 6px 18px rgba(10, 24, 18, 0.08);
-  --cc-shadow-md: 0 12px 30px rgba(10, 24, 18, 0.11);
-  --cc-shadow-tooltip: 0 12px 32px rgba(10, 24, 18, 0.16);
-  --cc-shadow-lg: 0 20px 48px rgba(10, 24, 18, 0.16);
+  --cc-shadow-xs: 0 2px 8px rgba(6, 55, 68, 0.07);
+  --cc-shadow-sm: 0 6px 18px rgba(6, 55, 68, 0.1);
+  --cc-shadow-md: 0 12px 30px rgba(6, 55, 68, 0.12);
+  --cc-shadow-tooltip: 0 12px 32px rgba(6, 55, 68, 0.16);
+  --cc-shadow-lg: 0 20px 48px rgba(6, 55, 68, 0.18);
 
   /* Yaylı Cartoony Geçiş Eğrisi */
   --cc-ease: cubic-bezier(0.22, 1, 0.36, 1);

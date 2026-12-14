@@ -154,8 +154,9 @@
     <!-- Ana İçerik Alanı -->
     <main class="cc-main">
 
-      <!-- SEKME 1: ANA SAYFA (Figma Desktop - 1 — Ultra Minimal) -->
-      <section class="cc-page" data-page="home" aria-labelledby="home-heading">
+      <!-- SEKME 1: ANA SAYFA (Figma Desktop - 1 + Sunum Renk Uyumu) -->
+      <section class="cc-page cc-page--home" data-page="home" aria-labelledby="home-heading">
+        <div class="cc-home-greeting">Hoş geldin Kaşif!</div>
         <h1 id="home-heading" class="cc-page__title">Ne yapmak istersin?</h1>
 
         <div class="cc-home-actions-container">
@@ -175,7 +176,7 @@
           </button>
         </div>
 
-        <!-- Ana Sayfa Alt 2 Satır: Vizyon/Etki Kartı + Son Eklenenler & CoryAI Şeridi -->
+        <!-- Ana Sayfa Alt Satırlar: Vizyon/Etki + Sana Özel Dalış Noktası + Son Eklenenler -->
         <div class="cc-home-stack">
           <div class="cc-home-vision-card">
             <div class="cc-home-vision-left">
@@ -201,6 +202,9 @@
               <span id="home-role-pill-text">Kıyı / Sığ Su · Lisans Bekliyor</span>
             </button>
           </div>
+
+          <!-- Etkinlik Tabanlı Canlı "Sana Özel Dalış Noktası" Kartı -->
+          <div id="home-dive-rec" aria-live="polite"></div>
 
           <div id="home-quick-row" class="cc-home-quick-row" aria-live="polite"></div>
         </div>
