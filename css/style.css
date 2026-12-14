@@ -14,7 +14,7 @@
 html,
 body {
   height: 100%;
-  background-color: var(--cc-white);
+  background-color: var(--cc-warm-white);
   color: var(--cc-ink);
   font-family: var(--cc-font-body);
   font-size: 16px;
@@ -450,7 +450,7 @@ svg {
   position: relative;
   min-height: 100vh;
   width: 100%;
-  background-color: var(--cc-white);
+  background-color: var(--cc-warm-white);
 }
 
 .cc-app-frame-bg {
@@ -458,7 +458,7 @@ svg {
   inset: 0;
   z-index: var(--cc-z-bg);
   pointer-events: none;
-  background-color: var(--cc-white);
+  background-color: var(--cc-warm-white);
 }
 
 .cc-app-frame-bg::before {
@@ -626,10 +626,10 @@ svg {
   font-family: var(--cc-font-display);
   font-size: clamp(1.95rem, 2.8vw, 2.45rem);
   font-weight: 700;
-  color: var(--cc-black);
+  color: var(--cc-ocean);
   text-align: center;
   letter-spacing: -0.02em;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 /* ==========================================================================
@@ -2711,5 +2711,544 @@ svg {
 
   .cc-events-toolbar {
     justify-content: center;
+  }
+}
+
+
+/* ==========================================================================
+   ADIM 4: ARKA PLANDA YÜZEN BALIKLAR (AMBIENT KATMAN — DÜŞÜK CPU)
+   ========================================================================== */
+.cc-ambient-fish {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cc-swim-fish {
+  position: absolute;
+  color: var(--cc-ocean);
+  opacity: 0.09;
+  will-change: transform;
+}
+
+.cc-swim-fish svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes cc-swim-ltr {
+  0% { transform: translate3d(-120px, 0, 0); }
+  25% { transform: translate3d(26vw, -10px, 0); }
+  50% { transform: translate3d(55vw, 8px, 0); }
+  75% { transform: translate3d(84vw, -8px, 0); }
+  100% { transform: translate3d(calc(100vw + 120px), 2px, 0); }
+}
+
+@keyframes cc-swim-rtl {
+  0% { transform: translate3d(calc(100vw + 120px), 0, 0) scaleX(-1); }
+  25% { transform: translate3d(72vw, 10px, 0) scaleX(-1); }
+  50% { transform: translate3d(44vw, -9px, 0) scaleX(-1); }
+  75% { transform: translate3d(16vw, 7px, 0) scaleX(-1); }
+  100% { transform: translate3d(-120px, -2px, 0) scaleX(-1); }
+}
+
+.cc-swim-fish--1 { top: 20%; width: 42px; height: 24px; opacity: 0.11; animation: cc-swim-ltr 32s linear infinite; animation-delay: -6s; }
+.cc-swim-fish--2 { top: 38%; width: 30px; height: 18px; opacity: 0.08; color: var(--cc-teal-top); animation: cc-swim-rtl 26s linear infinite; animation-delay: -14s; }
+.cc-swim-fish--3 { top: 56%; width: 48px; height: 28px; opacity: 0.09; animation: cc-swim-ltr 40s linear infinite; animation-delay: -22s; }
+.cc-swim-fish--4 { top: 72%; width: 34px; height: 20px; opacity: 0.12; color: var(--cc-teal-top); animation: cc-swim-rtl 30s linear infinite; animation-delay: -9s; }
+.cc-swim-fish--5 { top: 84%; width: 28px; height: 16px; opacity: 0.1; animation: cc-swim-ltr 24s linear infinite; animation-delay: -18s; }
+.cc-swim-fish--6 { top: 28%; width: 26px; height: 15px; opacity: 0.08; animation: cc-swim-rtl 36s linear infinite; animation-delay: -3s; }
+
+/* ==========================================================================
+   ANA SAYFA ZENGİNLEŞTİRME — VİZYON/ETKİ KARTI & SON EKLENENLER ŞERİDİ
+   ========================================================================== */
+.cc-home-stack {
+  width: 100%;
+  max-width: 680px;
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cc-home-vision-card {
+  width: 100%;
+  padding: 18px 22px;
+  border-radius: 30px 30px 14px 14px;
+  background-color: var(--cc-warm-white);
+  border: 2px solid var(--cc-ocean);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--cc-shadow-xs);
+}
+
+.cc-home-vision-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cc-home-slogan {
+  font-family: var(--cc-font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cc-ocean);
+  line-height: 1.2;
+}
+
+.cc-home-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cc-counter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-ocean-soft);
+  color: var(--cc-ocean);
+  font-family: var(--cc-font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.cc-home-vision-card .cc-home-role-pill {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+/* Alt Satır: 2 Son Eklenen Atık + 1 CoryAI Hızlı Öneri */
+.cc-home-quick-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.cc-mini-card {
+  border-radius: 26px 26px 14px 14px;
+  background: var(--cc-grad-card-face);
+  border: 1.5px solid var(--cc-border);
+  padding: 14px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  color: var(--cc-ink);
+  box-shadow: var(--cc-shadow-xs);
+}
+
+.cc-mini-card--ai {
+  background: linear-gradient(180deg, #E2F4F6 0%, #FAFDFB 100%);
+  border-color: rgba(11, 79, 92, 0.28);
+}
+
+.cc-mini-card__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cc-mini-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-ocean);
+  color: var(--cc-white);
+  font-family: var(--cc-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.cc-mini-card:hover .cc-mini-card__tag {
+  background-color: var(--cc-green-fill);
+  color: var(--cc-ink);
+}
+
+.cc-mini-card__title {
+  font-family: var(--cc-font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-mini-card__foot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--cc-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   HARİTA: ÖRNEK / REFERANS ETİKETİ & ÖZEL KİRLİLİK SVG PİNİ
+   ========================================================================== */
+.cc-map-ref-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 410;
+  padding: 5px 12px;
+  border-radius: var(--cc-radius-pill);
+  background-color: rgba(11, 79, 92, 0.9);
+  color: var(--cc-white);
+  font-family: var(--cc-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  box-shadow: var(--cc-shadow-xs);
+}
+
+.cc-pollution-pin-icon img {
+  filter: drop-shadow(0 5px 10px rgba(10, 24, 18, 0.28));
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ==========================================================================
+   KOLEKSİYON SEKMELERİ, DETAY KARTI & ROZET SİSTEMİ
+   ========================================================================== */
+.cc-sub-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--cc-radius-pill);
+  background: var(--cc-grad-action-box);
+  margin-bottom: 22px;
+  box-shadow: 0 8px 22px rgba(0, 200, 140, 0.16);
+}
+
+.cc-sub-tab {
+  height: 38px;
+  padding: 0 20px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-white);
+  color: var(--cc-ocean);
+  font-family: var(--cc-font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cc-sub-tab.is-active {
+  background-color: var(--cc-ocean);
+  color: var(--cc-white);
+}
+
+.cc-collection-card {
+  cursor: pointer;
+}
+
+/* Koleksiyon Dijital Kart Detay Modalı */
+.cc-detail-hero {
+  position: relative;
+  height: 176px;
+  border-radius: 26px 26px 14px 14px;
+  background-color: var(--cc-ocean-deep);
+  color: var(--cc-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 2px solid var(--cc-ocean);
+}
+
+.cc-detail-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cc-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cc-detail-tile {
+  padding: 12px 14px;
+  border-radius: 20px 20px 12px 12px;
+  background-color: var(--cc-ocean-soft);
+  border: 1.5px solid rgba(11, 79, 92, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cc-detail-tile__label {
+  font-family: var(--cc-font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--cc-ocean);
+  opacity: 0.8;
+}
+
+.cc-detail-tile__val {
+  font-family: var(--cc-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cc-ink);
+}
+
+.cc-detail-reward {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 22px 22px 12px 12px;
+  background: var(--cc-grad-action-box);
+  color: var(--cc-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--cc-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* Rozetler Izgarası */
+.cc-badges-grid {
+  width: 100%;
+  max-width: 780px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.cc-badge-card {
+  border-radius: 28px 28px 14px 14px;
+  padding: 20px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  border: 2px solid var(--cc-border);
+  background-color: var(--cc-warm-white);
+  box-shadow: var(--cc-shadow-xs);
+}
+
+.cc-badge-card.is-unlocked {
+  border-color: var(--cc-ocean);
+  background: linear-gradient(180deg, #E6F8F4 0%, #FAFDFB 100%);
+}
+
+.cc-badge-card.is-locked {
+  opacity: 0.56;
+  filter: grayscale(0.7);
+}
+
+.cc-badge-icon-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 22px;
+  background-color: var(--cc-ocean);
+  color: var(--cc-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(11, 79, 92, 0.2);
+}
+
+.cc-badge-card.is-unlocked .cc-badge-icon-ring {
+  background: linear-gradient(135deg, var(--cc-ocean) 0%, var(--cc-green-fill) 100%);
+}
+
+.cc-badge-card__title {
+  font-family: var(--cc-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cc-ocean);
+}
+
+.cc-badge-pill {
+  padding: 4px 12px;
+  border-radius: var(--cc-radius-pill);
+  font-family: var(--cc-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: var(--cc-surface-soft);
+  color: var(--cc-ink);
+}
+
+.cc-badge-card.is-unlocked .cc-badge-pill {
+  background: var(--cc-grad-action-box);
+  color: var(--cc-ink);
+}
+
+/* ==========================================================================
+   MAĞAZA & KADIN KOOPERATİFLERİ (Desktop - 3 Kart Dili + Kuponlarım)
+   ========================================================================== */
+.cc-shop-grid {
+  width: 100%;
+  max-width: 820px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.cc-shop-card {
+  border-radius: 28px 28px 16px 16px;
+  overflow: hidden;
+  background-color: var(--cc-ocean);
+  color: var(--cc-white);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--cc-shadow-sm);
+}
+
+.cc-shop-card__top {
+  position: relative;
+  min-height: 132px;
+  padding: 16px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--cc-ocean) 0%, var(--cc-ocean-deep) 100%);
+}
+
+.cc-shop-card__partner {
+  padding: 3px 10px;
+  border-radius: var(--cc-radius-pill);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #B4F8DF;
+  font-family: var(--cc-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.cc-shop-card__title {
+  font-family: var(--cc-font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cc-shop-card__btn {
+  width: 100%;
+  padding: 12px 10px;
+  background: var(--cc-grad-action-box);
+  color: var(--cc-ink);
+  font-family: var(--cc-font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Kuponlarım Listesi */
+.cc-coupons-grid {
+  width: 100%;
+  max-width: 780px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.cc-coupon-card {
+  border-radius: 28px 28px 14px 14px;
+  background-color: var(--cc-warm-white);
+  border: 2px solid var(--cc-ocean);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--cc-shadow-xs);
+}
+
+.cc-coupon-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cc-coupon-card__title {
+  font-family: var(--cc-font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--cc-ocean);
+}
+
+.cc-coupon-code-box {
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 2px dashed var(--cc-ocean);
+  background-color: var(--cc-ocean-soft);
+  color: var(--cc-ocean-deep);
+  font-family: var(--cc-font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  user-select: all;
+}
+
+@media (max-width: 1024px) {
+  .cc-shop-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cc-home-vision-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cc-home-quick-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-badges-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .cc-shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .cc-coupons-grid {
+    grid-template-columns: 1fr;
   }
 }

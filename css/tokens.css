@@ -3,7 +3,7 @@
    ========================================================================== */
 
 :root {
-  /* Ana Marka Renkleri (Figma Referansı) */
+  /* Ana Marka Renkleri (Figma + Marka Afişi Harmanı) */
   --cc-green: #1AE86D;
   --cc-green-vivid: #00E66B;
   --cc-green-fill: #00D964;
@@ -11,9 +11,13 @@
   --cc-mint: #00E5C8;
   --cc-turquoise: #5CD6C8;
   --cc-teal-top: #1D9A94;
+  --cc-ocean: #0B4F5C;
+  --cc-ocean-deep: #073842;
+  --cc-ocean-soft: #E9F5F6;
 
   /* Nötr ve Yüksek Kontrast Renkler */
   --cc-white: #FFFFFF;
+  --cc-warm-white: #FAFDFB;
   --cc-surface: #F7FEFC;
   --cc-surface-soft: #EEF8F5;
   --cc-border: #DFEFEA;

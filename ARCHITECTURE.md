@@ -172,3 +172,23 @@ Tüm modüller `window.CoryCore` global ad alanı altında izole biçimde (IIFE)
 
 ### 8.3 `js/community.js` (`CoryCore.Community`)
 - `state.communityEvents` ve `state.joinedEventIds` üzerinden filtreleme (`Tümü`, `Amatör Açık`, `Pro Dalgıç`, `Katıldıklarım`), güvenli rol bazlı katılım (`toggleJoinEvent`) ve yeni etkinlik / kirlilik ihbarı oluşturma (`createCommunityEvent`) akışını yönetir. Yeni oluşturulan kirlilik ihbarları ilgili İstanbul semt koordinatıyla `state.pollutionZones` dizisine de otomatik eklenir.
+
+
+---
+
+## 9. Adım 4 — Ambient Balıklar, Özel Kirlilik SVG Haritası, Rozet Motoru ve Kadın Kooperatifleri Mağazası
+
+### 9.1 Marka Harmanı ve Ambient Balık Katmanı (`css/tokens.css`, `css/style.css`)
+- Yeni renk token'ları: `--cc-ocean: #0B4F5C`, `--cc-ocean-deep: #073842`, `--cc-ocean-soft: #E9F5F6`, `--cc-warm-white: #FAFDFB`.
+- `.cc-ambient-fish`: `position: fixed; z-index: 1; pointer-events: none;` katmanı içinde 6 farklı boyut ve hızda `translate3d` GPU animasyonlu balık SVG'si bulunur.
+
+### 9.2 Özel Kirlilik SVG İşaretçileri (`js/map.js`)
+- `POLLUTION_PIN_URLS` eşlemesi `encodeURI(...)` kullanarak `assets/kırmızıKirli.svg` (Kritik), `assets/turuncuKirli.svg` (Yüksek), `assets/sarıKirli.svg` (Orta) ve `assets/yesilKirli.svg` (Düşük) dosyalarını `L.icon({ iconSize: [38, 53], iconAnchor: [19, 53] })` olarak yükler.
+
+### 9.3 `js/badges.js` (`CoryCore.Badges`)
+- `BADGE_DEFINITIONS` içindeki 6 rozet her durum değişikliğinde `evaluate(state)` ile hesaplanır; yeni açılan rozetlerde anlık toast bildirimi tetiklenir.
+- `openWasteDetail(wasteId)`: `state.wasteLibrary` içindeki seçilen atık için fotoğraf/ikon, istasyon, tarih, bilimsel sensör ölçümü, su altı yaşı ve CoryCoin ödülünü dijital koleksiyon modalında açar.
+
+### 9.4 `js/shop.js` (`CoryCore.Shop`)
+- `SHOP_CATALOG`: 8 ödül kartı (4 Kadın Kooperatifi, Sıfır Atık, Dalış Ekipmanı, Kıyı Ekipmanı, Doğa Katkısı).
+- `handlePurchase(itemId)` → `CoryCore.State.redeemShopItem(item, code)`: Yeterli bakiye kontrolü yapar, bakiyeyi canlı düşürür, `CORY-<PREFIX>-<4 HANE>` kodunu `state.coupons` dizisine (`localStorage`) kaydeder ve kopyalanabilir dijital kupon modalını açar.

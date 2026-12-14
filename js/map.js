@@ -9,11 +9,12 @@
   const CoryCore = (global.CoryCore = global.CoryCore || {});
 
   const ISTANBUL_CENTER = [41.0082, 28.9784];
-  const SEVERITY_COLORS = {
-    critical: '#EF4444',
-    high: '#F97316',
-    medium: '#EAB308',
-    low: '#1AE86D'
+  // assets/ klasöründeki birebir özel kirlilik SVG dosya adları
+  const POLLUTION_PIN_URLS = {
+    critical: encodeURI('assets/kırmızıKirli.svg'),
+    high: encodeURI('assets/turuncuKirli.svg'),
+    medium: encodeURI('assets/sarıKirli.svg'),
+    low: encodeURI('assets/yesilKirli.svg')
   };
 
   let mapInstance = null;
@@ -141,37 +142,27 @@
       });
     }
 
-    // 2) Tıklanabilir çok katmanlı yumuşak radyal yoğunluk daireleri
+    // 2) Özel CoryCore kirlilik SVG işaretçileri (L.icon — kırmızı/turuncu/sarı/yeşil)
     zones.forEach((z) => {
-      const color = SEVERITY_COLORS[z.severity] || '#F97316';
-
-      const outerCircle = global.L.circle([z.lat, z.lng], {
-        radius: z.radius || 1500,
-        color: color,
-        weight: 1.5,
-        opacity: 0.45,
-        fillColor: color,
-        fillOpacity: 0.22
+      const iconUrl = POLLUTION_PIN_URLS[z.severity] || POLLUTION_PIN_URLS.high;
+      const pollutionIcon = global.L.icon({
+        iconUrl,
+        iconSize: [38, 53],
+        iconAnchor: [19, 53],
+        className: 'cc-pollution-pin-icon'
       });
 
-      const coreMarker = global.L.circleMarker([z.lat, z.lng], {
-        radius: 10,
-        color: '#FFFFFF',
-        weight: 2.5,
-        fillColor: color,
-        fillOpacity: 0.95
+      const marker = global.L.marker([z.lat, z.lng], {
+        icon: pollutionIcon,
+        title: `${z.name} — ${z.severityLabel}`
       });
 
-      const onZoneClick = (e) => {
+      marker.on('click', (e) => {
         global.L.DomEvent.stopPropagation(e);
         openPollutionDrawer(z);
-      };
+      });
 
-      outerCircle.on('click', onZoneClick);
-      coreMarker.on('click', onZoneClick);
-
-      outerCircle.addTo(pollutionCirclesLayer);
-      coreMarker.addTo(pollutionCirclesLayer);
+      marker.addTo(pollutionCirclesLayer);
     });
   }
 

@@ -71,6 +71,16 @@
   <div id="view-app" class="cc-app-shell is-hidden">
     <div class="cc-app-frame-bg" aria-hidden="true"></div>
 
+    <!-- Arka Planda Yüzen Küçük Balıklar (Ambient Katman) -->
+    <div class="cc-ambient-fish" aria-hidden="true">
+      <span class="cc-swim-fish cc-swim-fish--1"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--2"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--3"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--4"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--5"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--6"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
+    </div>
+
     <!-- Üst Bar: Sabit 72px — Yalnızca 2 Temiz Hap Rozet -->
     <header class="cc-navbar">
       <a href="#home" id="app-brand-link" class="cc-navbar__brand" aria-label="CoryCore Ana Sayfa">
@@ -165,11 +175,35 @@
           </button>
         </div>
 
-        <!-- Tek Satırlık Sade Yetki Hapı -->
-        <button type="button" id="home-role-pill" class="cc-home-role-pill cc-home-role-pill--pending cc-fill cc-fill--ink">
-          <span id="home-role-pill-icon" class="cc-icon cc-icon--sm" data-icon="shield-alert"></span>
-          <span id="home-role-pill-text">Kıyı / Sığ Su · Lisans Bekliyor</span>
-        </button>
+        <!-- Ana Sayfa Alt 2 Satır: Vizyon/Etki Kartı + Son Eklenenler & CoryAI Şeridi -->
+        <div class="cc-home-stack">
+          <div class="cc-home-vision-card">
+            <div class="cc-home-vision-left">
+              <div class="cc-home-slogan">Her temiz damla, daha iyi bir gelecek</div>
+              <div class="cc-home-counters">
+                <span class="cc-counter-chip">
+                  <span class="cc-icon cc-icon--xs" data-icon="library"></span>
+                  <span id="home-counter-waste">3 Atık</span>
+                </span>
+                <span class="cc-counter-chip">
+                  <span class="cc-icon cc-icon--xs" data-icon="clock"></span>
+                  <span id="home-counter-years">63 Yıl</span>
+                </span>
+                <span class="cc-counter-chip">
+                  <span class="cc-icon cc-icon--xs" data-icon="award"></span>
+                  <span id="home-counter-badges">3/6 Rozet</span>
+                </span>
+              </div>
+            </div>
+
+            <button type="button" id="home-role-pill" class="cc-home-role-pill cc-home-role-pill--pending cc-fill cc-fill--ink">
+              <span id="home-role-pill-icon" class="cc-icon cc-icon--sm" data-icon="shield-alert"></span>
+              <span id="home-role-pill-text">Kıyı / Sığ Su · Lisans Bekliyor</span>
+            </button>
+          </div>
+
+          <div id="home-quick-row" class="cc-home-quick-row" aria-live="polite"></div>
+        </div>
       </section>
 
       <!-- SEKME 2: HARİTALAR (İstasyonlar + Kirlilik Yoğunluğu + CoryAI Önerileri) -->
@@ -189,6 +223,7 @@
 
         <div class="cc-map-frame">
           <div id="istanbul-map" class="cc-leaflet-canvas"></div>
+          <span class="cc-map-ref-badge">Örnek / Referans verisidir</span>
 
           <div id="map-heat-legend" class="cc-heat-legend is-hidden" aria-label="Kirlilik Seviyeleri">
             <span class="cc-heat-legend__item"><span class="cc-heat-dot cc-heat-dot--critical"></span>Kritik</span>
@@ -225,23 +260,42 @@
         <div id="events-grid" class="cc-events-grid" aria-live="polite"></div>
       </section>
 
-      <!-- SEKME 4: KOLEKSİYON / ATIK KÜTÜPHANESİ (Figma Desktop - 3 — Canlı Grid) -->
+      <!-- SEKME 4: KOLEKSİYON / ATIK KÜTÜPHANESİ & ROZETLER (Figma Desktop - 3) -->
       <section class="cc-page is-hidden" data-page="collection" aria-labelledby="collection-heading">
         <h1 id="collection-heading" class="cc-page__title">Koleksiyon</h1>
+
+        <div class="cc-sub-tabs" role="tablist" aria-label="Koleksiyon Görünümü">
+          <button type="button" id="tab-col-items" class="cc-sub-tab cc-fill cc-fill--ink is-active" role="tab">
+            <span class="cc-icon cc-icon--sm" data-icon="library"></span>
+            <span>Atıklarım</span>
+          </button>
+          <button type="button" id="tab-col-badges" class="cc-sub-tab cc-fill cc-fill--ink" role="tab">
+            <span class="cc-icon cc-icon--sm" data-icon="award"></span>
+            <span>Rozetlerim · <span id="col-badge-count">3/6</span></span>
+          </button>
+        </div>
+
         <div id="collection-grid" class="cc-collection-grid" aria-live="polite"></div>
+        <div id="badges-grid" class="cc-badges-grid is-hidden" aria-live="polite"></div>
       </section>
 
-      <!-- SEKME 5: MAĞAZA & KOOPERATİFLER (Adım 4 Yer Tutucu) -->
+      <!-- SEKME 5: MAĞAZA & KADIN KOOPERATİFLERİ -->
       <section class="cc-page is-hidden" data-page="shop" aria-labelledby="shop-heading">
         <h1 id="shop-heading" class="cc-page__title">Mağaza</h1>
-        <div class="cc-placeholder-box">
-          <span class="cc-placeholder-badge">Adım 4</span>
-          <span class="cc-icon cc-icon--xl" data-icon="shopping-cart"></span>
-          <div class="cc-placeholder-chips">
-            <span class="cc-chip">Kadın Kooperatifleri</span>
-            <span class="cc-chip">Dijital Kuponlar</span>
-          </div>
+
+        <div class="cc-sub-tabs" role="tablist" aria-label="Mağaza Görünümü">
+          <button type="button" id="tab-shop-catalog" class="cc-sub-tab cc-fill cc-fill--ink is-active" role="tab">
+            <span class="cc-icon cc-icon--sm" data-icon="shopping-cart"></span>
+            <span>Vitrin</span>
+          </button>
+          <button type="button" id="tab-shop-coupons" class="cc-sub-tab cc-fill cc-fill--ink" role="tab">
+            <span class="cc-icon cc-icon--sm" data-icon="ticket"></span>
+            <span>Kuponlarım (<span id="shop-coupon-count">0</span>)</span>
+          </button>
         </div>
+
+        <div id="shop-grid" class="cc-shop-grid" aria-live="polite"></div>
+        <div id="coupons-grid" class="cc-coupons-grid is-hidden" aria-live="polite"></div>
       </section>
     </main>
   </div>
@@ -473,6 +527,43 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       MODAL 5: DİJİTAL KOLEKSİYON KARTI DETAYI
+       ====================================================================== -->
+  <div id="waste-detail-backdrop" class="cc-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="waste-detail-title">
+    <div class="cc-modal">
+      <div class="cc-modal__header">
+        <h2 id="waste-detail-title" class="cc-modal__title">Atık Detayı</h2>
+        <button type="button" id="waste-detail-close" class="cc-modal__close cc-fill cc-fill--ink" aria-label="Kapat">
+          <span class="cc-icon cc-icon--sm" data-icon="x"></span>
+        </button>
+      </div>
+      <div id="waste-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 6: DİJİTAL İNDİRİM KUPONU
+       ====================================================================== -->
+  <div id="coupon-modal-backdrop" class="cc-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="coupon-modal-title">
+    <div class="cc-modal">
+      <div class="cc-modal__header">
+        <h2 id="coupon-modal-title" class="cc-modal__title">Dijital Kupon</h2>
+        <button type="button" id="coupon-modal-close" class="cc-modal__close cc-fill cc-fill--ink" aria-label="Kapat">
+          <span class="cc-icon cc-icon--sm" data-icon="x"></span>
+        </button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;text-align:center;">
+        <div><span id="coupon-modal-partner" class="cc-role-badge">Kadın Kooperatifi</span></div>
+        <div id="coupon-modal-code" class="cc-coupon-code-box">CORY-KADIN-0000</div>
+        <button type="button" id="btn-copy-modal-coupon" class="cc-submit-btn cc-fill cc-fill--green">
+          <span class="cc-icon cc-icon--sm" data-icon="copy"></span>
+          <span id="coupon-copy-label">Kodu Kopyala</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Bildirim Alanı -->
   <div id="toast-container" class="cc-toast-container" aria-live="polite" aria-atomic="true"></div>
 
@@ -487,9 +578,11 @@
   <script defer src="js/router.js"></script>
   <script defer src="js/auth.js"></script>
   <script defer src="js/waste.js"></script>
+  <script defer src="js/badges.js"></script>
   <script defer src="js/recommendations.js"></script>
   <script defer src="js/map.js"></script>
   <script defer src="js/community.js"></script>
+  <script defer src="js/shop.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>

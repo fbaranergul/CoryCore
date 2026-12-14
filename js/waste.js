@@ -681,7 +681,7 @@
     const cardsHtml = items
       .map(
         (item) => `
-      <article class="cc-collection-card" title="${escapeAttr(item.stationName)} · ${escapeAttr(item.metricLabel)}: ${escapeAttr(item.metricDisplay)}">
+      <button type="button" class="cc-collection-card" data-waste-detail="${item.id}" title="${escapeAttr(item.stationName)} · ${escapeAttr(item.metricLabel)}: ${escapeAttr(item.metricDisplay)}">
         <div class="cc-collection-card__media">
           ${
             item.photoDataUrl
@@ -698,13 +698,18 @@
             <span>${item.coryCoin}</span>
           </span>
         </div>
-      </article>
+      </button>
     `
       )
       .join('');
 
     grid.innerHTML = addTileHtml + cardsHtml;
     grid.querySelector('#collection-add-waste')?.addEventListener('click', openModal);
+    grid.querySelectorAll('[data-waste-detail]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        CoryCore.Badges?.openWasteDetail(btn.getAttribute('data-waste-detail'));
+      });
+    });
     CoryCore.Icons.hydrateAll(grid);
     CoryCore.CursorFill?.bindAll(grid);
   }

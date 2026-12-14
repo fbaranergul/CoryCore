@@ -137,3 +137,34 @@ Mevcut çalışan hiçbir JS fonksiyonu, state yapısı veya SPA yönlendirmesi 
 - `js/community.js` (yeni)
 - `index.html`, `css/style.css`, `js/icons.js`, `js/state.js`, `js/waste.js`, `js/app.js`
 - `PROMPT_BOOK.md`, `ARCHITECTURE.md`
+
+
+---
+
+## ADIM 4 — Tasarım Harmanı, Yüzen Arka Plan Balıkları, Özel Kirlilik SVG'leri + Koleksiyon/Rozetler ve Kadın Kooperatifleri Mağazası
+
+### Tarih
+14 Aralık 2026
+
+### Yapılan Yenilikler
+1. **Marka Afişi Renk Harmanı & Yüzen Balıklar:**
+   - Marka afişindeki derin okyanus/petrol mavisi (`#0B4F5C`) ve sıcak beyaz (`#FAFDFB`) tonları mevcut yeşil-turkuaz tasarım diline, başlıklara, vizyon kartına, rozet çerçevelerine ve mağaza kartlarına harmanlandı.
+   - İçerik alanının arkasına (`z-index: 1`, `pointer-events: none`) düşük CPU tüketimli CSS `@keyframes` (`translate3d`) ile sağdan sola ve soldan sağa süzülen 6 adet yarı saydam (`opacity: 0.08–0.12`) minimal balık SVG animasyonu eklendi.
+2. **Ana Sayfa Zenginleştirme (2 Kompakt Satır):**
+   - **Üst Satır (Vizyon & Etki Kartı):** *"Her temiz damla, daha iyi bir gelecek"* sloganı, canlı `Toplam Atık`, `Temizlenen Yıl` ve `Aktif Rozet` sayaçları + tek tıkla rol/lisans hapı.
+   - **Alt Satır (Son Eklenenler & Hızlı Öneri Şeridi):** Son toplanan 2 atık kartı (tıklandığında Koleksiyon detay modalını açar) ve CoryAI'ın rol bazlı 1 yakın bölge önerisi (tıklandığında Harita'yı o bölgeye odaklar).
+3. **Haritalar Güncellemesi (Özel Kirlilik SVG'leri + Referans Etiketi):**
+   - `Kirlilik Yoğunluğu` görünümünde renkli noktalar yerine `assets/` klasöründeki özel SVG işaretçileri (`kırmızıKirli.svg`, `turuncuKirli.svg`, `sarıKirli.svg`, `yesilKirli.svg`) Leaflet `L.icon` olarak eşleştirildi; `Bebek Sahil` (`Düşük`) noktası eklenerek 4 seviyenin tamamı haritada gösterildi.
+   - Harita çerçevesine her iki görünümde de görünen **`Örnek / Referans verisidir`** hap etiketi eklendi.
+4. **Koleksiyon Detay Kartı & Otomatik Rozet Motoru (`js/badges.js`):**
+   - `Atıklarım` / `Rozetlerim` alt sekmeleri eklendi. Herhangi bir atık kartına tıklandığında istasyon, tarih, bilimsel ölçüm (FTIR / Oksit / Su Emme), su altı yaşı ve CoryCoin ödülünü gösteren dijital koleksiyon detay modalı açılır.
+   - 6 otomatik rozet (*İlk Dalga, 10 Yıllık Kalıntı Avcısı, Metal Dedektifi, Kıyı Koruyucusu, Onaylı Derin Dalgıç, Kooperatif Destekçisi*) canlı değerlendirilir ve yeni rozet açıldığında bildirim verilir.
+5. **Mağaza & Kadın Kooperatifleri (`js/shop.js`):**
+   - Kadın kooperatifleri ve sıfır atık / dalış iş ortaklarına ait 8 ödül kartı (`Desktop - 3` kart düzeni), canlı CoryCoin düşümü, benzersiz dijital indirim kodu üretimi (`CORY-KADIN-XXXX`), tek tıkla kopyalanabilen kupon modalı ve `localStorage` kalıcılı **`Kuponlarım`** sekmesi eklendi.
+
+### Eklenen / Güncellenen Dosyalar
+- `assets/kırmızıKirli.svg`, `assets/turuncuKirli.svg`, `assets/sarıKirli.svg`, `assets/yesilKirli.svg`
+- `js/badges.js` (yeni)
+- `js/shop.js` (yeni)
+- `index.html`, `css/tokens.css`, `css/style.css`, `js/icons.js`, `js/state.js`, `js/waste.js`, `js/map.js`, `js/app.js`
+- `PROMPT_BOOK.md`, `ARCHITECTURE.md`

@@ -222,6 +222,21 @@
       avgAge: 14,
       zone: 'shallow',
       stationId: 'st_besiktas_07'
+    },
+    {
+      id: 'pz_bebek',
+      name: 'Bebek Sahil',
+      lat: 41.0766,
+      lng: 29.0434,
+      severity: 'low',
+      severityLabel: 'Düşük',
+      intensity: 0.34,
+      radius: 1200,
+      dominantWaste: 'wood',
+      dominantLabel: 'Kıyı Ahşap & Cam',
+      avgAge: 6,
+      zone: 'shallow',
+      stationId: 'st_besiktas_07'
     }
   ];
 
@@ -413,8 +428,9 @@
       const hasCoords = Array.isArray(parsed.stations) && parsed.stations.length >= 6 && typeof parsed.stations[0]?.lat === 'number';
       const stations = hasCoords ? parsed.stations : DEFAULT_STATIONS;
 
+      const hasLowZone = Array.isArray(parsed.pollutionZones) && parsed.pollutionZones.some((z) => z.severity === 'low');
       const pollutionZones = Array.isArray(parsed.pollutionZones) && parsed.pollutionZones.length > 0
-        ? parsed.pollutionZones
+        ? (hasLowZone ? parsed.pollutionZones : [...parsed.pollutionZones, DEFAULT_POLLUTION_ZONES[DEFAULT_POLLUTION_ZONES.length - 1]])
         : DEFAULT_POLLUTION_ZONES;
 
       const communityEvents = Array.isArray(parsed.communityEvents) && parsed.communityEvents.length > 0
@@ -655,6 +671,40 @@
     return record;
   }
 
+  function redeemShopItem(item, code) {
+    const user = getCurrentUser();
+    if (!user) return { ok: false, reason: 'no_user' };
+    if ((user.coryCoin || 0) < item.price) {
+      return { ok: false, reason: 'insufficient' };
+    }
+
+    const coupon = {
+      id: `cpn_${Date.now()}`,
+      itemId: item.id,
+      title: item.title,
+      partner: item.partner,
+      price: item.price,
+      icon: item.icon,
+      code,
+      createdAt: new Date().toISOString()
+    };
+
+    const nextUsers = state.users.map((u) => {
+      if (u.id !== user.id) return u;
+      return {
+        ...u,
+        coryCoin: Math.max(0, (u.coryCoin || 0) - item.price)
+      };
+    });
+
+    setState({
+      users: nextUsers,
+      coupons: [coupon, ...(state.coupons || [])]
+    });
+
+    return { ok: true, coupon };
+  }
+
   function subscribe(listener) {
     listeners.add(listener);
     return () => listeners.delete(listener);
@@ -675,6 +725,7 @@
     addWasteItem,
     toggleJoinEvent,
     createCommunityEvent,
+    redeemShopItem,
     subscribe
   };
 })(window);

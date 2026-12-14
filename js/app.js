@@ -98,7 +98,34 @@
     const userNameEl = document.getElementById('nav-user-name');
     if (userNameEl) userNameEl.textContent = user.username;
 
-    // Ana Sayfa tek satırlık ultra sade yetki hapı
+    // Ana Sayfa vizyon/etki kartı ve son eklenenler şeridi
+    renderHomeHighlights(state, summary);
+
+    // Koleksiyon, Rozetler, Harita/CoryAI, Etkinlikler ve Mağazayı canlı senkronize et
+    CoryCore.Waste?.renderCollectionGrid(state);
+    CoryCore.Badges?.renderBadges(state);
+    CoryCore.Map?.sync();
+    CoryCore.Community?.render(state);
+    CoryCore.Shop?.render(state);
+
+    // Aktif sekmeyi koru
+    CoryCore.Router.renderActiveTab(state.activeTab || 'home');
+  }
+
+  function renderHomeHighlights(state, summary) {
+    const library = state.wasteLibrary || [];
+    const totalYears = library.reduce((sum, item) => sum + (Number(item.estimatedYears) || 0), 0);
+    const unlockedBadges = CoryCore.Badges ? CoryCore.Badges.getUnlockedCount(state) : 0;
+    const totalBadges = CoryCore.Badges ? CoryCore.Badges.BADGE_DEFINITIONS.length : 6;
+
+    const elWaste = document.getElementById('home-counter-waste');
+    const elYears = document.getElementById('home-counter-years');
+    const elBadges = document.getElementById('home-counter-badges');
+
+    if (elWaste) elWaste.textContent = `${library.length} Atık`;
+    if (elYears) elYears.textContent = `${totalYears} Yıl`;
+    if (elBadges) elBadges.textContent = `${unlockedBadges}/${totalBadges} Rozet`;
+
     const rolePill = document.getElementById('home-role-pill');
     const rolePillText = document.getElementById('home-role-pill-text');
     const rolePillIcon = document.getElementById('home-role-pill-icon');
@@ -114,13 +141,80 @@
       CoryCore.CursorFill?.bindElement(rolePill);
     }
 
-    // Koleksiyon, Harita / CoryAI ve Etkinlikleri canlı senkronize et
-    CoryCore.Waste?.renderCollectionGrid(state);
-    CoryCore.Map?.sync();
-    CoryCore.Community?.render(state);
+    // Alt Satır: Son 2 Atık + 1 CoryAI Bölge Önerisi
+    const quickRow = document.getElementById('home-quick-row');
+    if (!quickRow) return;
 
-    // Aktif sekmeyi koru
-    CoryCore.Router.renderActiveTab(state.activeTab || 'home');
+    const recentItems = library.slice(0, 2);
+    const recData = CoryCore.Recommendations ? CoryCore.Recommendations.computeRecommendations(state) : null;
+    const topRegion = recData?.regions?.[0];
+
+    const recentHtml = recentItems
+      .map(
+        (item) => `
+      <button type="button" class="cc-mini-card cc-fill cc-fill--ink" data-home-waste="${item.id}">
+        <div class="cc-mini-card__top">
+          <span class="cc-mini-card__tag">${item.estimatedYears} Yıl</span>
+          <span class="cc-icon cc-icon--sm" data-icon="${item.icon || 'sparkles'}"></span>
+        </div>
+        <span class="cc-mini-card__title">${escapeHtml(item.title)}</span>
+        <div class="cc-mini-card__foot">
+          <span>${escapeHtml(item.typeLabel || 'Atık')}</span>
+          <span style="display:inline-flex;align-items:center;gap:4px;">
+            <span class="cc-icon cc-icon--xs" data-icon="fish"></span>+${item.coryCoin}
+          </span>
+        </div>
+      </button>
+    `
+      )
+      .join('');
+
+    const aiCardHtml = topRegion
+      ? `
+      <button type="button" class="cc-mini-card cc-mini-card--ai cc-fill cc-fill--ink" data-home-zone="${topRegion.id}">
+        <div class="cc-mini-card__top">
+          <span class="cc-mini-card__tag">
+            <span class="cc-icon cc-icon--xs" data-icon="sparkles"></span>
+            <span>CoryAI</span>
+          </span>
+          <span class="cc-icon cc-icon--sm" data-icon="map-pin"></span>
+        </div>
+        <span class="cc-mini-card__title">${escapeHtml(topRegion.name)}</span>
+        <div class="cc-mini-card__foot">
+          <span>${escapeHtml(topRegion.reasonTag)}</span>
+          <span>~${topRegion.avgAge} Yıl</span>
+        </div>
+      </button>
+    `
+      : '';
+
+    quickRow.innerHTML = recentHtml + aiCardHtml;
+
+    quickRow.querySelectorAll('[data-home-waste]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-home-waste');
+        CoryCore.Router.navigate('collection');
+        CoryCore.Badges?.setSubTab('items');
+        setTimeout(() => CoryCore.Badges?.openWasteDetail(id), 120);
+      });
+    });
+
+    quickRow.querySelector('[data-home-zone]')?.addEventListener('click', (e) => {
+      const zoneId = e.currentTarget.getAttribute('data-home-zone');
+      CoryCore.Router.navigate('map');
+      setTimeout(() => CoryCore.Map?.flyToZone(zoneId), 140);
+    });
+
+    CoryCore.Icons.hydrateAll(quickRow);
+    CoryCore.CursorFill?.bindAll(quickRow);
+  }
+
+  function escapeHtml(text) {
+    return String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   function bindQuickActions() {
@@ -157,8 +251,10 @@
     CoryCore.Auth.init();
     CoryCore.Router.init();
     CoryCore.Waste.init();
+    CoryCore.Badges.init();
     CoryCore.Map.init();
     CoryCore.Community.init();
+    CoryCore.Shop.init();
     bindQuickActions();
 
     CoryCore.State.subscribe(syncUI);
