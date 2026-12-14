@@ -44,20 +44,89 @@
       </div>
 
       <div class="cc-welcome-hero-right">
-        <h1 class="cc-welcome-heading">CoryCore'a hoş geldin!</h1>
+        <h1 id="welcome-heading" class="cc-welcome-heading">CoryCore'a hoş geldin!</h1>
 
-        <div class="cc-welcome-action-box">
-          <button type="button" class="cc-welcome-btn cc-welcome-btn--white cc-fill cc-fill--ink" data-open-auth="login">
-            <span class="cc-icon cc-icon--lg" data-icon="user-plus"></span>
-            <span>Giriş Yap</span>
-          </button>
-          <button type="button" class="cc-welcome-btn cc-welcome-btn--black cc-fill cc-fill--white" data-open-auth="register">
-            <span class="cc-icon cc-icon--lg" data-icon="log-in"></span>
-            <span>Kayıt Ol</span>
-          </button>
+        <!-- Sayfa İçi Morphing Giriş / Kayıt Konteyneri (Desktop - 5 — Popup'sız) -->
+        <div id="welcome-card-shell" class="cc-welcome-card-shell">
+          <div id="inline-auth-error" class="cc-form-error is-hidden" role="alert"></div>
+
+          <!-- Durum 1: Başlangıç Seçimi -->
+          <div id="panel-welcome-choice" class="cc-inline-auth-panel">
+            <button type="button" class="cc-welcome-btn cc-welcome-btn--white cc-fill cc-fill--ink" data-open-auth="login">
+              <span class="cc-icon cc-icon--lg" data-icon="user-plus"></span>
+              <span>Giriş Yap</span>
+            </button>
+            <button type="button" class="cc-welcome-btn cc-welcome-btn--black cc-fill cc-fill--white" data-open-auth="register">
+              <span class="cc-icon cc-icon--lg" data-icon="log-in"></span>
+              <span>Kayıt Ol</span>
+            </button>
+          </div>
+
+          <!-- Durum 2: Sayfa İçi Giriş Formu (Desktop - 5) -->
+          <form id="form-login" class="cc-inline-auth-panel is-hidden" novalidate>
+            <input id="login-identifier" type="text" class="cc-pill-input" placeholder="Kullanıcı Adı veya E-posta" autocomplete="username" required />
+            <input id="login-password" type="password" class="cc-pill-input" placeholder="Şifre" autocomplete="current-password" required />
+            <button type="submit" class="cc-welcome-btn cc-welcome-btn--black cc-fill cc-fill--white" style="height:50px;font-size:1.12rem;">
+              <span class="cc-icon cc-icon--md" data-icon="user-plus"></span>
+              <span>Giriş Yap</span>
+            </button>
+            <button type="button" class="cc-inline-switch-link cc-fill cc-fill--ink" data-open-auth="register">
+              Hesabın yok mu? Kayıt ol
+            </button>
+          </form>
+
+          <!-- Durum 3: Sayfa İçi Kayıt + Profesyonel Dalgıç AI OCR Denetimi -->
+          <form id="form-register" class="cc-inline-auth-panel is-hidden" novalidate>
+            <input id="register-username" type="text" class="cc-pill-input" placeholder="Kullanıcı Adı" autocomplete="username" required />
+            <input id="register-email" type="email" class="cc-pill-input" placeholder="E-posta" autocomplete="email" required />
+            <input id="register-password" type="password" class="cc-pill-input" placeholder="Şifre" autocomplete="new-password" required />
+
+            <div class="cc-inline-role-row">
+              <label class="cc-inline-role-opt">
+                <input type="radio" name="register-role" value="amateur" checked />
+                <span class="cc-inline-role-pill">
+                  <span class="cc-icon cc-icon--sm" data-icon="compass"></span>
+                  <span>Amatör Toplayıcı</span>
+                </span>
+              </label>
+
+              <label class="cc-inline-role-opt">
+                <input type="radio" name="register-role" value="pro" />
+                <span class="cc-inline-role-pill">
+                  <span class="cc-icon cc-icon--sm" data-icon="anchor"></span>
+                  <span>Profesyonel Dalgıç</span>
+                </span>
+              </label>
+            </div>
+
+            <!-- AI OCR Sertifika Denetimi -->
+            <div id="register-ocr-section" class="cc-ocr-box is-hidden">
+              <div class="cc-ocr-actions">
+                <label for="register-license-file" class="cc-ocr-btn cc-fill cc-fill--green">
+                  <span class="cc-icon cc-icon--xs" data-icon="upload"></span>
+                  <span>Sertifika Yükle</span>
+                </label>
+                <button type="button" id="btn-ocr-sample" class="cc-ocr-btn cc-ocr-btn--sample cc-fill cc-fill--ink">
+                  <span class="cc-icon cc-icon--xs" data-icon="sparkles"></span>
+                  <span>Örnek CMAS / PADI</span>
+                </button>
+              </div>
+              <input id="register-license-file" type="file" accept="image/*,.pdf" class="sr-only" />
+              <div id="register-ocr-status" aria-live="polite"></div>
+            </div>
+
+            <button type="submit" class="cc-welcome-btn cc-welcome-btn--black cc-fill cc-fill--white" style="height:50px;font-size:1.12rem;">
+              <span class="cc-icon cc-icon--md" data-icon="log-in"></span>
+              <span>Kayıt Ol</span>
+            </button>
+
+            <button type="button" class="cc-inline-switch-link cc-fill cc-fill--ink" data-open-auth="login">
+              Zaten hesabın var mı? Giriş yap
+            </button>
+          </form>
         </div>
 
-        <button type="button" class="cc-demo-btn cc-fill cc-fill--green" data-quick-demo>
+        <button type="button" class="cc-demo-btn cc-fill cc-fill--ink" data-quick-demo>
           <span class="cc-icon cc-icon--sm" data-icon="sparkles"></span>
           <span>Hızlı Demo Girişi</span>
         </button>
@@ -71,17 +140,42 @@
   <div id="view-app" class="cc-app-shell is-hidden">
     <div class="cc-app-frame-bg" aria-hidden="true"></div>
 
-    <!-- Arka Planda Yüzen Küçük Balıklar (Ambient Katman) -->
-    <div class="cc-ambient-fish" aria-hidden="true">
-      <span class="cc-swim-fish cc-swim-fish--1"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
-      <span class="cc-swim-fish cc-swim-fish--2"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
-      <span class="cc-swim-fish cc-swim-fish--3"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
-      <span class="cc-swim-fish cc-swim-fish--4"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
-      <span class="cc-swim-fish cc-swim-fish--5"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
-      <span class="cc-swim-fish cc-swim-fish--6"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#FAFDFB"/></svg></span>
+    <!-- Düşük Opaklıklı Yüksek Kaliteli Su Altı Arka Planı -->
+    <div class="cc-underwater-bg" aria-hidden="true">
+      <img
+        src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=75"
+        alt=""
+        onerror="this.style.display='none'"
+      />
     </div>
 
-    <!-- Üst Bar: Sabit 72px — Yalnızca 2 Temiz Hap Rozet -->
+    <!-- Sağ Alt Büyük, Yatay Çevrilmiş Yarı Opak CoryCore Logosu -->
+    <img src="assets/logo.svg" alt="" class="cc-bg-watermark-logo" aria-hidden="true" />
+
+    <!-- Arka Planda Yüzen 14 Balık (Ambient Su Altı Akışı) -->
+    <div class="cc-ambient-fish" aria-hidden="true">
+      <span class="cc-swim-fish cc-swim-fish--1"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--2"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--3"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--4"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--5"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--6"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--7"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--8"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--9"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--10"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--11"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--12"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--13"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+      <span class="cc-swim-fish cc-swim-fish--14"><svg viewBox="0 0 64 36" fill="currentColor"><path d="M16 18c8-12 24-14 40 0-16 14-32 12-40 0zM16 18L4 9v18l12-9z"/><circle cx="43" cy="15" r="2.6" fill="#F9FCFB"/></svg></span>
+    </div>
+
+    <!-- Sayfalar Arası Cartoony Sıvı Dolgu Geçiş Perdesi -->
+    <div id="page-wipe-overlay" class="cc-page-wipe is-hidden" aria-hidden="true">
+      <div class="cc-page-wipe__wave"></div>
+    </div>
+
+    <!-- Üst Bar: Sabit 72px — CoryCoin + Sağ Üst Morphing Hesap Kartı (Referans 1) -->
     <header class="cc-navbar">
       <a href="#home" id="app-brand-link" class="cc-navbar__brand" aria-label="CoryCore Ana Sayfa">
         <img src="assets/logo.svg" alt="CoryCore Logosu" class="cc-navbar__logo" />
@@ -94,17 +188,25 @@
           <span id="nav-coin-value" class="cc-coin-value">12345</span>
         </button>
 
-        <button
-          type="button"
-          id="nav-profile-btn"
-          class="cc-pill cc-pill--white cc-pill--user cc-fill cc-fill--ink"
-          aria-label="Profil"
-        >
-          <span class="cc-user-avatar">
-            <span class="cc-icon cc-icon--xs" data-icon="user"></span>
-          </span>
-          <span id="nav-user-name" class="cc-user-name">kullanıcıadı</span>
-        </button>
+        <div class="cc-account-wrap">
+          <div id="account-morph-card" class="cc-account-morph">
+            <button
+              type="button"
+              id="account-trigger-btn"
+              class="cc-account-trigger cc-fill cc-fill--ink"
+              aria-expanded="false"
+              aria-label="Hesap Menüsü"
+            >
+              <span class="cc-user-avatar">
+                <span class="cc-icon cc-icon--xs" data-icon="user"></span>
+              </span>
+              <span id="nav-user-name" class="cc-user-name">kullanıcıadı</span>
+            </button>
+            <div class="cc-account-body">
+              <div id="account-morph-inner" class="cc-account-body__inner"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -320,147 +422,7 @@
   </div>
 
   <!-- ======================================================================
-       MODAL 2: GİRİŞ YAP / KAYIT OL
-       ====================================================================== -->
-  <div id="auth-modal-backdrop" class="cc-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
-    <div class="cc-modal">
-      <div class="cc-modal__header">
-        <h2 id="auth-modal-title" class="cc-modal__title">Giriş Yap</h2>
-        <button type="button" id="auth-modal-close" class="cc-modal__close cc-fill cc-fill--ink" aria-label="Kapat">
-          <span class="cc-icon cc-icon--sm" data-icon="x"></span>
-        </button>
-      </div>
-
-      <div class="cc-auth-tabs" role="tablist">
-        <button type="button" id="tab-btn-login" class="cc-auth-tab is-active" role="tab">Giriş Yap</button>
-        <button type="button" id="tab-btn-register" class="cc-auth-tab" role="tab">Kayıt Ol</button>
-      </div>
-
-      <div id="auth-error" class="cc-form-error is-hidden" role="alert"></div>
-
-      <form id="form-login" class="cc-form" novalidate>
-        <div class="cc-field">
-          <label for="login-identifier" class="cc-label">Kullanıcı Adı / E-posta</label>
-          <input id="login-identifier" type="text" class="cc-input" placeholder="deniz_dalgic" autocomplete="username" required />
-        </div>
-
-        <div class="cc-field">
-          <label for="login-password" class="cc-label">Şifre</label>
-          <input id="login-password" type="password" class="cc-input" placeholder="••••••" autocomplete="current-password" required />
-        </div>
-
-        <button type="submit" class="cc-submit-btn cc-fill cc-fill--green">
-          <span class="cc-icon cc-icon--sm" data-icon="user-plus"></span>
-          <span>Giriş Yap</span>
-        </button>
-
-        <button type="button" class="cc-submit-btn cc-submit-btn--green cc-fill cc-fill--ink" data-quick-demo>
-          <span class="cc-icon cc-icon--sm" data-icon="sparkles"></span>
-          <span>Hızlı Demo Girişi</span>
-        </button>
-      </form>
-
-      <form id="form-register" class="cc-form is-hidden" novalidate>
-        <div class="cc-field">
-          <label for="register-username" class="cc-label">Kullanıcı Adı</label>
-          <input id="register-username" type="text" class="cc-input" placeholder="ege_temizlik" autocomplete="username" required />
-        </div>
-
-        <div class="cc-field">
-          <label for="register-email" class="cc-label">E-posta</label>
-          <input id="register-email" type="email" class="cc-input" placeholder="ornek@eposta.com" autocomplete="email" required />
-        </div>
-
-        <div class="cc-field">
-          <label for="register-password" class="cc-label">Şifre</label>
-          <input id="register-password" type="password" class="cc-input" placeholder="••••••" autocomplete="new-password" required />
-        </div>
-
-        <div class="cc-field">
-          <span class="cc-label">Rol</span>
-          <div class="cc-role-grid">
-            <label class="cc-role-option">
-              <input type="radio" name="register-role" value="amateur" checked />
-              <span class="cc-role-card">
-                <span class="cc-icon cc-icon--lg" data-icon="compass"></span>
-                <span class="cc-role-card__title">Amatör Toplayıcı</span>
-              </span>
-            </label>
-
-            <label class="cc-role-option">
-              <input type="radio" name="register-role" value="pro" />
-              <span class="cc-role-card">
-                <span class="cc-icon cc-icon--lg" data-icon="anchor"></span>
-                <span class="cc-role-card__title">Profesyonel Dalgıç</span>
-              </span>
-            </label>
-          </div>
-        </div>
-
-        <div id="register-license-section" class="cc-license-box is-hidden">
-          <div class="cc-license-box__notice">Dalış Lisansı (En geç 3 iş günü onay)</div>
-          <label for="register-license-file" class="cc-upload-label cc-fill cc-fill--ink">
-            <span class="cc-icon cc-icon--sm" data-icon="upload"></span>
-            <span>Belge Yükle (PDF / JPG / PNG)</span>
-          </label>
-          <input id="register-license-file" type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" />
-          <div id="license-file-status" class="cc-upload-file-info" aria-live="polite"></div>
-        </div>
-
-        <button type="submit" class="cc-submit-btn cc-fill cc-fill--green">
-          <span class="cc-icon cc-icon--sm" data-icon="log-in"></span>
-          <span>Kayıt Ol</span>
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ======================================================================
-       MODAL 3: PROFİL & DEMO LİSANS ONAYI
-       ====================================================================== -->
-  <div id="profile-modal-backdrop" class="cc-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
-    <div class="cc-modal">
-      <div class="cc-modal__header">
-        <h2 id="profile-modal-title" class="cc-modal__title">Profil</h2>
-        <button type="button" id="profile-modal-close" class="cc-modal__close cc-fill cc-fill--ink" aria-label="Kapat">
-          <span class="cc-icon cc-icon--sm" data-icon="x"></span>
-        </button>
-      </div>
-
-      <div class="cc-profile-summary">
-        <span class="cc-profile-avatar-lg">
-          <span class="cc-icon cc-icon--lg" data-icon="user"></span>
-        </span>
-        <div class="cc-profile-meta">
-          <h3 id="profile-username">kullanıcıadı</h3>
-          <span id="profile-role-badge" class="cc-role-badge">Pro Dalgıç · Onay Bekliyor</span>
-        </div>
-      </div>
-
-      <div id="profile-license-banner" class="cc-license-banner cc-license-banner--pending"></div>
-
-      <div id="demo-approve-row" class="cc-demo-toggle-row">
-        <strong>Demo: Lisansı Onayla</strong>
-        <label class="cc-switch" aria-label="Demo: Lisansı Onayla">
-          <input type="checkbox" id="demo-approve-toggle" />
-          <span class="cc-switch__slider"></span>
-        </label>
-      </div>
-
-      <div class="cc-profile-actions">
-        <button type="button" id="btn-switch-demo-role" class="cc-btn-outline cc-fill cc-fill--ink">
-          Demo: Amatör Toplayıcı
-        </button>
-        <button type="button" id="btn-logout" class="cc-btn-outline cc-btn-danger-outline cc-fill cc-fill--danger">
-          <span class="cc-icon cc-icon--sm" data-icon="log-out"></span>
-          <span>Çıkış Yap</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================================================================
-       MODAL 4: YENİ TOPLULUK ETKİNLİĞİ / KİRLİLİK İHBARI
+       MODAL 2: YENİ TOPLULUK ETKİNLİĞİ / KİRLİLİK İHBARI
        ====================================================================== -->
   <div id="event-modal-backdrop" class="cc-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
     <div class="cc-modal">
@@ -571,15 +533,17 @@
   <!-- Toast Bildirim Alanı -->
   <div id="toast-container" class="cc-toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Leaflet & Heatmap CDN -->
+  <!-- Leaflet, Heatmap & Tesseract.js (Client-Side AI OCR) CDN -->
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
   <!-- Modüler Vanilla JS Dosyaları -->
   <script defer src="js/icons.js"></script>
   <script defer src="js/cursor-fill.js"></script>
   <script defer src="js/state.js"></script>
   <script defer src="js/router.js"></script>
+  <script defer src="js/ocr.js"></script>
   <script defer src="js/auth.js"></script>
   <script defer src="js/waste.js"></script>
   <script defer src="js/badges.js"></script>

@@ -70,7 +70,7 @@
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
 
-  // Hackathon demosu için 3 hazır görsel örnek atık kartı (çevrimdışı uyumlu SVG illüstrasyonlar)
+  // Hackathon demosu için 3 gerçekçi stok fotoğraflı örnek atık kartı (+ çevrimdışı SVG yedek)
   const AI_SAMPLES = [
     {
       id: 'sample_metal',
@@ -78,8 +78,9 @@
       title: 'Paslı Demir Çapa',
       type: 'metal',
       metricPercent: 78,
-      photoDataUrl: svgToDataUrl(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1A2E35"/><stop offset="100%" stop-color="#0E171D"/></linearGradient></defs><rect width="240" height="160" fill="url(#bg)"/><circle cx="52" cy="36" r="24" fill="#24DEF2" opacity="0.14"/><circle cx="195" cy="128" r="34" fill="#1AE86D" opacity="0.12"/><g stroke="#D96B27" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="120" cy="40" r="14" stroke="#E8893C"/><line x1="120" y1="54" x2="120" y2="124"/><line x1="92" y1="74" x2="148" y2="74"/><path d="M74 102c8 22 28 32 46 32s38-10 46-32"/></g><circle cx="116" cy="90" r="5" fill="#8C3B14"/><circle cx="132" cy="118" r="6" fill="#8C3B14"/><circle cx="96" cy="116" r="4" fill="#F29E4C"/></svg>'
+      photoDataUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: svgToDataUrl(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#063744"/><g stroke="#D96B27" stroke-width="11" stroke-linecap="round" fill="none"><circle cx="120" cy="40" r="14"/><line x1="120" y1="54" x2="120" y2="124"/><line x1="92" y1="74" x2="148" y2="74"/><path d="M74 102c8 22 28 32 46 32s38-10 46-32"/></g></svg>'
       )
     },
     {
@@ -88,8 +89,9 @@
       title: 'Yosunlu PET Şişe',
       type: 'plastic',
       metricPercent: 84,
-      photoDataUrl: svgToDataUrl(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F2D33"/><stop offset="100%" stop-color="#091A1E"/></linearGradient></defs><rect width="240" height="160" fill="url(#bg)"/><path d="M98 30h44v12l12 18v66c0 10-8 16-18 16h-32c-10 0-18-6-18-16V60l12-18V30z" fill="#7DE8F2" opacity="0.82" stroke="#D8FAF5" stroke-width="5"/><rect x="104" y="20" width="32" height="12" rx="4" fill="#00E5C8"/><path d="M88 84c14-10 26 8 40-2s18-8 26 4v38c0 10-8 16-18 16h-32c-10 0-18-6-18-16V84z" fill="#18A857" opacity="0.85"/><circle cx="106" cy="108" r="6" fill="#00F56B" opacity="0.7"/><circle cx="132" cy="96" r="8" fill="#0E6B3A" opacity="0.8"/></svg>'
+      photoDataUrl: 'https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: svgToDataUrl(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#0B4F5C"/><path d="M98 30h44v12l12 18v66c0 10-8 16-18 16h-32c-10 0-18-6-18-16V60l12-18V30z" fill="#7AE6D4" opacity="0.85"/></svg>'
       )
     },
     {
@@ -98,8 +100,9 @@
       title: 'Aşınmış İskele Tahtası',
       type: 'wood',
       metricPercent: 66,
-      photoDataUrl: svgToDataUrl(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E2826"/><stop offset="100%" stop-color="#101715"/></linearGradient></defs><rect width="240" height="160" fill="url(#bg)"/><path d="M36 62l156-22 14 48-152 34-18-60z" fill="#9E7348" stroke="#C79B6B" stroke-width="5" stroke-linejoin="round"/><path d="M56 76l116-18M64 94l112-22M78 106l82-18" stroke="#634224" stroke-width="4" stroke-linecap="round"/><path d="M148 84c14-4 28 2 40-8l8 16-44 10-4-18z" fill="#16A35A" opacity="0.82"/></svg>'
+      photoDataUrl: 'https://images.unsplash.com/photo-1509225770129-fbcf8a696c0b?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: svgToDataUrl(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" fill="#063744"/><path d="M36 62l156-22 14 48-152 34-18-60z" fill="#9E7348"/></svg>'
       )
     }
   ];
@@ -419,7 +422,7 @@
             ${AI_SAMPLES.map(
               (sample) => `
               <button type="button" class="cc-sample-card cc-fill cc-fill--ink" data-sample-id="${sample.id}">
-                <img src="${sample.photoDataUrl}" alt="${sample.label}" class="cc-sample-card__thumb" />
+                <img src="${sample.photoDataUrl}" alt="${sample.label}" class="cc-sample-card__thumb" onerror="this.onerror=null;this.src='${sample.fallbackUrl}'" />
                 <span class="cc-sample-card__label">${sample.label}</span>
               </button>
             `

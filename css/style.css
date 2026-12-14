@@ -95,19 +95,20 @@ svg {
 
 /* ==========================================================================
    EVRENSEL FAREYE DUYARLI (CURSOR-ORIGIN) DİNAMİK DOLGU MOTORU (.cc-fill)
+   Kesin Kontrast Garantisi: İçerik daima z-index: 2, koyu/turkuazda #FFF, açıkta #0B4F5C
    ========================================================================== */
 .cc-fill {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  --fill-bg: var(--cc-ink);
-  --fill-fg: var(--cc-white);
-  transition: color 240ms ease, border-color 240ms ease, box-shadow 240ms ease, transform 150ms var(--cc-spring);
+  --fill-bg: #0B4F5C;
+  --fill-fg: #FFFFFF;
+  transition: color 200ms ease 45ms, border-color 220ms ease, box-shadow 220ms ease, transform 150ms var(--cc-spring);
 }
 
 .cc-fill > * {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .cc-fill::before {
@@ -120,7 +121,7 @@ svg {
   border-radius: 50%;
   background: var(--fill-bg);
   transform: translate(-50%, -50%) scale(0);
-  transition: transform var(--cc-fill-duration) var(--cc-spring);
+  transition: transform 360ms var(--cc-spring);
   z-index: 0;
   pointer-events: none;
 }
@@ -130,6 +131,11 @@ svg {
 }
 
 .cc-fill:hover {
+  color: var(--fill-fg) !important;
+}
+
+.cc-fill:hover .cc-icon,
+.cc-fill:hover svg {
   color: var(--fill-fg);
 }
 
@@ -137,30 +143,40 @@ svg {
   transform: scale(0.96);
 }
 
-/* Dolgu Renk Varyantları (Sunum Paleti: Koyu Petrol #0B4F5C & Canlı Yeşil #16D974) */
+/* Dolgu Renk Varyantları — Yüksek Kontrast Garantili */
 .cc-fill--ink {
-  --fill-bg: var(--cc-ocean);
-  --fill-fg: var(--cc-white);
+  --fill-bg: #0B4F5C;
+  --fill-fg: #FFFFFF;
 }
 
 .cc-fill--green {
-  --fill-bg: var(--cc-green-fill);
-  --fill-fg: var(--cc-deep-navy);
+  --fill-bg: #0A847F;
+  --fill-fg: #FFFFFF;
 }
 
 .cc-fill--brand {
-  --fill-bg: var(--cc-grad-brand-accent);
-  --fill-fg: var(--cc-white);
+  --fill-bg: linear-gradient(135deg, #0A847F 0%, #0B4F5C 100%);
+  --fill-fg: #FFFFFF;
 }
 
 .cc-fill--white {
-  --fill-bg: var(--cc-white);
-  --fill-fg: var(--cc-ocean);
+  --fill-bg: #FFFFFF;
+  --fill-fg: #0B4F5C;
 }
 
 .cc-fill--danger {
-  --fill-bg: var(--cc-danger);
-  --fill-fg: var(--cc-white);
+  --fill-bg: #D93848;
+  --fill-fg: #FFFFFF;
+}
+
+/* Aktif koyu hap butonların hover'da kaybolmaması için turkuaz dolgu + beyaz metin */
+.cc-map-mode-btn.is-active,
+.cc-sub-tab.is-active,
+.cc-filter-pill.is-active,
+.cc-station-chip.is-selected,
+.cc-waste-type-card.is-selected {
+  --fill-bg: #0A847F;
+  --fill-fg: #FFFFFF;
 }
 
 /* ==========================================================================
@@ -318,10 +334,10 @@ svg {
   inset: 0;
   background: linear-gradient(
     90deg,
-    #16D974 0%,
-    #4EE49B 22%,
-    #8CEFC0 38%,
-    #D9F7EA 50%,
+    #00C8A8 0%,
+    #35D5BD 22%,
+    #7AE6D4 38%,
+    #D6F5F0 50%,
     rgba(249, 252, 251, 0) 62%
   );
 }
@@ -335,8 +351,8 @@ svg {
   height: 148px;
   background: linear-gradient(
     180deg,
-    #0F6E7D 0%,
-    #24B3A8 44%,
+    #0D6B7D 0%,
+    #0ABAB5 44%,
     rgba(249, 252, 251, 0) 100%
   );
 }
@@ -468,11 +484,11 @@ svg {
   bottom: 0;
   left: 0;
   width: 122px;
-  z-index: 1;
+  z-index: 2;
   background: linear-gradient(
     90deg,
-    #16D974 0%,
-    #8CEFC0 48%,
+    #00C8A8 0%,
+    #7AE6D4 48%,
     rgba(249, 252, 251, 0) 100%
   );
 }
@@ -484,11 +500,11 @@ svg {
   left: 0;
   right: 0;
   height: 138px;
-  z-index: 2;
+  z-index: 3;
   background: linear-gradient(
     180deg,
-    #0F6E7D 0%,
-    #24B3A8 46%,
+    #0D6B7D 0%,
+    #0ABAB5 46%,
     rgba(249, 252, 251, 0) 100%
   );
 }
@@ -2004,7 +2020,7 @@ svg {
     justify-content: space-around;
     padding: 16px 10px 8px;
     gap: 4px;
-    background: linear-gradient(0deg, #16D974 0%, rgba(140, 239, 192, 0.85) 55%, rgba(249, 252, 251, 0) 100%);
+    background: linear-gradient(0deg, #00C8A8 0%, rgba(122, 230, 212, 0.85) 55%, rgba(249, 252, 251, 0) 100%);
     border-top: none;
     box-shadow: none;
   }
@@ -2081,9 +2097,9 @@ svg {
   .cc-welcome-bg::before {
     background: linear-gradient(
       180deg,
-      #1AE86D 0%,
-      #8CF5B5 38%,
-      rgba(255, 255, 255, 0) 62%
+      #00C8A8 0%,
+      #7AE6D4 38%,
+      rgba(249, 252, 251, 0) 62%
     );
   }
 
@@ -3440,5 +3456,552 @@ svg {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   ADIM 6: SU ALTI ARKA PLANI, SAĞ ALT YATAY LOGO, 14 BALIK & DOLGU GEÇİŞİ
+   ========================================================================== */
+
+/* Düşük opaklıklı yüksek kaliteli su altı fotoğraf katmanı */
+.cc-underwater-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cc-underwater-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.08;
+  filter: saturate(1.15) blur(1px);
+  transform: scale(1.03);
+}
+
+/* Sağ alt köşede büyük, yatay çevrilmiş yarı opak CoryCore logosu */
+.cc-bg-watermark-logo {
+  position: fixed;
+  right: -26px;
+  bottom: -24px;
+  width: clamp(240px, 28vw, 390px);
+  height: clamp(240px, 28vw, 390px);
+  z-index: 1;
+  pointer-events: none;
+  object-fit: contain;
+  opacity: 0.13;
+  transform: scaleX(-1);
+  /* Beyaz SVG'yi derin okyanus petrolü (#0B4F5C) tonuna çevirir */
+  filter: brightness(0) saturate(100%) invert(24%) sepia(55%) saturate(750%) hue-rotate(150deg) brightness(92%) contrast(96%);
+}
+
+/* Ek 8 balık ile toplam 14 yüzen su altı balığı (opacity 0.08 - 0.17) */
+.cc-swim-fish--7  { top: 15%; width: 22px; height: 13px; opacity: 0.12; color: var(--cc-mint); animation: cc-swim-ltr 22s linear infinite; animation-delay: -11s; }
+.cc-swim-fish--8  { top: 24%; width: 38px; height: 22px; opacity: 0.09; color: var(--cc-ocean); animation: cc-swim-rtl 34s linear infinite; animation-delay: -20s; }
+.cc-swim-fish--9  { top: 44%; width: 24px; height: 14px; opacity: 0.15; color: var(--cc-teal-top); animation: cc-swim-ltr 27s linear infinite; animation-delay: -4s; }
+.cc-swim-fish--10 { top: 49%; width: 32px; height: 19px; opacity: 0.10; color: var(--cc-mint); animation: cc-swim-rtl 29s linear infinite; animation-delay: -16s; }
+.cc-swim-fish--11 { top: 62%; width: 26px; height: 15px; opacity: 0.16; color: var(--cc-ocean); animation: cc-swim-ltr 23s linear infinite; animation-delay: -2s; }
+.cc-swim-fish--12 { top: 67%; width: 46px; height: 26px; opacity: 0.08; color: var(--cc-teal-top); animation: cc-swim-rtl 42s linear infinite; animation-delay: -28s; }
+.cc-swim-fish--13 { top: 78%; width: 21px; height: 12px; opacity: 0.17; color: var(--cc-mint); animation: cc-swim-ltr 20s linear infinite; animation-delay: -13s; }
+.cc-swim-fish--14 { top: 90%; width: 36px; height: 21px; opacity: 0.11; color: var(--cc-ocean); animation: cc-swim-rtl 31s linear infinite; animation-delay: -7s; }
+
+/* Sayfalar Arası Hızlı Cartoony Sıvı Dolgu Geçişi (<400ms) */
+.cc-page-wipe {
+  position: fixed;
+  top: var(--cc-navbar-height);
+  left: var(--cc-sidebar-width);
+  right: 0;
+  bottom: 0;
+  z-index: var(--cc-z-wipe);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cc-page-wipe__wave {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -18%;
+  height: 136%;
+  border-radius: 44% 44% 0 0 / 16% 16% 0 0;
+  background: linear-gradient(180deg, #0ABAB5 0%, #0B4F5C 100%);
+  transform: translate3d(0, 108%, 0);
+  will-change: transform, border-radius;
+}
+
+.cc-page-wipe.is-entering .cc-page-wipe__wave {
+  transition: transform 175ms cubic-bezier(0.32, 0.94, 0.56, 1), border-radius 175ms ease;
+  transform: translate3d(0, 0%, 0);
+  border-radius: 0;
+}
+
+.cc-page-wipe.is-leaving .cc-page-wipe__wave {
+  transition: transform 195ms cubic-bezier(0.4, 0, 0.2, 1), border-radius 195ms ease;
+  transform: translate3d(0, -108%, 0);
+  border-radius: 0 0 44% 44% / 0 0 16% 16%;
+}
+
+/* ==========================================================================
+   STOK FOTOĞRAFLI MAĞAZA & KOLEKSİYON KARTLARI (OKUNABİLİRLİK SCRİMİ)
+   ========================================================================== */
+.cc-shop-card__top {
+  position: relative;
+  min-height: 156px;
+  padding: 14px 12px 12px;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.cc-shop-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.cc-shop-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 55, 68, 0.62) 0%,
+    rgba(6, 55, 68, 0.16) 44%,
+    rgba(6, 55, 68, 0.88) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cc-shop-card__partner,
+.cc-shop-card__title {
+  position: relative;
+  z-index: 2;
+}
+
+.cc-shop-card__partner {
+  background-color: rgba(6, 55, 68, 0.78);
+  color: #B4F8EB;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cc-shop-card__title {
+  color: var(--cc-white);
+  text-shadow: 0 1px 6px rgba(6, 55, 68, 0.7);
+}
+
+.cc-collection-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 55, 68, 0.34) 0%, rgba(6, 55, 68, 0) 55%, rgba(6, 55, 68, 0.42) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cc-collection-card__age,
+.cc-collection-card__ai-tag {
+  z-index: 2;
+}
+
+/* ==========================================================================
+   SAĞ ÜST MORPHING HESAP MENÜSÜ (REFERANS GÖRSEL 1 — POPUP'SIZ)
+   ========================================================================== */
+.cc-account-wrap {
+  position: relative;
+  height: 40px;
+  min-width: 146px;
+}
+
+.cc-account-morph {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: auto;
+  min-width: 146px;
+  background-color: var(--cc-white);
+  color: var(--cc-ocean);
+  border-radius: 20px;
+  box-shadow: var(--cc-shadow-xs);
+  overflow: hidden;
+  transition: width 280ms var(--cc-spring),
+              border-radius 260ms var(--cc-ease),
+              box-shadow 260ms ease;
+  z-index: 60;
+}
+
+.cc-account-morph.is-open {
+  width: 316px;
+  border-radius: 24px 24px 28px 28px;
+  box-shadow: 0 18px 46px rgba(6, 55, 68, 0.22);
+}
+
+.cc-account-trigger {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--cc-font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cc-ocean);
+  border-radius: 20px;
+  text-align: left;
+}
+
+.cc-account-morph.is-open .cc-account-trigger {
+  height: 48px;
+  padding: 0 16px 0 12px;
+  border-radius: 24px 24px 0 0;
+}
+
+.cc-account-morph.is-open .cc-account-trigger:hover {
+  color: var(--cc-white) !important;
+}
+
+.cc-account-trigger:hover .cc-user-avatar,
+.cc-account-trigger:hover .cc-user-avatar .cc-icon,
+.cc-account-trigger:hover .cc-user-avatar svg {
+  background-color: var(--cc-white);
+  color: var(--cc-ocean) !important;
+}
+
+.cc-account-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms var(--cc-spring), opacity 200ms ease;
+}
+
+.cc-account-morph.is-open .cc-account-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.cc-account-body__inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0 14px;
+  transition: padding 240ms ease;
+}
+
+.cc-account-morph.is-open .cc-account-body__inner {
+  padding: 4px 14px 16px;
+}
+
+.cc-account-row {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background-color: var(--cc-surface-soft);
+  color: var(--cc-ocean);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--cc-font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.cc-account-row--warning {
+  background-color: var(--cc-warning-bg);
+  color: var(--cc-warning-ink);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.cc-account-row--verified {
+  background-color: var(--cc-success-bg);
+  color: var(--cc-success-ink);
+}
+
+.cc-account-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cc-account-stat-btn {
+  padding: 10px 10px;
+  border-radius: 14px;
+  background-color: var(--cc-surface-soft);
+  color: var(--cc-ocean);
+  font-family: var(--cc-font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cc-account-logout-btn {
+  width: 100%;
+  height: 40px;
+  border-radius: 14px;
+  background-color: var(--cc-danger-bg);
+  color: var(--cc-danger);
+  font-family: var(--cc-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+/* ==========================================================================
+   SAYFA İÇİ GİRİŞ & KAYIT KARTI (REFERANS GÖRSEL 2 — Desktop - 5, POPUP'SIZ)
+   ========================================================================== */
+.cc-welcome-card-shell {
+  width: 100%;
+  max-width: 400px;
+  padding: 24px 24px 20px;
+  border-radius: 40px;
+  background: var(--cc-grad-welcome-pill);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  box-shadow: 0 16px 36px rgba(10, 140, 130, 0.22);
+  transition: max-width 300ms var(--cc-spring), padding 260ms ease;
+}
+
+.cc-welcome-card-shell.is-expanded {
+  max-width: 440px;
+}
+
+.cc-inline-auth-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: cc-page-in 220ms var(--cc-ease);
+}
+
+.cc-pill-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 20px;
+  border-radius: var(--cc-radius-pill);
+  border: 2px solid transparent;
+  background-color: var(--cc-white);
+  color: var(--cc-ocean);
+  font-family: var(--cc-font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(6, 55, 68, 0.08);
+  transition: border-color 180ms ease;
+}
+
+.cc-pill-input::placeholder {
+  color: rgba(11, 79, 92, 0.52);
+}
+
+.cc-pill-input:focus {
+  outline: none;
+  border-color: var(--cc-deep-navy);
+}
+
+.cc-inline-role-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cc-inline-role-opt {
+  position: relative;
+  cursor: pointer;
+}
+
+.cc-inline-role-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cc-inline-role-pill {
+  height: 44px;
+  padding: 0 10px;
+  border-radius: var(--cc-radius-pill);
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--cc-ocean);
+  font-family: var(--cc-font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px solid transparent;
+  transition: all 180ms ease;
+}
+
+.cc-inline-role-opt input:checked + .cc-inline-role-pill {
+  background-color: var(--cc-deep-navy);
+  color: var(--cc-white);
+  border-color: var(--cc-white);
+}
+
+.cc-inline-switch-link {
+  margin-top: 4px;
+  color: var(--cc-white);
+  font-family: var(--cc-font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  padding: 6px 12px;
+  border-radius: var(--cc-radius-pill);
+  align-self: center;
+  text-shadow: 0 1px 4px rgba(6, 55, 68, 0.25);
+}
+
+/* ==========================================================================
+   AI OCR SERTİFİKA DENETİM PANELİ (TESSERACT.JS HİBRİT)
+   ========================================================================== */
+.cc-ocr-box {
+  padding: 14px;
+  border-radius: 24px 24px 14px 14px;
+  background-color: rgba(249, 252, 251, 0.96);
+  color: var(--cc-ocean);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  box-shadow: var(--cc-shadow-xs);
+}
+
+.cc-ocr-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cc-ocr-btn {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--cc-radius-pill);
+  background-color: var(--cc-deep-navy);
+  color: var(--cc-white);
+  font-family: var(--cc-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.cc-ocr-btn--sample {
+  background-color: var(--cc-surface-soft);
+  color: var(--cc-ocean);
+  border: 1.5px solid var(--cc-border);
+}
+
+.cc-ocr-scan-stage {
+  position: relative;
+  border-radius: 16px;
+  background-color: var(--cc-deep-navy);
+  color: var(--cc-white);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.cc-ocr-scan-thumb {
+  width: 64px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1.5px solid var(--cc-mint);
+  flex-shrink: 0;
+}
+
+.cc-ocr-result-card {
+  border-radius: 16px;
+  background-color: var(--cc-success-bg);
+  border: 1.5px solid var(--cc-success-border);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-ocr-result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.cc-ocr-chip {
+  padding: 5px 9px;
+  border-radius: 10px;
+  background-color: var(--cc-white);
+  color: var(--cc-ocean);
+  font-family: var(--cc-font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.cc-ocr-rule {
+  font-family: var(--cc-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cc-warning-ink);
+  background-color: var(--cc-warning-bg);
+  padding: 8px 10px;
+  border-radius: 10px;
+  line-height: 1.35;
+}
+
+@media (max-width: 768px) {
+  .cc-page-wipe {
+    left: 0;
+    bottom: 0;
+  }
+
+  .cc-bg-watermark-logo {
+    width: 210px;
+    height: 210px;
+    right: -20px;
+    bottom: 64px;
+    opacity: 0.1;
+  }
+
+  .cc-account-wrap {
+    min-width: 112px;
+    height: 36px;
+  }
+
+  .cc-account-morph {
+    min-width: 112px;
+  }
+
+  .cc-account-morph.is-open {
+    width: min(300px, calc(100vw - 24px));
+  }
+
+  .cc-account-trigger {
+    height: 36px;
+    font-size: 0.86rem;
+    padding: 0 10px 0 6px;
+  }
+
+  .cc-ocr-actions {
+    grid-template-columns: 1fr;
   }
 }

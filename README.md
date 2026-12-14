@@ -1,59 +1,80 @@
-# CoryCore — Her Temiz Damla, Daha İyi Bir Gelecek
+<div align="center">
 
-**CoryCore**, su kaynaklarındaki kirliliği azaltmak amacıyla kıyı ve sığ sularda çalışan amatör gönüllüleri (magnet fishing ve kıyı toplayıcıları) ile sertifikalı profesyonel dalgıçları akıllı toplama istasyonları, bilimsel su altı yaş analizi ve yerel kadın kooperatifi ödül ekonomisi etrafında bir araya getiren çevre ve sosyal etki platformudur.
+# 🌊 CoryCore
+### *Her temiz damla, daha iyi bir gelecek*
 
----
+[![HTML5](https://img.shields.io/badge/HTML5-Zero_Build-0B4F5C?style=for-the-badge&logo=html5&logoColor=white)](#kurulumsuz-calistirma)
+[![CSS3](https://img.shields.io/badge/CSS3-Ocean_UI-0ABAB5?style=for-the-badge&logo=css3&logoColor=white)](#ekran-goruntuleri)
+[![JavaScript](https://img.shields.io/badge/Vanilla_JS-Modular_SPA-00C8A8?style=for-the-badge&logo=javascript&logoColor=063744)](#30-saniyede-corycore-deneyimi)
+[![AI OCR](https://img.shields.io/badge/Tesseract.js-AI_OCR-063744?style=for-the-badge&logo=tesseract&logoColor=white)](#yapay-zeka-kullanimi-ve-seffaflik)
 
-## Temel Özellikler
+**Su altı ve kıyı temizliğini akıllı istasyonlar, bilimsel yaş analizi, AI doğrulama ve yerel kadın kooperatifi ödülleriyle buluşturan çevre & sosyal etki platformu.**
 
-- **Çift Rol & Güvenlik Mimarisi:** Kullanıcılar **Amatör Toplayıcı (Kıyı & Magnet Fishing)** veya **Profesyonel Dalgıç** olarak kayıt olur. Profesyonel dalgıçların lisans belgeleri en geç 3 iş günü içinde doğrulanana kadar yalnızca güvenli kıyı/sığ su alanlarına ve etkinliklerine erişim verilir. Jüri demosu için profil menüsünde tek tıkla **`Demo: Lisansı Onayla`** anahtarı ve **`Hızlı Demo Girişi`** bulunur.
-- **Akıllı İstasyon QR + Bilimsel Aşınma Analizi + AI Tarama:** 4 adımlı **Ürün ekle** akışında istasyona QR ile bağlanılır; 5 atık türünden (*Plastik, Metal, Ahşap, Cam, Misina*) manuel seçim veya fotoğraf / 3 hazır örnek atık üzerinden **AI ile Tara** çalıştırılır. Plastiklerde *FTIR / Karbonil İndeksi*, metallerde *Oksit & Pas Kalınlığı*, ahşapta *Su Emme & Lif Yumuşaması*, cam/misinada *Yüzey Matlaşma / Tuz Aşınması* sensör göstergeleriyle su altı yaşı (`1–35 Yıl`) ve ekolojik risk orantılı **CoryCoin** canlı hesaplanır.
-- **İstanbul İstasyon & Kirlilik Yoğunluğu Haritası (Leaflet.js + OpenStreetMap):** İki modlu interaktif haritada özel `assets/map-pin.svg` istasyon işaretçileri (`QR ile Bağlan` derin bağlantılı) ve 4 seviyeli özel kirlilik SVG pinleri (*Kritik, Yüksek, Orta, Düşük* — üzerinde beyaz CoryCore logosu ile) + ısı haritası yer alır.
-- **CoryAI Öneri Motoru & Etkinlikler:** Kaşifin `localStorage.wasteLibrary` toplama geçmişi, önceki bölgeleri ve aktif rolüne göre güvenli İstanbul bölgelerini, hedef atıkları ve **Topluluk Etkinlikleri** arasından **"Sana Özel Dalış Noktası"** kartını ana sayfada canlı önerir.
-- **Atık Kütüphanesi (Koleksiyon) & Otomatik Rozet Sistemi:** Toplanan her atık dijital koleksiyon kartı olarak arşivlenir; istasyon, tarih, bilimsel sensör ölçümü ve CoryCoin detayı incelenebilir. 6 otomatik rozet (*İlk Dalga, 10 Yıllık Kalıntı Avcısı, Metal Dedektifi, Kıyı Koruyucusu, Onaylı Derin Dalgıç, Kooperatif Destekçisi*) eylemlere göre anında açılır.
-- **Kadın Kooperatifleri & Sosyal Etki Mağazası:** Kazanılan CoryCoin'ler yerel kadın kooperatifleri ve sıfır atık/dalış iş ortaklarında geçerli benzersiz dijital indirim kodlarına (`CORY-KADIN-XXXX`) dönüştürülür ve `Kuponlarım` sekmesinde saklanır.
-
----
-
-## Kurulumsuz Çalıştırma
-
-Proje sıfır derleme gerektiren saf **HTML5 + CSS3 + Vanilla JavaScript** ile geliştirilmiştir. Tüm veriler tarayıcının `localStorage` (`corycore_state_v1`) deposunda kalıcı olarak tutulur.
-
-1. Depoyu indirin veya klonlayın:
-   ```bash
-   git clone https://github.com/fbaranergul/CoryCore.git
-   cd CoryCore
-   ```
-2. Herhangi bir statik sunucuyla başlatın (veya doğrudan `index.html` dosyasını tarayıcıda açın):
-   ```bash
-   # Python ile
-   python -m http.server 8765
-
-   # veya Node.js ile
-   npx serve . -l 8765
-   ```
-3. Tarayıcıda `http://localhost:8765/` adresine gidin ve **`Hızlı Demo Girişi`** ile tüm akışı anında deneyimleyin.
+</div>
 
 ---
 
-## Figma → Kod ve Sunum Renk Uyumu Süreci
+## ✨ 30 Saniyede CoryCore Deneyimi
 
-- **Figma Ekran Sadakati (`Desktop 1–4`):** Sol-üst çift eksenli gradyan çerçeve, `Fredoka 700` yuvarlak kalın tipografi, asimetrik kemer köşeler (`40px 40px 16px 16px` / `34px 34px 14px 14px`), squircle sol menü (`54×54`, `20px`) + konuşma balonu tooltip'ler, **SketchyIcons** (`@sketchyicons/static`) ve fare giriş-çıkış koordinatına göre yayılan dinamik **Cursor-Origin Ink-Fill** mikro-etkileşimleri birebir uygulandı.
-- **Sunum Slaydı Renk Harmanı:** Jüri sunumu ile web uygulaması arasında kesintisiz görsel bütünlük sağlamak amacıyla sert saf siyah yerine derin okyanus petrolü (`#0B4F5C`), yüksek kontrastlı alanlarda derin deniz laciverti (`#063744`), üst kenarda `#0F6E7D → #24B3A8 → #F9FCFB`, sol kenarda dengeli `#16D974 → #8CEFC0 → #F9FCFB` gradyanları, sıcak beyaz (`#F9FCFB`) zemin, deniz köpüğü (`#E4F5F2`) ikincil yüzeyler ve arka planda süzülen ambient balık katmanı eklendi.
-
----
-
-## Yapay Zeka Kullanımı & Şeffaflık
-
-- **Uygulama İçi AI Modülleri (Şeffaf Prototip Mimarisi):**
-  - **AI Görsel Atık Tarama (`js/waste.js`):** Hackathon prototipi kapsamında cihazdan yüklenen fotoğrafları tarayıcı içinde sıkıştırıp dosya/görsel sezgisel sınıflandırmasıyla veya 3 hazır örnek atık üzerinden tarama simülasyonu gerçekleştirir; bilimsel yaş analizi ise deterministik malzeme aşınma eğrileriyle (FTIR/Karbonil, Oksit kalınlığı, Su Emme, Tuz Aşınması) şeffaf biçimde hesaplanır.
-  - **CoryAI Bölge & Dalış Noktası Öneri Motoru (`js/recommendations.js`):** Dış sunucu veya kapalı kara kutu gerektirmeden kullanıcının yerel `wasteLibrary` geçmişini, ziyaret edilen bölgelerini, topluluk etkinliklerini ve rol güvenlik sınırlarını deterministik puanlama algoritmasıyla analiz eder.
-  - **Referans Veri Şeffaflığı:** İstanbul istasyonları ve kirlilik yoğunluğu verileri prototip gösterimi amacıyla hazırlanmış olup harita üzerinde açıkça **`Örnek / Referans verisidir`** etiketiyle belirtilmiştir.
-- **Geliştirme Sürecinde AI İş Birliği:** Tüm adım talimatları, mimari kararlar, görsel revizyonlar ve doğrulama kayıtları şeffaflık ilkesiyle [PROMPT_BOOK.md](PROMPT_BOOK.md) ve [ARCHITECTURE.md](ARCHITECTURE.md) dosyalarında belgelenmiştir.
+| Adım | Ne Yaparsın? | Seni Ne Karşılar? |
+| :--- | :--- | :--- |
+| **1. 🤿 Güvenli Giriş** | **Amatör Toplayıcı** veya **Profesyonel Dalgıç** olarak kayıt ol | Pro Dalgıç sertifikası **AI OCR (Tesseract.js)** ile ön denetimden geçer; 3 iş günü uzman onayına kadar güvenli sığ su yetkisi aktiftir. |
+| **2. 📡 İstasyon & AI Analiz** | Akıllı istasyona **QR ile bağlan**, atığını tara | Plastikte **FTIR**, metalde **Oksit**, ahşapta **Su Emme** ölçümüyle su altı yaşı (`1–35 Yıl`) ve **CoryCoin** canlı hesaplanır. |
+| **3. 🗺️ Harita & CoryAI** | İstanbul istasyonlarını ve kirlilik yoğunluğunu keşfet | **CoryAI**, toplama geçmişine ve rolüne göre güvenli bölgeleri ve **Sana Özel Dalış Noktasını** canlı önerir. |
+| **4. 🧺 Kooperatif Ödülleri** | Kazandığın **CoryCoin**'leri mağazada harca | Yerel kadın kooperatiflerinde geçerli benzersiz dijital indirim kuponu (`CORY-KADIN-XXXX`) anında üretilir ve rozetler açılır. |
 
 ---
 
-## Proje Dokümantasyonu
+## 📸 Ekran Görüntüleri
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Dosya yapısı, modül API'leri, bilimsel puanlama formülleri ve `localStorage` veri şeması
-- [PROMPT_BOOK.md](PROMPT_BOOK.md) — Adım 1'den Adım 5'e tüm görev talimatları ve tasarım karar kayıtları
+### 🏠 Ana Sayfa & Sana Özel Dalış Noktası
+Su altı arka planı, süzülen 14 balık, hızlı aksiyonlar, canlı etki sayaçları ve topluluk etkinliklerinden rol güvenli dalış noktası önerisi:
+
+![CoryCore Ana Sayfa](docs/screenshots/home.png)
+
+### 🗺️ İstanbul Kirlilik Yoğunluğu Haritası & CoryAI
+Özel renkli kirlilik pinleri (merkezinde beyaz CoryCore logosuyla), termal yoğunluk katmanı, referans veri etiketi ve `map.flyTo` destekli CoryAI bölge önerileri:
+
+![CoryCore Harita ve Kirlilik Yoğunluğu](docs/screenshots/map-pollution.png)
+
+### 🔐 Popup'sız Giriş / Kayıt & AI OCR Sertifika Denetimi
+Sayfa içi akışkan kayıt kartı ve Profesyonel Dalgıçlar için tek tıkla test edilebilen **Tesseract.js + CoryAI OCR** sertifika taraması:
+
+![CoryCore Kayıt ve AI OCR](docs/screenshots/auth-ocr.png)
+
+### 🛍️ Kadın Kooperatifleri Mağazası & Dijital Kuponlar
+Yerel kalkınmayı destekleyen stok fotoğraflı ödül vitrini, canlı bakiye güncellemesi ve kopyalanabilir dijital indirim kodları:
+
+![CoryCore Mağaza ve Kadın Kooperatifleri](docs/screenshots/shop.png)
+
+---
+
+## 🚀 Kurulumsuz Çalıştırma
+
+Derleme, paket kurulumu veya API anahtarı gerektirmez — tüm veriler tarayıcıdaki `localStorage` (`corycore_state_v1`) deposunda kalıcıdır.
+
+```bash
+git clone https://github.com/fbaranergul/CoryCore.git
+cd CoryCore
+python -m http.server 8765
+```
+
+Ardından tarayıcıda **`http://localhost:8765/`** adresini açın ve **`Hızlı Demo Girişi`** ile tüm akışı tek tıkla deneyin.
+
+> 💡 **Jüri Hızlı Test İpucu:** Sağ üstteki kullanıcı adına tıklayarak açılan hesap menüsünden **`Demo: Uzman Onayı`** anahtarını açıp kapatabilir, derin su erişimi ve **Sana Özel Dalış Noktası** önerisinin canlı değişimini anında gözlemleyebilirsiniz.
+
+---
+
+## 🤖 Yapay Zeka Kullanımı ve Şeffaflık
+
+- **🔍 AI OCR Sertifika Ön Denetimi (`js/ocr.js`):** İstemci tarafında **Tesseract.js v5** ile yüklenen dalış sertifikası görselinden kurum (`CMAS/TSSF/PADI/SSI`), belge numarası ve geçerlilik yılı çıkarılır; yavaş ağ/PDF senaryoları için şeffaf yedek akış mevcuttur. Kesin derin su yetkisi her zaman insan uzman onayına (en geç 3 iş günü) bağlıdır.
+- **🧪 AI Atık Tarama & Bilimsel Yaş Analizi (`js/waste.js`):** Fotoğraf veya örnek atıklar üzerinden tarama simülasyonu çalışır; su altı yaşı ve CoryCoin ödülü kapalı kara kutu yerine belgelenmiş deterministik malzeme aşınma formülleriyle hesaplanır.
+- **🧭 CoryAI Bölge & Etkinlik Öneri Motoru (`js/recommendations.js`):** Kullanıcının yerel `wasteLibrary` geçmişini ve güvenlik rolünü tarayıcı içinde şeffaf puanlama katsayılarıyla eşleştirir.
+- **📍 Referans Veri Şeffaflığı:** Haritadaki istasyon ve kirlilik yoğunluğu noktaları prototip gösterim verisidir ve arayüzde açıkça **`Örnek / Referans verisidir`** rozetiyle etiketlenmiştir.
+
+---
+
+## 📚 Jüri & Geliştirici Dokümantasyonu
+
+- 📖 [**PROMPT_BOOK.md**](PROMPT_BOOK.md) — Adım 1'den Adım 6'ya tüm geliştirme adımları, insan tasarım müdahaleleri ve etik AI kayıtları
+- 🏗️ [**ARCHITECTURE.md**](ARCHITECTURE.md) — Modüler dosya mimarisi, veri şeması, OCR / öneri / yaş analizi formülleri

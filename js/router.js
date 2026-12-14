@@ -1,6 +1,5 @@
 /* ==========================================================================
-   CoryCore SPA Sekme Yönlendiricisi (Router)
-   5 Sol Menü Sekmesi Arasında Sayfa Yenilenmeden Geçiş ve Hook Sistemi
+   CoryCore SPA Sekme Yönlendiricisi (Router) + Cartoony Sıvı Dolgu Geçişi (<400ms)
    ========================================================================== */
 
 (function (global) {
@@ -18,8 +17,10 @@
     shop: { label: 'Mağaza', title: 'CoryCore — Mağaza & Kooperatifler' }
   };
 
-  // Adım 2–4 modüllerinin sekme açıldığında tetiklenebilmesi için kanca haritası
   const tabHooks = new Map();
+  let currentRenderedTab = null;
+  let wipeTimerMid = null;
+  let wipeTimerEnd = null;
 
   function registerTabHook(tabName, callback) {
     if (!VALID_TABS.includes(tabName) || typeof callback !== 'function') return;
@@ -36,14 +37,13 @@
 
   function renderActiveTab(tabName) {
     const targetTab = VALID_TABS.includes(tabName) ? tabName : 'home';
+    currentRenderedTab = targetTab;
 
-    // Sayfa bölümlerini değiştir
     document.querySelectorAll('[data-page]').forEach((section) => {
       const isMatch = section.getAttribute('data-page') === targetTab;
       section.classList.toggle('is-hidden', !isMatch);
     });
 
-    // Sol menü (ve mobil alt menü) aktif durumlarını güncelle
     document.querySelectorAll('[data-nav-item]').forEach((item) => {
       const isMatch = item.getAttribute('data-nav-item') === targetTab;
       item.classList.toggle('is-active', isMatch);
@@ -59,30 +59,68 @@
       document.title = meta.title;
     }
 
-    // Sekme kancalarını çalıştır
     const hooks = tabHooks.get(targetTab);
     if (hooks) {
       hooks.forEach((fn) => fn(targetTab));
     }
   }
 
+  /**
+   * Ana içerik alanı üzerinde hızlı (~370ms) cartoony sıvı dolgu-boşaltma geçişi
+   */
+  function runLiquidTransition(onSwap) {
+    const overlay = document.getElementById('page-wipe-overlay');
+    if (!overlay) {
+      onSwap();
+      return;
+    }
+
+    if (wipeTimerMid) clearTimeout(wipeTimerMid);
+    if (wipeTimerEnd) clearTimeout(wipeTimerEnd);
+
+    overlay.classList.remove('is-hidden', 'is-entering', 'is-leaving');
+    void overlay.offsetWidth;
+    overlay.classList.add('is-entering');
+
+    wipeTimerMid = setTimeout(() => {
+      onSwap();
+      overlay.classList.remove('is-entering');
+      overlay.classList.add('is-leaving');
+
+      wipeTimerEnd = setTimeout(() => {
+        overlay.classList.remove('is-leaving');
+        overlay.classList.add('is-hidden');
+      }, 200);
+    }, 175);
+  }
+
   function navigate(tabName, options = {}) {
     const targetTab = VALID_TABS.includes(tabName) ? tabName : 'home';
     const { updateHash = true, silent = false } = options;
 
-    CoryCore.State.setState({ activeTab: targetTab });
-    renderActiveTab(targetTab);
+    const shouldAnimate = !silent && currentRenderedTab && currentRenderedTab !== targetTab;
 
-    if (updateHash && global.location.hash !== `#${targetTab}`) {
-      try {
-        global.history.replaceState(null, '', `#${targetTab}`);
-      } catch {
-        global.location.hash = targetTab;
+    const applyTab = () => {
+      CoryCore.State.setState({ activeTab: targetTab });
+      renderActiveTab(targetTab);
+
+      if (updateHash && global.location.hash !== `#${targetTab}`) {
+        try {
+          global.history.replaceState(null, '', `#${targetTab}`);
+        } catch {
+          global.location.hash = targetTab;
+        }
       }
-    }
 
-    if (!silent) {
-      global.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!silent) {
+        global.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+
+    if (shouldAnimate) {
+      runLiquidTransition(applyTab);
+    } else {
+      applyTab();
     }
   }
 
@@ -96,7 +134,7 @@
 
     global.addEventListener('hashchange', () => {
       const hashTab = getTabFromHash();
-      if (hashTab && CoryCore.State.getCurrentUser()) {
+      if (hashTab && CoryCore.State.getCurrentUser() && hashTab !== currentRenderedTab) {
         navigate(hashTab, { updateHash: false });
       }
     });

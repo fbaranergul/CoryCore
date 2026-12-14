@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CoryCore Kimlik Doğrulama, Çift Rol (Amatör / Pro Dalgıç) ve Profil Akışı
+   CoryCore Popup'sız Giriş/Kayıt (Desktop - 5), AI OCR & Morphing Hesap Menüsü
    ========================================================================== */
 
 (function (global) {
@@ -7,15 +7,27 @@
 
   const CoryCore = (global.CoryCore = global.CoryCore || {});
 
-  let activeAuthMode = 'login';
-  let uploadedLicenseFileName = '';
+  let welcomeMode = 'welcome'; // 'welcome' | 'login' | 'register'
+  let pendingOcrResult = null;
+  let isAccountOpen = false;
 
   function qs(id) {
     return document.getElementById(id);
   }
 
-  function showFormError(message) {
-    const box = qs('auth-error');
+  function escapeHtml(text) {
+    return String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* ------------------------------------------------------------------------
+     BÖLÜM 1: SAYFA İÇİ GİRİŞ & KAYIT (Desktop - 5 — Popup'sız Morph)
+     ------------------------------------------------------------------------ */
+  function showInlineError(message) {
+    const box = qs('inline-auth-error');
     if (!box) return;
     if (!message) {
       box.textContent = '';
@@ -26,58 +38,107 @@
     box.classList.remove('is-hidden');
   }
 
-  function openAuthModal(mode = 'login') {
-    activeAuthMode = mode === 'register' ? 'register' : 'login';
-    uploadedLicenseFileName = '';
+  function setWelcomeMode(mode) {
+    welcomeMode = ['welcome', 'login', 'register'].includes(mode) ? mode : 'welcome';
+    showInlineError('');
 
-    const backdrop = qs('auth-modal-backdrop');
-    if (!backdrop) return;
+    const heading = qs('welcome-heading');
+    const shell = qs('welcome-card-shell');
+    const panelWelcome = qs('panel-welcome-choice');
+    const panelLogin = qs('form-login');
+    const panelRegister = qs('form-register');
 
-    syncAuthModalMode();
-    showFormError('');
-    backdrop.classList.remove('is-hidden');
-    document.body.style.overflow = 'hidden';
+    if (heading) {
+      heading.textContent =
+        welcomeMode === 'login'
+          ? 'Giriş Yap'
+          : welcomeMode === 'register'
+            ? 'Kayıt Ol'
+            : "CoryCore'a hoş geldin!";
+    }
 
-    const focusEl = activeAuthMode === 'login' ? qs('login-identifier') : qs('register-username');
-    if (focusEl) setTimeout(() => focusEl.focus(), 60);
+    if (shell) {
+      shell.classList.toggle('is-expanded', welcomeMode === 'register');
+    }
+
+    panelWelcome?.classList.toggle('is-hidden', welcomeMode !== 'welcome');
+    panelLogin?.classList.toggle('is-hidden', welcomeMode !== 'login');
+    panelRegister?.classList.toggle('is-hidden', welcomeMode !== 'register');
+
+    if (welcomeMode === 'login') {
+      setTimeout(() => qs('login-identifier')?.focus(), 60);
+    } else if (welcomeMode === 'register') {
+      syncInlineOcrVisibility();
+      setTimeout(() => qs('register-username')?.focus(), 60);
+    }
   }
 
-  function closeAuthModal() {
-    const backdrop = qs('auth-modal-backdrop');
-    if (backdrop) backdrop.classList.add('is-hidden');
-    document.body.style.overflow = '';
-    showFormError('');
-  }
-
-  function syncAuthModalMode() {
-    const isRegister = activeAuthMode === 'register';
-
-    const title = qs('auth-modal-title');
-    if (title) title.textContent = isRegister ? 'Kayıt Ol' : 'Giriş Yap';
-
-    const tabLogin = qs('tab-btn-login');
-    const tabRegister = qs('tab-btn-register');
-    if (tabLogin) tabLogin.classList.toggle('is-active', !isRegister);
-    if (tabRegister) tabRegister.classList.toggle('is-active', isRegister);
-
-    const loginForm = qs('form-login');
-    const registerForm = qs('form-register');
-    if (loginForm) loginForm.classList.toggle('is-hidden', isRegister);
-    if (registerForm) registerForm.classList.toggle('is-hidden', !isRegister);
-
-    syncLicenseFieldVisibility();
-  }
-
-  function syncLicenseFieldVisibility() {
+  function syncInlineOcrVisibility() {
     const selectedRole = document.querySelector('input[name="register-role"]:checked')?.value;
-    const licenseBox = qs('register-license-section');
-    if (!licenseBox) return;
-    licenseBox.classList.toggle('is-hidden', selectedRole !== CoryCore.State.ROLE_TYPES.PRO);
+    const ocrSection = qs('register-ocr-section');
+    if (!ocrSection) return;
+    const isPro = selectedRole === CoryCore.State.ROLE_TYPES.PRO;
+    ocrSection.classList.toggle('is-hidden', !isPro);
+    if (isPro) {
+      renderOcrStatus('register-ocr-status', pendingOcrResult, false);
+    }
+  }
+
+  function renderOcrStatus(targetId, result, isScanning) {
+    const el = qs(targetId);
+    if (!el) return;
+
+    if (isScanning) {
+      el.innerHTML = `
+        <div class="cc-ocr-scan-stage is-scanning">
+          <img class="cc-ocr-scan-thumb" src="${CoryCore.OCR.SAMPLE_CERT_PREVIEW}" alt="Sertifika" />
+          <div>
+            <div style="font-family:var(--cc-font-display);font-weight:700;font-size:0.9rem;color:#7AE6D4;">AI OCR Tarama...</div>
+            <div style="font-family:var(--cc-font-display);font-size:0.76rem;opacity:0.85;">Tesseract.js · Belge Analizi</div>
+          </div>
+          <div class="cc-scan-laser"></div>
+        </div>
+      `;
+      return;
+    }
+
+    if (!result) {
+      el.innerHTML = '';
+      return;
+    }
+
+    el.innerHTML = `
+      <div class="cc-ocr-result-card">
+        <div class="cc-ocr-result-grid">
+          <span class="cc-ocr-chip">${escapeHtml(result.agency)}</span>
+          <span class="cc-ocr-chip">${escapeHtml(result.licenseNo)}</span>
+          <span class="cc-ocr-chip">Geçerlilik: ${escapeHtml(result.validUntil)}</span>
+          <span class="cc-ocr-chip">${escapeHtml(result.statusLabel)} · %${result.confidence}</span>
+        </div>
+        <div class="cc-ocr-rule">${escapeHtml(result.safetyRule)}</div>
+      </div>
+    `;
+  }
+
+  async function runRegisterOcrFile(file) {
+    showInlineError('');
+    renderOcrStatus('register-ocr-status', null, true);
+    pendingOcrResult = await CoryCore.OCR.scanCertificateFile(file);
+    renderOcrStatus('register-ocr-status', pendingOcrResult, false);
+    CoryCore.toast(`AI OCR: ${pendingOcrResult.agency} doğrulandı!`, 'success');
+  }
+
+  async function runRegisterOcrSample() {
+    showInlineError('');
+    renderOcrStatus('register-ocr-status', null, true);
+    pendingOcrResult = await CoryCore.OCR.scanSampleCertificate();
+    renderOcrStatus('register-ocr-status', pendingOcrResult, false);
+    CoryCore.toast(`AI OCR Ön Denetim Başarılı (%${pendingOcrResult.confidence})`, 'success');
   }
 
   function handleRegisterSubmit(event) {
     event.preventDefault();
-    showFormError('');
+    showInlineError('');
 
     const username = (qs('register-username')?.value || '').trim();
     const email = (qs('register-email')?.value || '').trim().toLowerCase();
@@ -85,22 +146,22 @@
     const role = document.querySelector('input[name="register-role"]:checked')?.value || CoryCore.State.ROLE_TYPES.AMATEUR;
 
     if (username.length < 3) {
-      showFormError('Kullanıcı adı en az 3 karakter olmalıdır.');
+      showInlineError('Kullanıcı adı en az 3 karakter olmalıdır.');
       return;
     }
     if (!email.includes('@')) {
-      showFormError('Geçerli bir e-posta girin.');
+      showInlineError('Geçerli bir e-posta girin.');
       return;
     }
     if (password.length < 4) {
-      showFormError('Şifre en az 4 karakter olmalıdır.');
+      showInlineError('Şifre en az 4 karakter olmalıdır.');
       return;
     }
 
     const { ROLE_TYPES, LICENSE_STATUS } = CoryCore.State;
 
-    if (role === ROLE_TYPES.PRO && !uploadedLicenseFileName) {
-      showFormError('Dalış lisansı belgenizi yükleyin.');
+    if (role === ROLE_TYPES.PRO && !pendingOcrResult) {
+      showInlineError('Dalış sertifikanızı AI OCR ile tarayın veya örnek sertifika ile test edin.');
       return;
     }
 
@@ -109,7 +170,7 @@
       (u) => u.email.toLowerCase() === email || u.username.toLowerCase() === username.toLowerCase()
     );
     if (exists) {
-      showFormError('Bu kullanıcı zaten kayıtlı.');
+      showInlineError('Bu kullanıcı zaten kayıtlı.');
       return;
     }
 
@@ -121,36 +182,28 @@
       password,
       role,
       licenseStatus: role === ROLE_TYPES.PRO ? LICENSE_STATUS.PENDING : LICENSE_STATUS.NONE,
-      licenseFileName: role === ROLE_TYPES.PRO ? uploadedLicenseFileName : '',
+      licenseFileName: role === ROLE_TYPES.PRO ? pendingOcrResult.fileName : '',
+      ocrResult: role === ROLE_TYPES.PRO ? pendingOcrResult : null,
       licenseSubmittedAt: role === ROLE_TYPES.PRO ? new Date().toISOString() : null,
       coryCoin: 250,
-      stats: {
-        cleanedItems: 0,
-        totalWeightKg: 0,
-        badgesCount: 1
-      },
+      stats: { cleanedItems: 0, totalWeightKg: 0, badgesCount: 1 },
       createdAt: new Date().toISOString()
     };
 
     CoryCore.State.setState({
       users: [...state.users, newUser],
-      session: {
-        isAuthenticated: true,
-        currentUserId: newUser.id
-      },
+      session: { isAuthenticated: true, currentUserId: newUser.id },
       activeTab: 'home'
     });
 
     event.target.reset();
-    uploadedLicenseFileName = '';
-    const fileLabel = qs('license-file-status');
-    if (fileLabel) fileLabel.textContent = '';
-
-    closeAuthModal();
+    pendingOcrResult = null;
+    renderOcrStatus('register-ocr-status', null, false);
+    setWelcomeMode('welcome');
     CoryCore.Router.navigate('home', { silent: true });
 
     if (role === ROLE_TYPES.PRO) {
-      CoryCore.toast('Lisans doğrulaması bekleniyor (Kıyı/Sığ Su aktif).', 'warning');
+      CoryCore.toast('AI OCR ön denetimi tamamlandı — Uzman onayına kadar sığ su aktif.', 'warning');
     } else {
       CoryCore.toast(`Hoş geldin ${username}! (+250 CoryCoin)`, 'success');
     }
@@ -158,7 +211,7 @@
 
   function handleLoginSubmit(event) {
     event.preventDefault();
-    showFormError('');
+    showInlineError('');
 
     const identifier = (qs('login-identifier')?.value || '').trim().toLowerCase();
     const password = (qs('login-password')?.value || '').trim();
@@ -171,19 +224,16 @@
     );
 
     if (!matchedUser) {
-      showFormError('Bilgiler hatalı.');
+      showInlineError('Kullanıcı adı/e-posta veya şifre hatalı.');
       return;
     }
 
     CoryCore.State.setState({
-      session: {
-        isAuthenticated: true,
-        currentUserId: matchedUser.id
-      }
+      session: { isAuthenticated: true, currentUserId: matchedUser.id }
     });
 
     event.target.reset();
-    closeAuthModal();
+    setWelcomeMode('welcome');
     CoryCore.Router.navigate(state.activeTab || 'home', { silent: true });
     CoryCore.toast(`Hoş geldin, ${matchedUser.username}!`, 'success');
   }
@@ -193,81 +243,154 @@
     const demoUser = state.users.find((u) => u.id === 'usr_demo_cory') || state.users[0];
 
     CoryCore.State.setState({
-      session: {
-        isAuthenticated: true,
-        currentUserId: demoUser.id
-      },
+      session: { isAuthenticated: true, currentUserId: demoUser.id },
       activeTab: 'home'
     });
 
-    closeAuthModal();
+    setWelcomeMode('welcome');
     CoryCore.Router.navigate('home', { silent: true });
-    CoryCore.toast('Demo girişi yapıldı!', 'success');
+    CoryCore.toast('Hızlı Demo Girişi yapıldı!', 'success');
   }
 
-  function logout() {
-    CoryCore.State.setState({
-      session: {
-        isAuthenticated: false,
-        currentUserId: null
-      }
-    });
-    closeProfileModal();
-    CoryCore.toast('Çıkış yapıldı.', 'info');
-  }
-
-  function openProfileModal() {
+  /* ------------------------------------------------------------------------
+     BÖLÜM 2: SAĞ ÜST MORPHING HESAP MENÜSÜ (Referans Görsel 1 — Popup'sız)
+     ------------------------------------------------------------------------ */
+  function openAccountMenu() {
     const user = CoryCore.State.getCurrentUser();
     if (!user) return;
-    renderProfileModal(user);
-    const backdrop = qs('profile-modal-backdrop');
-    if (backdrop) backdrop.classList.remove('is-hidden');
-    document.body.style.overflow = 'hidden';
+    renderAccountMenu(user);
+    isAccountOpen = true;
+    const card = qs('account-morph-card');
+    if (card) card.classList.add('is-open');
+    qs('account-trigger-btn')?.setAttribute('aria-expanded', 'true');
   }
 
-  function closeProfileModal() {
-    const backdrop = qs('profile-modal-backdrop');
-    if (backdrop) backdrop.classList.add('is-hidden');
-    document.body.style.overflow = '';
+  function closeAccountMenu() {
+    isAccountOpen = false;
+    const card = qs('account-morph-card');
+    if (card) card.classList.remove('is-open');
+    qs('account-trigger-btn')?.setAttribute('aria-expanded', 'false');
   }
 
-  function renderProfileModal(user) {
+  function toggleAccountMenu() {
+    if (isAccountOpen) closeAccountMenu();
+    else openAccountMenu();
+  }
+
+  function renderAccountMenu(user = CoryCore.State.getCurrentUser()) {
+    const body = qs('account-morph-inner');
+    if (!body || !user) return;
+
+    const state = CoryCore.State.getState();
     const summary = CoryCore.State.getUserAccessSummary(user);
     const { ROLE_TYPES, LICENSE_STATUS } = CoryCore.State;
-
-    const nameEl = qs('profile-username');
-    const roleBadgeEl = qs('profile-role-badge');
-    const bannerEl = qs('profile-license-banner');
-    const toggleRow = qs('demo-approve-row');
-    const toggleInput = qs('demo-approve-toggle');
-    const switchRoleBtn = qs('btn-switch-demo-role');
-
-    if (nameEl) nameEl.textContent = user.username;
-    if (roleBadgeEl) roleBadgeEl.textContent = summary.shortBadge;
-
-    if (bannerEl) {
-      bannerEl.className = 'cc-license-banner';
-      if (summary.level === 'pending') {
-        bannerEl.classList.add('cc-license-banner--pending');
-        bannerEl.textContent = summary.message;
-      } else if (summary.level === 'verified') {
-        bannerEl.classList.add('cc-license-banner--verified');
-        bannerEl.textContent = summary.message;
-      } else {
-        bannerEl.classList.add('cc-license-banner--amateur');
-        bannerEl.textContent = summary.message;
-      }
-    }
-
     const isPro = user.role === ROLE_TYPES.PRO;
-    if (toggleRow) toggleRow.classList.toggle('is-hidden', !isPro);
-    if (toggleInput) toggleInput.checked = isPro && user.licenseStatus === LICENSE_STATUS.VERIFIED;
+    const isVerified = isPro && user.licenseStatus === LICENSE_STATUS.VERIFIED;
 
-    if (switchRoleBtn) {
-      switchRoleBtn.textContent = isPro
-        ? 'Demo: Amatör Toplayıcı'
-        : 'Demo: Profesyonel Dalgıç';
-    }
+    const unlockedBadges = CoryCore.Badges ? CoryCore.Badges.getUnlockedCount(state) : 0;
+    const totalBadges = CoryCore.Badges ? CoryCore.Badges.BADGE_DEFINITIONS.length : 6;
+    const couponsCount = (state.coupons || []).length;
+
+    const statusRowClass = isVerified
+      ? 'cc-account-row cc-account-row--verified'
+      : isPro
+        ? 'cc-account-row cc-account-row--warning'
+        : 'cc-account-row';
+
+    const ocrTag = user.ocrResult
+      ? `${escapeHtml(user.ocrResult.agency)} · ${escapeHtml(user.ocrResult.licenseNo)}`
+      : user.licenseFileName
+        ? escapeHtml(user.licenseFileName)
+        : '';
+
+    body.innerHTML = `
+      <div class="${statusRowClass}">
+        <span>${escapeHtml(summary.shortBadge)}</span>
+        ${
+          isPro && !isVerified
+            ? `<span style="font-size:0.74rem;line-height:1.3;">AI OCR ön denetimi tamamlandı — 3 iş günü uzman onayına kadar sığ su aktif</span>`
+            : ''
+        }
+        ${ocrTag && isPro ? `<span style="font-size:0.74rem;opacity:0.85;">${ocrTag}</span>` : ''}
+      </div>
+
+      ${
+        isPro
+          ? `
+        <div class="cc-account-row">
+          <span>Demo: Uzman Onayı</span>
+          <label class="cc-switch" aria-label="Demo: Uzman Onayını Tamamla">
+            <input type="checkbox" id="account-demo-approve" ${isVerified ? 'checked' : ''} />
+            <span class="cc-switch__slider"></span>
+          </label>
+        </div>
+        <button type="button" id="account-switch-role" class="cc-account-row cc-fill cc-fill--ink">
+          <span>Demo: Amatör Role Geç</span>
+          <span class="cc-icon cc-icon--xs" data-icon="compass"></span>
+        </button>
+      `
+          : `
+        <button type="button" id="account-upgrade-ocr" class="cc-account-row cc-fill cc-fill--green">
+          <span>Pro Dalgıç · AI OCR Testi</span>
+          <span class="cc-icon cc-icon--xs" data-icon="anchor"></span>
+        </button>
+      `
+      }
+
+      <div class="cc-account-stats-row">
+        <button type="button" id="account-go-badges" class="cc-account-stat-btn cc-fill cc-fill--ink">
+          <span class="cc-icon cc-icon--xs" data-icon="award"></span>
+          <span>${unlockedBadges}/${totalBadges} Rozet</span>
+        </button>
+        <button type="button" id="account-go-coupons" class="cc-account-stat-btn cc-fill cc-fill--ink">
+          <span class="cc-icon cc-icon--xs" data-icon="ticket"></span>
+          <span>${couponsCount} Kupon</span>
+        </button>
+      </div>
+
+      <button type="button" id="account-logout-btn" class="cc-account-logout-btn cc-fill cc-fill--danger">
+        <span class="cc-icon cc-icon--sm" data-icon="log-out"></span>
+        <span>Çıkış Yap</span>
+      </button>
+    `;
+
+    body.querySelector('#account-demo-approve')?.addEventListener('change', (e) => {
+      toggleDemoLicenseApproval(e.target.checked);
+    });
+
+    body.querySelector('#account-switch-role')?.addEventListener('click', () => {
+      toggleDemoRole();
+    });
+
+    body.querySelector('#account-upgrade-ocr')?.addEventListener('click', async () => {
+      CoryCore.toast('AI OCR ile örnek CMAS sertifikası taranıyor...', 'info');
+      const ocr = await CoryCore.OCR.scanSampleCertificate();
+      CoryCore.State.updateCurrentUser({
+        role: ROLE_TYPES.PRO,
+        licenseStatus: LICENSE_STATUS.PENDING,
+        licenseFileName: ocr.fileName,
+        ocrResult: ocr
+      });
+      renderAccountMenu();
+      CoryCore.toast(`AI OCR Başarılı (${ocr.agency}) — Sığ su aktif, uzman onayı bekleniyor.`, 'success');
+    });
+
+    body.querySelector('#account-go-badges')?.addEventListener('click', () => {
+      closeAccountMenu();
+      CoryCore.Router.navigate('collection');
+      setTimeout(() => CoryCore.Badges?.setSubTab('badges'), 210);
+    });
+
+    body.querySelector('#account-go-coupons')?.addEventListener('click', () => {
+      closeAccountMenu();
+      CoryCore.Router.navigate('shop');
+      setTimeout(() => CoryCore.Shop?.setShopTab('coupons'), 210);
+    });
+
+    body.querySelector('#account-logout-btn')?.addEventListener('click', logout);
+
+    CoryCore.Icons.hydrateAll(body);
+    CoryCore.CursorFill?.bindAll(body);
   }
 
   function toggleDemoLicenseApproval(isApproved) {
@@ -276,9 +399,9 @@
       licenseStatus: isApproved ? LICENSE_STATUS.VERIFIED : LICENSE_STATUS.PENDING
     });
     if (updated) {
-      renderProfileModal(updated);
+      renderAccountMenu(updated);
       CoryCore.toast(
-        isApproved ? 'Lisans onaylandı — Derin Su aktif!' : 'Lisans bekliyor — Kıyı/Sığ Su aktif.',
+        isApproved ? 'Uzman onayı tamamlandı — Derin Su aktif!' : 'Uzman onayı bekleniyor — Sığ su aktif.',
         isApproved ? 'success' : 'warning'
       );
     }
@@ -292,12 +415,11 @@
 
     const updated = CoryCore.State.updateCurrentUser({
       role: nextRole,
-      licenseStatus: nextRole === ROLE_TYPES.PRO ? LICENSE_STATUS.PENDING : LICENSE_STATUS.NONE,
-      licenseFileName: nextRole === ROLE_TYPES.PRO ? (user.licenseFileName || 'TSSF_Demo_Lisans.pdf') : ''
+      licenseStatus: nextRole === ROLE_TYPES.PRO ? LICENSE_STATUS.PENDING : LICENSE_STATUS.NONE
     });
 
     if (updated) {
-      renderProfileModal(updated);
+      renderAccountMenu(updated);
       CoryCore.toast(
         nextRole === ROLE_TYPES.PRO ? 'Rol: Profesyonel Dalgıç' : 'Rol: Amatör Toplayıcı',
         'info'
@@ -305,10 +427,20 @@
     }
   }
 
+  function logout() {
+    closeAccountMenu();
+    CoryCore.State.setState({
+      session: { isAuthenticated: false, currentUserId: null }
+    });
+    setWelcomeMode('welcome');
+    CoryCore.toast('Çıkış yapıldı.', 'info');
+  }
+
   function init() {
+    // Sayfa içi Giriş / Kayıt tetikleyicileri
     document.querySelectorAll('[data-open-auth]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        openAuthModal(btn.getAttribute('data-open-auth'));
+        setWelcomeMode(btn.getAttribute('data-open-auth'));
       });
     });
 
@@ -316,68 +448,53 @@
       btn.addEventListener('click', quickDemoLogin);
     });
 
-    qs('tab-btn-login')?.addEventListener('click', () => {
-      activeAuthMode = 'login';
-      syncAuthModalMode();
-      showFormError('');
-    });
-    qs('tab-btn-register')?.addEventListener('click', () => {
-      activeAuthMode = 'register';
-      syncAuthModalMode();
-      showFormError('');
-    });
-
+    // Rol seçimi -> AI OCR panelini göster/gizle
     document.querySelectorAll('input[name="register-role"]').forEach((radio) => {
-      radio.addEventListener('change', syncLicenseFieldVisibility);
+      radio.addEventListener('change', syncInlineOcrVisibility);
     });
 
+    // AI OCR dosya yükleme & örnek CMAS/PADI testi
     qs('register-license-file')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
-      const statusEl = qs('license-file-status');
-      if (file) {
-        uploadedLicenseFileName = file.name;
-        if (statusEl) statusEl.textContent = file.name;
-      } else {
-        uploadedLicenseFileName = '';
-        if (statusEl) statusEl.textContent = '';
-      }
+      if (file) runRegisterOcrFile(file);
     });
+
+    qs('btn-ocr-sample')?.addEventListener('click', runRegisterOcrSample);
 
     qs('form-login')?.addEventListener('submit', handleLoginSubmit);
     qs('form-register')?.addEventListener('submit', handleRegisterSubmit);
 
-    qs('auth-modal-close')?.addEventListener('click', closeAuthModal);
-    qs('auth-modal-backdrop')?.addEventListener('click', (e) => {
-      if (e.target === e.currentTarget) closeAuthModal();
+    // Sağ üst morphing hesap menüsü
+    qs('account-trigger-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleAccountMenu();
     });
 
-    qs('nav-profile-btn')?.addEventListener('click', openProfileModal);
-    qs('profile-modal-close')?.addEventListener('click', closeProfileModal);
-    qs('profile-modal-backdrop')?.addEventListener('click', (e) => {
-      if (e.target === e.currentTarget) closeProfileModal();
+    document.addEventListener('click', (e) => {
+      if (!isAccountOpen) return;
+      const card = qs('account-morph-card');
+      const isExternalTrigger = e.target.closest?.('#home-role-pill, #map-drawer-unlock, #map-drawer-route');
+      if (card && !card.contains(e.target) && !isExternalTrigger) {
+        closeAccountMenu();
+      }
     });
-
-    qs('demo-approve-toggle')?.addEventListener('change', (e) => {
-      toggleDemoLicenseApproval(e.target.checked);
-    });
-
-    qs('btn-switch-demo-role')?.addEventListener('click', toggleDemoRole);
-    qs('btn-logout')?.addEventListener('click', logout);
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeAuthModal();
-        closeProfileModal();
+        closeAccountMenu();
       }
     });
+
+    setWelcomeMode('welcome');
   }
 
   CoryCore.Auth = {
     init,
-    openAuthModal,
-    closeAuthModal,
-    openProfileModal,
-    closeProfileModal,
+    setWelcomeMode,
+    openAccountMenu,
+    closeAccountMenu,
+    renderAccountMenu,
+    openProfileModal: openAccountMenu,
     quickDemoLogin,
     toggleDemoLicenseApproval,
     logout

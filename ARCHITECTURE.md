@@ -213,3 +213,27 @@ Tüm modüller `window.CoryCore` global ad alanı altında izole biçimde (IIFE)
 ### 10.3 `L.divIcon` Kirlilik Pin Logo Katmanı & Resize Koruması (`js/map.js`)
 - Her kirlilik noktası `.cc-pollution-pin-wrap` (`40×56px`) içinde alt katmanda `encodeURI`-korumalı renkli pin SVG (`kırmızıKirli.svg`, `turuncuKirli.svg`, `sarıKirli.svg`, `yesilKirli.svg`) ve üst merkezde (`top: 7px; width: 25px; height: 25px`) beyaz `assets/logo.svg` katmanıyla çizilir.
 - `L.HeatLayer.prototype._redraw` üzerine eklenen sıfır boyut tuval koruması (`width === 0 || height === 0` kontrolü) ile mobil/masaüstü pencere yeniden boyutlandırmalarında dahi konsol hatası oluşmaz.
+
+
+---
+
+## 11. Adım 6 (Final) — Okyanus-Turkuaz Cila, Sıvı Sayfa Geçişi, Popup'sız Giriş/Hesap ve AI OCR Mimarisi
+
+### 11.1 `js/ocr.js` (`CoryCore.OCR`)
+- **Hibrit Client-Side OCR:** `Tesseract.js v5` CDN üzerinden yüklenir.
+- `scanCertificateFile(file)`: Yüklenen görselde `4.5s` zaman aşımı korumasıyla `Tesseract.recognize(file, 'eng')` çalıştırır; çıkarılan metinden kurum (`TSSF / CMAS / PADI / SSI / NAUI`), belge numarası ve geçerlilik yılını düzenli ifadelerle ayrıştırır. Ağ yavaşlığı veya PDF yüklemesi durumunda kesintisiz akıllı yedek sonucunu döner.
+- `scanSampleCertificate()`: Jüri demosu için örnek CMAS/TSSF sertifikası üzerinde tek tıkla tarama ve ön denetim sonucu (`%97 Güven`) üretir.
+
+### 11.2 Popup'sız Giriş/Kayıt ve Sağ Üst Morphing Hesap Menüsü (`js/auth.js`)
+- **Sayfa İçi Auth (`setWelcomeMode`):** Karşılama ekranının sağındaki `#welcome-card-shell` konteyneri `welcome` ↔ `login` ↔ `register` durumları arasında modal açmadan anında dönüşür; `Profesyonel Dalgıç` seçilince AI OCR bölümü kart içinde açılır.
+- **Sağ Üst Morphing Kart (`openAccountMenu` / `closeAccountMenu`):** `#account-morph-card` bileşeni CSS `grid-template-rows: 0fr → 1fr` ve genişlik geçişiyle üst bardaki hap rozetten yuvarlak menü kartına dönüşür; dışarı tıklandığında veya `Escape` ile pürüzsüzce eski hap boyutuna kapanır.
+
+### 11.3 Sıvı Dolgu Sayfa Geçişi (`js/router.js`) & Çok Katmanlı Su Altı Zemini (`css/style.css`)
+- **Sayfa Geçişi (`runLiquidTransition`):** `#page-wipe-overlay` `175ms` dalgalı dolum + içerik değişimi + `195ms` boşaltım (`370ms` toplam) ile sekmeler arası akıcı geçiş sağlar; hızlı ardışık tıklamalarda önceki zamanlayıcıları temizler.
+- **Zemin Katman Hiyerarşisi:**
+  - `z-index: 0`: `.cc-underwater-bg` (düşük opaklıklı su altı fotoğrafı) + `.cc-app-frame-bg` (çift eksenli okyanus-turkuaz kenar gradyanı)
+  - `z-index: 1`: `.cc-bg-watermark-logo` (sağ altta `scaleX(-1)` yarı opak büyük logo) + `.cc-ambient-fish` (14 yüzen balık)
+  - `z-index: 10`: `.cc-main` (ana içerik)
+  - `z-index: 25`: `.cc-page-wipe` (sıvı geçiş perdesi)
+  - `z-index: 30 / 45`: `.cc-sidebar` ve `.cc-navbar` (üstte sabit navigasyon & morphing hesap menüsü)
+- **Stok Fotoğraf Yedekliliği:** `js/shop.js`, `js/waste.js` ve `js/state.js` içindeki tüm Unsplash stok görselleri okunabilirlik scrim'i (`object-fit: cover`) ve `onerror` çevrimdışı SVG yedekleriyle korunur.

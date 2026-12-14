@@ -98,10 +98,9 @@
     const userNameEl = document.getElementById('nav-user-name');
     if (userNameEl) userNameEl.textContent = user.username;
 
-    // Ana Sayfa vizyon/etki kartı ve son eklenenler şeridi
+    // Ana Sayfa vizyon/etki kartı, hesap menüsü ve tüm modülleri canlı senkronize et
     renderHomeHighlights(state, summary);
-
-    // Koleksiyon, Rozetler, Harita/CoryAI, Etkinlikler ve Mağazayı canlı senkronize et
+    CoryCore.Auth?.renderAccountMenu(user);
     CoryCore.Waste?.renderCollectionGrid(state);
     CoryCore.Badges?.renderBadges(state);
     CoryCore.Map?.sync();
@@ -318,8 +317,9 @@
       CoryCore.Router.navigate('shop');
     });
 
-    document.getElementById('home-role-pill')?.addEventListener('click', () => {
-      CoryCore.Auth.openProfileModal();
+    document.getElementById('home-role-pill')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      CoryCore.Auth.openAccountMenu();
     });
 
     document.getElementById('action-add-waste')?.addEventListener('click', () => {

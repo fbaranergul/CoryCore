@@ -1,12 +1,18 @@
 /* ==========================================================================
    CoryCore Mağaza & Kadın Kooperatifleri Ödül Sistemi (js/shop.js)
-   Canlı CoryCoin Harcama, Benzersiz Dijital Kupon Üretimi & Kuponlarım
+   Stok Fotoğraflı Vitrin, Canlı CoryCoin Harcama & Dijital Kupon Üretimi
    ========================================================================== */
 
 (function (global) {
   'use strict';
 
   const CoryCore = (global.CoryCore = global.CoryCore || {});
+
+  function makeFallbackSvg(colorA, colorB, emoji) {
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${colorA}"/><stop offset="100%" stop-color="${colorB}"/></linearGradient></defs><rect width="400" height="280" fill="url(#g)"/><circle cx="200" cy="130" r="56" fill="#FFFFFF" opacity="0.14"/><text x="200" y="148" text-anchor="middle" font-size="48">${emoji}</text></svg>`
+    )}`;
+  }
 
   const SHOP_CATALOG = [
     {
@@ -15,7 +21,9 @@
       partner: 'Kadın Kooperatifi',
       price: 450,
       prefix: 'KADIN',
-      icon: 'heart'
+      icon: 'heart',
+      imageUrl: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: makeFallbackSvg('#0B4F5C', '#00C8A8', '🏺')
     },
     {
       id: 'shop_sariyer_soap',
@@ -23,7 +31,9 @@
       partner: 'Kadın Kooperatifi',
       price: 600,
       prefix: 'SABUN',
-      icon: 'sparkles'
+      icon: 'sparkles',
+      imageUrl: 'https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: makeFallbackSvg('#0D6B7D', '#12B89A', '🧼')
     },
     {
       id: 'shop_bogaz_tote',
@@ -31,7 +41,9 @@
       partner: 'Kadın Kooperatifi',
       price: 350,
       prefix: 'CANTA',
-      icon: 'shopping-bag'
+      icon: 'shopping-bag',
+      imageUrl: 'https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: makeFallbackSvg('#063744', '#0ABAB5', '👜')
     },
     {
       id: 'shop_adalar_jam',
@@ -39,7 +51,9 @@
       partner: 'Kadın Kooperatifi',
       price: 520,
       prefix: 'ADALAR',
-      icon: 'award'
+      icon: 'award',
+      imageUrl: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: makeFallbackSvg('#0B4F5C', '#24B3A8', '🍯')
     },
     {
       id: 'shop_steel_bottle',
@@ -47,7 +61,9 @@
       partner: 'Sıfır Atık',
       price: 900,
       prefix: 'MATARA',
-      icon: 'cup-soda'
+      icon: 'cup-soda',
+      imageUrl: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: makeFallbackSvg('#063744', '#00C8A8', '💧')
     },
     {
       id: 'shop_dive_gear',
@@ -55,7 +71,9 @@
       partner: 'Dalış Ekipmanı',
       price: 1200,
       prefix: 'DALIS',
-      icon: 'anchor'
+      icon: 'anchor',
+      imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: makeFallbackSvg('#063744', '#0D6B7D', '🤿')
     },
     {
       id: 'shop_magnet_kit',
@@ -63,7 +81,9 @@
       partner: 'Kıyı Ekipmanı',
       price: 850,
       prefix: 'MAGNET',
-      icon: 'wrench'
+      icon: 'wrench',
+      imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: makeFallbackSvg('#0B4F5C', '#0ABAB5', '🧲')
     },
     {
       id: 'shop_coral_gift',
@@ -71,11 +91,13 @@
       partner: 'Doğa Katkısı',
       price: 300,
       prefix: 'MERCAN',
-      icon: 'trees'
+      icon: 'trees',
+      imageUrl: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=640&q=80',
+      fallbackUrl: makeFallbackSvg('#063744', '#12B89A', '🪸')
     }
   ];
 
-  let activeShopTab = 'catalog'; // 'catalog' | 'coupons'
+  let activeShopTab = 'catalog';
   let activeCouponCode = '';
 
   function generateCouponCode(prefix) {
@@ -177,8 +199,15 @@
         (item) => `
         <article class="cc-shop-card">
           <div class="cc-shop-card__top">
+            <img
+              class="cc-shop-card__photo"
+              src="${item.imageUrl}"
+              alt="${escapeAttr(item.title)}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${item.fallbackUrl}'"
+            />
+            <div class="cc-shop-card__scrim" aria-hidden="true"></div>
             <span class="cc-shop-card__partner">${item.partner}</span>
-            <span class="cc-icon cc-icon--xl" data-icon="${item.icon}"></span>
             <h3 class="cc-shop-card__title">${item.title}</h3>
           </div>
           <button type="button" class="cc-shop-card__btn cc-fill cc-fill--ink" data-buy-item="${item.id}">

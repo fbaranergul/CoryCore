@@ -300,6 +300,12 @@
     ];
   }
 
+  const SEED_WASTE_PHOTOS = {
+    wst_seed_1: 'https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&w=640&q=80',
+    wst_seed_2: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=640&q=80',
+    wst_seed_3: 'https://images.unsplash.com/photo-1484291470158-b8f8d608850d?auto=format&fit=crop&w=640&q=80'
+  };
+
   function createSeedWasteLibrary() {
     return [
       {
@@ -315,7 +321,7 @@
         metricDisplay: '0.74 CI',
         estimatedYears: 26,
         coryCoin: 326,
-        photoDataUrl: '',
+        photoDataUrl: SEED_WASTE_PHOTOS.wst_seed_1,
         analyzedByAI: true,
         createdAt: '2026-12-10T10:20:00.000Z'
       },
@@ -332,7 +338,7 @@
         metricDisplay: '3.4 mm',
         estimatedYears: 19,
         coryCoin: 209,
-        photoDataUrl: '',
+        photoDataUrl: SEED_WASTE_PHOTOS.wst_seed_2,
         analyzedByAI: true,
         createdAt: '2026-12-12T14:40:00.000Z'
       },
@@ -349,7 +355,7 @@
         metricDisplay: '%60',
         estimatedYears: 18,
         coryCoin: 289,
-        photoDataUrl: '',
+        photoDataUrl: SEED_WASTE_PHOTOS.wst_seed_3,
         analyzedByAI: false,
         createdAt: '2026-12-13T16:15:00.000Z'
       }
@@ -418,11 +424,19 @@
       const parsed = JSON.parse(raw);
       const defaults = createDefaultState();
 
-      const existingLibrary = Array.isArray(parsed.wasteLibrary)
+      const rawLibrary = Array.isArray(parsed.wasteLibrary)
         ? parsed.wasteLibrary
         : (Array.isArray(parsed.wasteCollection) && parsed.wasteCollection.length > 0
           ? parsed.wasteCollection
           : defaults.wasteLibrary);
+
+      // Eski boş fotoğraflı örnek kayıtları gerçek stok fotoğraflarla zenginleştir
+      const existingLibrary = rawLibrary.map((w) => {
+        if (!w.photoDataUrl && SEED_WASTE_PHOTOS[w.id]) {
+          return { ...w, photoDataUrl: SEED_WASTE_PHOTOS[w.id] };
+        }
+        return w;
+      });
 
       // Koordinatsız eski istasyon listesini güncel koordinatlı İstanbul ağıyla yükselt
       const hasCoords = Array.isArray(parsed.stations) && parsed.stations.length >= 6 && typeof parsed.stations[0]?.lat === 'number';
