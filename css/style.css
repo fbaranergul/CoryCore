@@ -103,7 +103,7 @@ svg {
   isolation: isolate;
   --fill-bg: #0B4F5C;
   --fill-fg: #FFFFFF;
-  transition: color 200ms ease 45ms, border-color 220ms ease, box-shadow 220ms ease, transform 150ms var(--cc-spring);
+  transition: color 180ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 150ms var(--cc-spring);
 }
 
 .cc-fill > * {
@@ -122,7 +122,7 @@ svg {
   background: var(--fill-bg);
   transform: translate(-50%, -50%) scale(0);
   transition: transform 360ms var(--cc-spring);
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
 }
 
