@@ -50,3 +50,27 @@ Bu dosya, CoryCore Web Uygulaması geliştirme sürecinde verilen tüm adım tal
 - **Adım 2:** İnteraktif İstanbul Akıllı İstasyon Haritası, QR kod ile istasyon bağlantısı, bilimsel yaş analizi (FTIR/oksit/lif) ile atık ekleme akışı ve Atık Kütüphanesi (Koleksiyon) kartları.
 - **Adım 3:** Görsel destekli AI Atık/Aşınma Asistanı, rol bazlı güvenlik öneren CoryAI Danışmanı ve Toplu Temizlik Etkinlikleri sayfası.
 - **Adım 4:** Kadın Kooperatifleri & Anlaşmalı Mağaza ekranı, CoryCoin → dijital indirim kuponu dönüşümü ve Rozet Sistemi.
+
+
+---
+
+## ADIM 1.5 — Görsel Revizyon ve Cartoony Mikro-Etkileşimler
+
+### Tarih
+14 Aralık 2026
+
+### Adım Talimatı Özeti
+Mevcut çalışan hiçbir JS fonksiyonu, state yapısı veya SPA yönlendirmesi değiştirilmeden yalnızca CSS token ve mikro-etkileşim katmanı orijinal Figma sanat diline birebir uyarlandı:
+1. **Asimetrik Kemer Köşeler (Squircle / Arch):** Ana aksiyon dış kutusu `40px 40px 16px 16px`, içteki 3 aksiyon kartı `34px 34px 14px 14px`, konuşma balonu tooltip `24px` ve belirgin gölgeli forma çekildi. İç kartlar kareye yakın kompakt orana getirildi, ikonlar kalın konturlu `48px` boyutuna yükseltildi.
+2. **Çift Eksenli Gradyan & Renk Uyumu:** Sol üst köşedeki aşırı neon yeşil patlaması giderildi. Üst bar derin turkuaz-petrol tonundan (`#1D9A94` → `#5CD6C8` → saydam) beyaza, sol sidebar ise canlı bahar yeşilinden (`#1AE86D` → `#8CF5B5` → saydam) beyaza yumuşakça eritildi. Ana aksiyon dış kutusuna `#00E5C8` → `#00E66B`, iç 3 karta ise buz turkuazından beyaza (`#D8FAF5` → `#F7FEFC`) gradyan uygulandı. Başlıklarda `Fredoka 700` ve `-0.02em` harf aralığı kullanıldı.
+3. **Cartoony Arkaplan Dolgulu Hover Animasyonları:** Yukarı zıplama (`translateY(-...)`) ve genel büyüme (`scale(1.03)`) animasyonları tamamen kaldırıldı. Yerine `cubic-bezier(0.34, 1.56, 0.64, 1)` yaylı eğriyle çalışan arkaplan dolgu (`::before`) animasyonları eklendi:
+   - İçteki 3 aksiyon kartı: Alttan dalgalı/yuvarlak sıvı gibi yükselerek koyu mürekkep siyahına (`#111827`) doluyor, ikon/yazı beyaza dönüyor, `:active` ile `scale(0.96)` göçüyor.
+   - Sol sidebar yuvarlak ikonları: Merkezden dışa doğru yeşil-turkuaz gradyanlı daire yayılıyor, ikon beyazlaşıyor ve `rotate(-8deg)` çizgi film sekmesi yapıyor.
+   - Üst sağ rozetler ve alt istatistik kartları: Soldan sağa veya merkezden yayılan renk dolgusuyla (siyah veya canlı zümrüt yeşili) yüksek kontrastlı dolum uygulandı.
+4. **Mobil Üst Bar Düzeltmesi (`390px`):** Canlı tarayıcı doğrulamasında yakalanan dar mobil ekran yatay taşma ve kaydırma sırasındaki okunabilirlik sorunu, sıkılaştırılmış rozet ölçüleri ve yumuşak üst bar arka plan gradyanıyla giderildi.
+
+### Güncellenen Dosyalar
+- `css/tokens.css`
+- `css/style.css`
+- `PROMPT_BOOK.md`
+- `ARCHITECTURE.md`

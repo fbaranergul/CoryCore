@@ -101,3 +101,15 @@ Tüm modüller `window.CoryCore` global ad alanı altında izole biçimde (IIFE)
 - **Harita & QR Akıllı İstasyon (Adım 2):** Yeni `js/stations.js` ve `js/collection.js` dosyaları `CoryCore.Router.registerTabHook('map', ...)` ve `'collection'` kancalarına bağlanarak mevcut placeholder kaplarını dinamik olarak dolduracaktır.
 - **AI Atık Analiz Asistanı & CoryAI Danışmanı (Adım 2–3):** `js/ai.js` modülü `state.aiContext` ve `getUserAccessSummary(user)` verilerini kullanarak rol bazlı (sığ su vs onaylı derin su) güvenlik önerileri üretecektir.
 - **Mağaza & Kooperatif Kuponları (Adım 4):** `js/shop.js` modülü `updateCurrentUser` üzerinden CoryCoin bakiyesini düşüp `state.coupons` dizisine dijital indirim kuponları ekleyecektir.
+
+
+---
+
+## 6. Adım 1.5 Görsel Revizyon ve Cartoony Mikro-Etkileşim Katmanı
+- **Tasarım Token'ları (`css/tokens.css`):**
+  - Çift eksenli Figma renkleri (`--cc-teal-top: #1D9A94`, `--cc-turquoise: #5CD6C8`, `--cc-green: #1AE86D`, `--cc-green-soft: #8CF5B5`, `--cc-green-fill: #00D964`, `--cc-ink: #111827`).
+  - Asimetrik köşe token'ları (`--cc-radius-arch-outer: 40px 40px 16px 16px`, `--cc-radius-arch-card: 34px 34px 14px 14px`, `--cc-radius-tooltip: 24px`).
+  - Yaylı animasyon eğrisi (`--cc-spring: cubic-bezier(0.34, 1.56, 0.64, 1)`).
+- **Mikro-Etkileşim Deseni (`css/style.css`):**
+  - Tüm kart ve butonlarda `position: relative; overflow: hidden` ile kırpılmış `::before` katmanı kullanılır; böylece buton boyutları değişmeden ve layout kayması oluşmadan sıvı yükselme (`.cc-home-action-card`), merkezden dairesel yayılma (`.cc-nav-btn`, `.cc-pill--icon-only`) veya soldan sağa dolma (`.cc-pill`, `.cc-stat-card`, `.cc-status-card__cta`, `.cc-welcome-btn`) efektleri uygulanır.
+  - Tüm etkileşimli elemanlarda tıklama anı geri bildirimi `:active { transform: scale(0.96); }` ile standardize edilmiştir.

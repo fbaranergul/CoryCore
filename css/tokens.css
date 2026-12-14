@@ -1,24 +1,24 @@
 /* ==========================================================================
-   CoryCore Design Tokens
-   Figma Referansları (Desktop 1–4) ile Birebir Uyumlu Tasarım Değişkenleri
+   CoryCore Design Tokens — Adım 1.5 (Figma Görsel Cila & Cartoony Sistem)
    ========================================================================== */
 
 :root {
-  /* Ana Marka Renkleri */
-  --cc-green: #00F56B;
-  --cc-green-vivid: #15EB6A;
-  --cc-mint: #00E5B8;
-  --cc-turquoise: #00C9B7;
-  --cc-cyan: #24DEF2;
-  --cc-teal-top: #1E9FB2;
+  /* Ana Marka Renkleri (Figma Referansı) */
+  --cc-green: #1AE86D;
+  --cc-green-vivid: #00E66B;
+  --cc-green-fill: #00D964;
+  --cc-green-soft: #8CF5B5;
+  --cc-mint: #00E5C8;
+  --cc-turquoise: #5CD6C8;
+  --cc-teal-top: #1D9A94;
 
   /* Nötr ve Yüksek Kontrast Renkler */
   --cc-white: #FFFFFF;
-  --cc-surface: #F7FBFA;
+  --cc-surface: #F7FEFC;
   --cc-surface-soft: #EEF8F5;
-  --cc-border: #E2EFEA;
+  --cc-border: #DFEFEA;
   --cc-black: #0A0D0C;
-  --cc-ink: #111816;
+  --cc-ink: #111827;
   --cc-ink-muted: #52635D;
   --cc-ink-subtle: #7A8D86;
 
@@ -38,11 +38,11 @@
   --cc-danger: #E03E4E;
   --cc-danger-bg: #FDECEF;
 
-  /* İmzalı Gradyanlar */
-  --cc-grad-action-box: linear-gradient(180deg, #00F2C8 0%, #05EE9D 48%, #0AF56F 100%);
-  --cc-grad-card-face: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 252, 245, 0.88) 100%);
+  /* İmzalı Figma Gradyanları */
+  --cc-grad-action-box: linear-gradient(180deg, #00E5C8 0%, #00E66B 100%);
+  --cc-grad-card-face: linear-gradient(180deg, #D8FAF5 0%, #F7FEFC 100%);
   --cc-grad-welcome-pill: linear-gradient(180deg, #10F070 0%, #00E666 100%);
-  --cc-grad-brand-accent: linear-gradient(135deg, #00F56B 0%, #00C9B7 100%);
+  --cc-grad-brand-accent: linear-gradient(135deg, #1AE86D 0%, #00E5C8 100%);
 
   /* Tipografi */
   --cc-font-display: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
@@ -53,23 +53,29 @@
   --cc-sidebar-width: 84px;
   --cc-mobile-nav-height: 68px;
 
-  /* Yuvarlak Köşeler */
+  /* Asimetrik / Organik Yuvarlak Köşeler */
   --cc-radius-sm: 12px;
   --cc-radius-md: 20px;
   --cc-radius-lg: 24px;
   --cc-radius-xl: 28px;
   --cc-radius-2xl: 36px;
+  --cc-radius-arch-outer: 40px 40px 16px 16px;
+  --cc-radius-arch-card: 34px 34px 14px 14px;
+  --cc-radius-tooltip: 24px;
   --cc-radius-pill: 9999px;
 
-  /* Yumuşak Gölgeler (Neon yok, temiz derinlik) */
+  /* Yumuşak Gölgeler */
   --cc-shadow-xs: 0 2px 8px rgba(10, 24, 18, 0.06);
   --cc-shadow-sm: 0 6px 18px rgba(10, 24, 18, 0.08);
-  --cc-shadow-md: 0 12px 30px rgba(10, 24, 18, 0.10);
+  --cc-shadow-md: 0 12px 30px rgba(10, 24, 18, 0.11);
+  --cc-shadow-tooltip: 0 12px 32px rgba(10, 24, 18, 0.16);
   --cc-shadow-lg: 0 20px 48px rgba(10, 24, 18, 0.14);
 
-  /* Geçişler */
+  /* Yaylı Cartoony Geçiş Eğrisi */
   --cc-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --cc-duration: 220ms;
+  --cc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cc-duration: 240ms;
+  --cc-fill-duration: 400ms;
 
   /* Katman Sırası (z-index) */
   --cc-z-bg: 0;
