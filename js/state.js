@@ -1,6 +1,6 @@
 /* ==========================================================================
    CoryCore Merkezi Durum Yönetimi (State Store) ve localStorage Kalıcılığı
-   Adım 2–4 (QR İstasyon, AI Analiz, CoryAI, Harita, Koleksiyon, Mağaza) Hazır
+   Adım 2: wasteLibrary, Akıllı İstasyonlar ve Reaktif Bakiye Güncellemesi
    ========================================================================== */
 
 (function (global) {
@@ -21,12 +21,73 @@
     VERIFIED: 'verified'
   };
 
-  /**
-   * Varsayılan başlangıç durumu ve jüri demosu için hazır kullanıcı
-   */
+  const DEFAULT_STATIONS = [
+    { id: 'st_kadikoy_04', name: 'Kadıköy Sahil #04', district: 'Kadıköy', zone: 'shallow', zoneLabel: 'Kıyı · Sığ Su' },
+    { id: 'st_karakoy_02', name: 'Karaköy İskele #02', district: 'Beyoğlu', zone: 'shallow', zoneLabel: 'Kıyı · Sığ Su' },
+    { id: 'st_besiktas_07', name: 'Beşiktaş Sahil #07', district: 'Beşiktaş', zone: 'shallow', zoneLabel: 'Kıyı · Sığ Su' },
+    { id: 'st_adalar_11', name: 'Adalar Dalış #11', district: 'Adalar', zone: 'deep', zoneLabel: 'Derin Su · Pro' },
+    { id: 'st_sariyer_15', name: 'Sarıyer Boğaz #15', district: 'Sarıyer', zone: 'deep', zoneLabel: 'Derin Su · Pro' }
+  ];
+
+  function createSeedWasteLibrary() {
+    return [
+      {
+        id: 'wst_seed_1',
+        title: 'Yosunlu PET Şişe',
+        type: 'plastic',
+        typeLabel: 'Plastik',
+        icon: 'cup-soda',
+        stationId: 'st_kadikoy_04',
+        stationName: 'Kadıköy Sahil #04',
+        metricLabel: 'FTIR / Karbonil',
+        metricPercent: 74,
+        metricDisplay: '0.74 CI',
+        estimatedYears: 26,
+        coryCoin: 326,
+        photoDataUrl: '',
+        analyzedByAI: true,
+        createdAt: '2026-12-10T10:20:00.000Z'
+      },
+      {
+        id: 'wst_seed_2',
+        title: 'Paslı Demir Parça',
+        type: 'metal',
+        typeLabel: 'Metal',
+        icon: 'wrench',
+        stationId: 'st_karakoy_02',
+        stationName: 'Karaköy İskele #02',
+        metricLabel: 'Oksit / Pas',
+        metricPercent: 68,
+        metricDisplay: '3.4 mm',
+        estimatedYears: 19,
+        coryCoin: 209,
+        photoDataUrl: '',
+        analyzedByAI: true,
+        createdAt: '2026-12-12T14:40:00.000Z'
+      },
+      {
+        id: 'wst_seed_3',
+        title: 'Eski Balık Misinası',
+        type: 'line',
+        typeLabel: 'Misina',
+        icon: 'scissors',
+        stationId: 'st_besiktas_07',
+        stationName: 'Beşiktaş Sahil #07',
+        metricLabel: 'Tuz Aşınması',
+        metricPercent: 60,
+        metricDisplay: '%60',
+        estimatedYears: 18,
+        coryCoin: 289,
+        photoDataUrl: '',
+        analyzedByAI: false,
+        createdAt: '2026-12-13T16:15:00.000Z'
+      }
+    ];
+  }
+
   function createDefaultState() {
     return {
-      version: 1,
+      version: 2,
       session: {
         isAuthenticated: false,
         currentUserId: null
@@ -45,16 +106,15 @@
           licenseSubmittedAt: new Date().toISOString(),
           coryCoin: 12345,
           stats: {
-            cleanedItems: 18,
-            totalWeightKg: 14.6,
+            cleanedItems: 3,
+            totalWeightKg: 4.8,
             badgesCount: 4
           },
           createdAt: new Date().toISOString()
         }
       ],
-      // Adım 2, 3 ve 4 modülleri için önceden tanımlı veri alanları
-      wasteCollection: [],
-      stations: [],
+      wasteLibrary: createSeedWasteLibrary(),
+      stations: DEFAULT_STATIONS,
       communityEvents: [],
       coupons: [],
       badges: [
@@ -84,12 +144,23 @@
       }
       const parsed = JSON.parse(raw);
       const defaults = createDefaultState();
+
+      // Eski wasteCollection kaydını wasteLibrary alanına geçir
+      const existingLibrary = Array.isArray(parsed.wasteLibrary)
+        ? parsed.wasteLibrary
+        : (Array.isArray(parsed.wasteCollection) && parsed.wasteCollection.length > 0
+          ? parsed.wasteCollection
+          : defaults.wasteLibrary);
+
       return {
         ...defaults,
         ...parsed,
+        version: 2,
         session: { ...defaults.session, ...(parsed.session || {}) },
         aiContext: { ...defaults.aiContext, ...(parsed.aiContext || {}) },
-        users: Array.isArray(parsed.users) && parsed.users.length > 0 ? parsed.users : defaults.users
+        users: Array.isArray(parsed.users) && parsed.users.length > 0 ? parsed.users : defaults.users,
+        stations: Array.isArray(parsed.stations) && parsed.stations.length > 0 ? parsed.stations : DEFAULT_STATIONS,
+        wasteLibrary: existingLibrary
       };
     } catch {
       return createDefaultState();
@@ -100,7 +171,7 @@
     try {
       global.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
     } catch {
-      // Depolama kotası veya gizli mod sınırlaması durumunda bellek içi çalışmaya devam et
+      // Depolama kotası aşılırsa bellek içi devam et
     }
   }
 
@@ -125,9 +196,10 @@
     return state.users.find((u) => u.id === state.session.currentUserId) || null;
   }
 
-  /**
-   * Kullanıcının güncel yetki ve güvenlik özetini döndürür.
-   */
+  function canAccessDeepWater(user = getCurrentUser()) {
+    return Boolean(user && user.role === ROLE_TYPES.PRO && user.licenseStatus === LICENSE_STATUS.VERIFIED);
+  }
+
   function getUserAccessSummary(user) {
     if (!user) return null;
 
@@ -136,18 +208,18 @@
         return {
           roleLabel: 'Profesyonel Dalgıç',
           shortBadge: 'Pro Dalgıç · Onaylı',
-          zoneLabel: 'Derin Su & Kıyı Yetkisi',
+          pillLabel: 'Pro Dalgıç · Derin Su Aktif',
+          zoneLabel: 'Derin Su & Kıyı',
           level: 'verified',
-          title: 'Profesyonel Dalgıç Yetkisi Onaylandı',
-          message: 'Dalış lisansınız doğrulandı. Hem güvenli kıyı/sığ sularda hem de sertifikalı derin su istasyonlarında tam yetkiyle işlem yapabilirsiniz.'
+          message: 'Lisans Onaylandı — Derin Su & Pro Dalgıç Yetkisi Aktif'
         };
       }
       return {
         roleLabel: 'Profesyonel Dalgıç',
         shortBadge: 'Pro Dalgıç · Onay Bekliyor',
-        zoneLabel: 'Yalnızca Kıyı / Sığ Su',
+        pillLabel: 'Kıyı / Sığ Su · Lisans Bekliyor',
+        zoneLabel: 'Kıyı / Sığ Su',
         level: 'pending',
-        title: 'Lisans Doğrulaması Bekleniyor',
         message: 'Lisans Doğrulaması Bekleniyor (En geç 3 iş günü — Şu an yalnızca kıyı/sığ su yetkisi aktif)'
       };
     }
@@ -155,10 +227,10 @@
     return {
       roleLabel: 'Amatör Toplayıcı',
       shortBadge: 'Amatör · Kıyı & Magnet',
-      zoneLabel: 'Kıyı & Sığ Su Alanları',
+      pillLabel: 'Amatör · Kıyı / Sığ Su',
+      zoneLabel: 'Kıyı / Sığ Su',
       level: 'amateur',
-      title: 'Amatör Toplayıcı Yetkisi Aktif',
-      message: 'Güvenli kıyı şeridi, iskele çevresi ve sığ su alanlarında magnet fishing ve kıyı temizliği yapabilirsiniz.'
+      message: 'Amatör Toplayıcı — Kıyı & Sığ Su Yetkisi Aktif'
     };
   }
 
@@ -186,12 +258,42 @@
     return updatedUser;
   }
 
-  function reloadFromStorage() {
-    state = loadState();
-    state.lastSyncedAt = new Date().toISOString();
-    persist(state);
-    notify();
-    return state;
+  /**
+   * Yeni atık kaydını wasteLibrary'ye ekler ve CoryCoin bakiyesini canlı günceller.
+   */
+  function addWasteItem(item) {
+    const user = getCurrentUser();
+    if (!user) return null;
+
+    const record = {
+      id: `wst_${Date.now()}`,
+      userId: user.id,
+      createdAt: new Date().toISOString(),
+      ...item
+    };
+
+    const nextUsers = state.users.map((u) => {
+      if (u.id !== user.id) return u;
+      return {
+        ...u,
+        coryCoin: (u.coryCoin || 0) + (record.coryCoin || 0),
+        stats: {
+          ...(u.stats || { cleanedItems: 0, totalWeightKg: 0, badgesCount: 1 }),
+          cleanedItems: ((u.stats && u.stats.cleanedItems) || 0) + 1
+        }
+      };
+    });
+
+    setState({
+      users: nextUsers,
+      wasteLibrary: [record, ...(state.wasteLibrary || [])],
+      aiContext: {
+        ...state.aiContext,
+        lastAnalysis: record.analyzedByAI ? record : state.aiContext.lastAnalysis
+      }
+    });
+
+    return record;
   }
 
   function subscribe(listener) {
@@ -203,12 +305,14 @@
     STORAGE_KEY,
     ROLE_TYPES,
     LICENSE_STATUS,
+    DEFAULT_STATIONS,
     getState,
     getCurrentUser,
+    canAccessDeepWater,
     getUserAccessSummary,
     setState,
     updateCurrentUser,
-    reloadFromStorage,
+    addWasteItem,
     subscribe
   };
 })(window);

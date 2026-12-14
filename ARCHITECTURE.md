@@ -113,3 +113,40 @@ Tüm modüller `window.CoryCore` global ad alanı altında izole biçimde (IIFE)
 - **Mikro-Etkileşim Deseni (`css/style.css`):**
   - Tüm kart ve butonlarda `position: relative; overflow: hidden` ile kırpılmış `::before` katmanı kullanılır; böylece buton boyutları değişmeden ve layout kayması oluşmadan sıvı yükselme (`.cc-home-action-card`), merkezden dairesel yayılma (`.cc-nav-btn`, `.cc-pill--icon-only`) veya soldan sağa dolma (`.cc-pill`, `.cc-stat-card`, `.cc-status-card__cta`, `.cc-welcome-btn`) efektleri uygulanır.
   - Tüm etkileşimli elemanlarda tıklama anı geri bildirimi `:active { transform: scale(0.96); }` ile standardize edilmiştir.
+
+
+---
+
+## 7. Adım 2 — Fareye Duyarlı Dolgu Motoru, Bilimsel Yaş/Token Formülü ve `wasteLibrary`
+
+### 7.1 `js/cursor-fill.js` (`CoryCore.CursorFill`)
+- `.cc-fill` sınıfına sahip tüm etkileşimli elemanlara `mouseenter` ve `mouseleave` dinleyicileri bağlar ve `MutationObserver` ile dinamik oluşturulan modal/kart elemanlarını otomatik kapsar.
+- Fare giriş ve çıkış anında elemanın yerel koordinatları (`--mouse-x`, `--mouse-y`) ve en uzak köşeye olan hipotenüs çapı (`--fill-size = ceil(hypot(max(x, w-x), max(y, h-y)) * 2.15)`) hesaplanarak `::before` dairesel dolgusunun köşelerde boşluk bırakmadan tam kaplaması ve çıkış noktasına doğru geri çekilmesi sağlanır.
+
+### 7.2 `js/waste.js` (`CoryCore.Waste`)
+- **4 Adımlı Akıllı İstasyon Sihirbazı:**
+  1. `triggerQRScan()` / `connectStation(stationId)`: Kullanıcının `canAccessDeepWater()` yetkisine göre İstanbul istasyonlarını filtreler (onaysız/amatör kullanıcılar derin su istasyonlarında kilitlenir).
+  2. `runAIScan()` / `selectManualType(typeId)`: Cihazdan yüklenen fotoğrafı `canvas` üzerinde sıkıştırarak (`maxDim: 360px`, `localStorage` dostu) veya 3 hazır örnek SVG görseliyle AI tarama animasyonunu çalıştırıp tür ve aşınma oranını doldurur.
+  3. `calculateScientificScore(typeId, metricPercent)`:
+     - `estimatedYears = Math.max(1, Math.min(35, Math.round((metricPercent / 100) * profile.maxYears)))`
+     - `coryCoin = Math.round((profile.baseCoin + estimatedYears * 7.5) * profile.riskMultiplier)`
+  4. `handleConfirmDeposit()`: `CoryCore.State.addWasteItem(record)` çağrısıyla `wasteLibrary` dizisine kalıcı kayıt ekler, sağ üstteki CoryCoin sayacını `requestAnimationFrame` animasyonuyla reaktif olarak yükseltir ve `renderCollectionGrid()` ile Koleksiyon (`Desktop - 3`) sekmesini anında günceller.
+
+### 7.3 Güncellenen `localStorage` Şeması (`wasteLibrary`)
+```json
+{
+  "id": "wst_1765710000000",
+  "title": "Yosunlu PET Şişe",
+  "type": "plastic",
+  "typeLabel": "Plastik",
+  "stationName": "Kadıköy Sahil #04",
+  "metricLabel": "FTIR / Karbonil İndeksi",
+  "metricPercent": 84,
+  "metricDisplay": "0.84 CI (%84)",
+  "estimatedYears": 29,
+  "coryCoin": 359,
+  "photoDataUrl": "data:image/...",
+  "analyzedByAI": true,
+  "createdAt": "2026-12-14T11:18:00.000Z"
+}
+```

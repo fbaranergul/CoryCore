@@ -74,3 +74,35 @@ Mevcut çalışan hiçbir JS fonksiyonu, state yapısı veya SPA yönlendirmesi 
 - `css/style.css`
 - `PROMPT_BOOK.md`
 - `ARCHITECTURE.md`
+
+
+---
+
+## ADIM 2 — Görsel Sadeleştirme, Dinamik Fare Dolgulu Hover + QR İstasyon, Bilimsel Aşınma Analizi ve AI Atık Tarama
+
+### Tarih
+14 Aralık 2026
+
+### Yapılan Arayüz Temizliği ve Tasarım Düzeltmeleri
+1. **Sağ Üst Bar Sadeleştirme:** Yenileme (`refresh-cw`) butonu ve kullanıcı adı rozetindeki sarı/yeşil durum noktası tamamen kaldırıldı. Sağ üstte yalnızca `[fish CoryCoin]` ve `[user kullanıcıadı]` hap rozetleri bırakıldı; bakiye değişikliklerinde `requestAnimationFrame` tabanlı canlı sayı artışı ve kısa nabız (`is-bumping`) animasyonu eklendi.
+2. **Squircle Sol Sidebar:** Sol menüdeki 5 buton tam daireden çıkarılarak Figma tasarımındaki yumuşak squircle formuna (`54px × 54px`, `border-radius: 20px`) getirildi.
+3. **Minimal & Sezgisel UI:** Ana sayfadaki uzun sarı uyarı kutusu ve 3 SaaS istatistik kartı kaldırılarak tek satırlık sade yetki hapına indirgendi. Tüm sayfalarda ve modallarda gereksiz gri alt metinler ve uzun paragraflar temizlendi.
+4. **Fareye Duyarlı (Cursor-Origin) Dinamik Dolgu (`js/cursor-fill.js`):** Sabit yönlü dolgu animasyonları kaldırıldı. Tüm `.cc-fill` buton, sidebar ve kartlarında `mouseenter` / `mouseleave` koordinatlarından `--mouse-x`, `--mouse-y` ve en uzak köşe çapı (`--fill-size`) hesaplanarak farenin girdiği noktadan yayılan ve çıktığı noktaya çekilen (`cubic-bezier(0.34, 1.4, 0.64, 1)`) cartoony dolgu efekti eklendi.
+
+### Adım 2 Fonksiyonel Modül: "Ürün ekle" (`js/waste.js`) & Canlı Koleksiyon
+1. **Adım A — İstasyon QR Bağlantısı:** Animasyonlu QR tarama kutusu ve tek tıkla **"İstasyon QR Okut"** akışı eklendi. Rol *Amatör* veya onaysız *Profesyonel Dalgıç* ise yalnızca kıyı/sığ su istasyonları (`Kadıköy Sahil #04`, `Karaköy İskele #02`, `Beşiktaş Sahil #07`) açılır; derin su istasyonları (`Adalar Dalış #11`, `Sarıyer Boğaz #15`) lisans onaylanana kadar kilitli görünür.
+2. **Adım B — Manuel Tür Seçimi & AI Görsel Tarama:** 5 büyük SketchyIcons kartı (**Plastik**, **Metal**, **Ahşap**, **Cam**, **Misina**) ve **"AI ile Tara"** (cihazdan gerçek fotoğraf yükleme + 3 hazır örnek atık kartı: *Paslı Metal*, *Yosunlu Şişe*, *Aşınmış Tahta*) eklendi. Tarama animasyonu sonrası tür ve aşınma metriği otomatik doldurulur.
+3. **Adım C — Bilimsel Su Altı Yaş Analizi & Canlı CoryCoin:**
+   - **Plastik:** `FTIR / Karbonil İndeksi` (`maxYears: 35`, `baseCoin: 30`, `riskMultiplier: 1.45`)
+   - **Metal:** `Oksit & Pas Kalınlığı` (`maxYears: 28`, `baseCoin: 25`, `riskMultiplier: 1.25`)
+   - **Ahşap:** `Su Emme & Lif Yumuşaması` (`maxYears: 18`, `baseCoin: 18`, `riskMultiplier: 0.95`)
+   - **Cam:** `Yüzey Matlaşma` (`maxYears: 32`, `baseCoin: 20`, `riskMultiplier: 1.10`)
+   - **Misina:** `Tuz Aşınması` (`maxYears: 30`, `baseCoin: 40`, `riskMultiplier: 1.65`)
+   - Formül: `estimatedYears = max(1, round((metricPercent / 100) * maxYears))` ve `coryCoin = round((baseCoin + estimatedYears * 7.5) * riskMultiplier)`.
+4. **Adım D — Onay & Canlı Senkronizasyon:** **"İstasyona Bırak & CoryCoin Kazan"** aksiyonu bakiyeyi animasyonlu artırır, atığı `localStorage` içindeki `wasteLibrary` dizisine kaydeder ve Figma `Desktop - 3` düzenindeki Koleksiyon ızgarasını canlı günceller.
+
+### Eklenen / Güncellenen Dosyalar
+- `js/cursor-fill.js` (yeni)
+- `js/waste.js` (yeni)
+- `index.html`, `css/tokens.css`, `css/style.css`, `js/icons.js`, `js/state.js`, `js/auth.js`, `js/app.js`
+- `PROMPT_BOOK.md`, `ARCHITECTURE.md`

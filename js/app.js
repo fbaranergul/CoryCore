@@ -1,6 +1,6 @@
 /* ==========================================================================
    CoryCore Ana Uygulama Başlatıcısı (App Bootstrap)
-   Görünüm Senkronizasyonu, Üst Bar Aksiyonları ve Ana Sayfa Özet Kartları
+   Reaktif Canlı Bakiye Sayacı, Minimal Ana Sayfa & Modül Orkestrasyonu
    ========================================================================== */
 
 (function (global) {
@@ -8,9 +8,9 @@
 
   const CoryCore = (global.CoryCore = global.CoryCore || {});
 
-  /**
-   * Kullanıcıya kısa bildirim (Toast) gösterir.
-   */
+  let displayedCoin = null;
+  let coinAnimFrame = null;
+
   function toast(message, type = 'info') {
     const container = document.getElementById('toast-container');
     if (!container) return;
@@ -26,13 +26,55 @@
       el.style.transform = 'translateY(8px)';
       el.style.transition = 'opacity 200ms ease, transform 200ms ease';
       setTimeout(() => el.remove(), 220);
-    }, 3400);
+    }, 3000);
   }
 
   /**
-   * Uygulamanın kimlik durumuna göre Karşılama Ekranı <-> Ana Uygulama geçişini
-   * ve üst bar / ana sayfa dinamik verilerini senkronize eder.
+   * Sağ üst CoryCoin bakiyesini canlı ve animasyonlu olarak günceller.
    */
+  function updateCoinDisplay(targetValue) {
+    const coinEl = document.getElementById('nav-coin-value');
+    const pillEl = document.getElementById('nav-coin-pill');
+    if (!coinEl) return;
+
+    const target = Number(targetValue) || 0;
+
+    if (displayedCoin === null || displayedCoin === target) {
+      displayedCoin = target;
+      coinEl.textContent = String(target);
+      return;
+    }
+
+    const start = displayedCoin;
+    const diff = target - start;
+    const duration = 520;
+    const startTime = performance.now();
+
+    if (coinAnimFrame) cancelAnimationFrame(coinAnimFrame);
+
+    if (pillEl) {
+      pillEl.classList.remove('is-bumping');
+      void pillEl.offsetWidth;
+      pillEl.classList.add('is-bumping');
+      setTimeout(() => pillEl.classList.remove('is-bumping'), 500);
+    }
+
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = Math.round(start + diff * eased);
+      coinEl.textContent = String(current);
+      if (t < 1) {
+        coinAnimFrame = requestAnimationFrame(step);
+      } else {
+        displayedCoin = target;
+        coinEl.textContent = String(target);
+      }
+    }
+
+    coinAnimFrame = requestAnimationFrame(step);
+  }
+
   function syncUI(state) {
     const user = CoryCore.State.getCurrentUser();
     const isAuth = Boolean(user);
@@ -44,113 +86,57 @@
     if (appShell) appShell.classList.toggle('is-hidden', !isAuth);
 
     if (!isAuth) {
+      displayedCoin = null;
       document.title = 'CoryCore — Hoş Geldin!';
       return;
     }
 
     const summary = CoryCore.State.getUserAccessSummary(user);
 
-    // Üst bar CoryCoin ve Kullanıcı profil rozeti
-    const coinEl = document.getElementById('nav-coin-value');
+    updateCoinDisplay(user.coryCoin);
+
     const userNameEl = document.getElementById('nav-user-name');
-    const roleDotEl = document.getElementById('nav-user-role-dot');
-
-    if (coinEl) coinEl.textContent = String(user.coryCoin);
     if (userNameEl) userNameEl.textContent = user.username;
-    if (roleDotEl) {
-      roleDotEl.className = `cc-user-role-dot cc-user-role-dot--${summary.level}`;
-      roleDotEl.title = summary.shortBadge;
+
+    // Ana Sayfa tek satırlık ultra sade yetki hapı
+    const rolePill = document.getElementById('home-role-pill');
+    const rolePillText = document.getElementById('home-role-pill-text');
+    const rolePillIcon = document.getElementById('home-role-pill-icon');
+    if (rolePill && rolePillText) {
+      rolePill.className = `cc-home-role-pill cc-home-role-pill--${summary.level} cc-fill cc-fill--ink`;
+      rolePillText.textContent = summary.pillLabel;
+      if (rolePillIcon) {
+        CoryCore.Icons.renderIcon(
+          rolePillIcon,
+          summary.level === 'pending' ? 'shield-alert' : 'shield-check'
+        );
+      }
+      CoryCore.CursorFill?.bindElement(rolePill);
     }
 
-    // Ana Sayfa yetki durumu kartı
-    renderHomeAccessCard(user, summary);
-
-    // Ana Sayfa 3'lü mini istatistik özeti
-    const statCoin = document.getElementById('home-stat-coin');
-    const statCleaned = document.getElementById('home-stat-cleaned');
-    const statZone = document.getElementById('home-stat-zone');
-    const statBadgesSub = document.getElementById('home-stat-badges-sub');
-
-    if (statCoin) statCoin.textContent = user.coryCoin.toLocaleString('tr-TR');
-    if (statCleaned) statCleaned.textContent = `${user.stats?.cleanedItems ?? 0} Atık`;
-    if (statZone) statZone.textContent = summary.zoneLabel;
-    if (statBadgesSub) {
-      statBadgesSub.textContent = `${user.stats?.badgesCount ?? 1} Rozet · ${(user.stats?.totalWeightKg ?? 0).toFixed(1)} kg`;
-    }
+    // Koleksiyon ızgarasını canlı senkronize et
+    CoryCore.Waste?.renderCollectionGrid(state);
 
     // Aktif sekmeyi koru
     CoryCore.Router.renderActiveTab(state.activeTab || 'home');
   }
 
-  function renderHomeAccessCard(user, summary) {
-    const card = document.getElementById('home-access-card');
-    if (!card) return;
-
-    const variantClass =
-      summary.level === 'pending'
-        ? 'cc-status-card--warning'
-        : summary.level === 'verified'
-          ? 'cc-status-card--success'
-          : 'cc-status-card--info';
-
-    const iconName = summary.level === 'pending' ? 'shield-alert' : 'shield-check';
-    const ctaText =
-      summary.level === 'pending'
-        ? 'Lisans / Demo Onay'
-        : 'Profil & Yetki';
-
-    card.className = `cc-status-card ${variantClass}`;
-    card.innerHTML = `
-      <div class="cc-status-card__main">
-        <span class="cc-status-card__badge-icon">
-          <span class="cc-icon cc-icon--md" data-icon="${iconName}"></span>
-        </span>
-        <div>
-          <div class="cc-status-card__title">${summary.roleLabel} · ${summary.zoneLabel}</div>
-          <p class="cc-status-card__desc">${summary.message}</p>
-        </div>
-      </div>
-      <button type="button" class="cc-status-card__cta" id="home-access-cta">${ctaText}</button>
-    `;
-
-    card.querySelector('#home-access-cta')?.addEventListener('click', () => {
-      CoryCore.Auth.openProfileModal();
-    });
-
-    CoryCore.Icons.hydrateAll(card);
-  }
-
-  /**
-   * Üst bardaki Sistemi Yenile (refresh-cw) aksiyonu
-   */
-  function handleSystemRefresh() {
-    const btn = document.getElementById('nav-refresh-btn');
-    if (btn) {
-      btn.classList.remove('is-spinning');
-      void btn.offsetWidth;
-      btn.classList.add('is-spinning');
-      setTimeout(() => btn.classList.remove('is-spinning'), 600);
-    }
-
-    CoryCore.State.reloadFromStorage();
-    CoryCore.Icons.hydrateAll();
-    toast('Sistem verileri ve CoryCoin bakiyesi yenilendi.', 'success');
-  }
-
-  /**
-   * Ana Sayfa 3 büyük aksiyon kartı + üst bar kısayolları
-   */
   function bindQuickActions() {
-    document.getElementById('nav-refresh-btn')?.addEventListener('click', handleSystemRefresh);
-
     document.getElementById('app-brand-link')?.addEventListener('click', (e) => {
       e.preventDefault();
       CoryCore.Router.navigate('home');
     });
 
+    document.getElementById('nav-coin-pill')?.addEventListener('click', () => {
+      CoryCore.Router.navigate('shop');
+    });
+
+    document.getElementById('home-role-pill')?.addEventListener('click', () => {
+      CoryCore.Auth.openProfileModal();
+    });
+
     document.getElementById('action-add-waste')?.addEventListener('click', () => {
-      CoryCore.Router.navigate('collection');
-      toast('QR İstasyon & FTIR/AI Atık Ekleme modülü Adım 2’de aktif olacak.', 'info');
+      CoryCore.Waste.openModal();
     });
 
     document.getElementById('action-find-station')?.addEventListener('click', () => {
@@ -165,8 +151,10 @@
   function bootstrap() {
     CoryCore.toast = toast;
     CoryCore.Icons.hydrateAll();
+    CoryCore.CursorFill.init();
     CoryCore.Auth.init();
     CoryCore.Router.init();
+    CoryCore.Waste.init();
     bindQuickActions();
 
     CoryCore.State.subscribe(syncUI);

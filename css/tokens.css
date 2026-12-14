@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CoryCore Design Tokens — Adım 1.5 (Figma Görsel Cila & Cartoony Sistem)
+   CoryCore Design Tokens — Adım 2 (Minimal Figma Dili & Cursor-Origin Dolgu)
    ========================================================================== */
 
 :root {
@@ -20,9 +20,8 @@
   --cc-black: #0A0D0C;
   --cc-ink: #111827;
   --cc-ink-muted: #52635D;
-  --cc-ink-subtle: #7A8D86;
 
-  /* Durum Renkleri (Rol, Lisans & Güvenlik) */
+  /* Durum Renkleri */
   --cc-warning-bg: #FFF7E0;
   --cc-warning-border: #F5C85B;
   --cc-warning-ink: #8A5800;
@@ -53,14 +52,16 @@
   --cc-sidebar-width: 84px;
   --cc-mobile-nav-height: 68px;
 
-  /* Asimetrik / Organik Yuvarlak Köşeler */
+  /* Asimetrik / Squircle Köşeler */
   --cc-radius-sm: 12px;
   --cc-radius-md: 20px;
   --cc-radius-lg: 24px;
   --cc-radius-xl: 28px;
   --cc-radius-2xl: 36px;
+  --cc-radius-squircle: 20px;
   --cc-radius-arch-outer: 40px 40px 16px 16px;
   --cc-radius-arch-card: 34px 34px 14px 14px;
+  --cc-radius-modal: 32px 32px 14px 14px;
   --cc-radius-tooltip: 24px;
   --cc-radius-pill: 9999px;
 
@@ -69,20 +70,18 @@
   --cc-shadow-sm: 0 6px 18px rgba(10, 24, 18, 0.08);
   --cc-shadow-md: 0 12px 30px rgba(10, 24, 18, 0.11);
   --cc-shadow-tooltip: 0 12px 32px rgba(10, 24, 18, 0.16);
-  --cc-shadow-lg: 0 20px 48px rgba(10, 24, 18, 0.14);
+  --cc-shadow-lg: 0 20px 48px rgba(10, 24, 18, 0.16);
 
   /* Yaylı Cartoony Geçiş Eğrisi */
   --cc-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --cc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --cc-duration: 240ms;
-  --cc-fill-duration: 400ms;
+  --cc-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --cc-fill-duration: 440ms;
 
-  /* Katman Sırası (z-index) */
+  /* Katman Sırası */
   --cc-z-bg: 0;
   --cc-z-main: 10;
   --cc-z-sidebar: 30;
   --cc-z-navbar: 40;
-  --cc-z-popover: 60;
   --cc-z-modal: 80;
   --cc-z-toast: 100;
 }
