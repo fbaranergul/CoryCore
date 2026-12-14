@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CoryCore — Akıllı istasyonlar, bilimsel yaş analizi ve yerel kalkınma modeliyle su altı ve kıyı temizliği platformu." />
+  <title>CoryCore — Hoş Geldin!</title>
+
+  <!-- Google Fonts: Fredoka (yuvarlak hatlı başlık) + Plus Jakarta Sans (okunaklı gövde) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tasarım Sistemi ve Ana Stiller -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       EKRAN 1: KARŞILAMA, GİRİŞ VE KAYIT EKRANI (Figma Desktop - 2 Referansı)
+       ====================================================================== -->
+  <div id="view-welcome" class="cc-welcome-view">
+    <div class="cc-welcome-bg" aria-hidden="true"></div>
+
+    <!-- Üst Bar (72px) -->
+    <header class="cc-navbar">
+      <a href="#home" class="cc-navbar__brand" aria-label="CoryCore Ana Sayfa">
+        <img src="assets/logo.svg" alt="CoryCore Logosu" class="cc-navbar__logo" />
+        <span class="cc-navbar__title">CoryCore</span>
+      </a>
+
+      <div class="cc-navbar__actions">
+        <button type="button" class="cc-pill cc-pill--white" data-open-auth="login">Giriş yap</button>
+        <button type="button" class="cc-pill cc-pill--black" data-open-auth="register">Kayıt ol</button>
+      </div>
+    </header>
+
+    <!-- İki Sütunlu Karşılama Sahnesi -->
+    <main class="cc-welcome-stage">
+      <div class="cc-welcome-hero-left">
+        <img src="assets/logo.svg" alt="CoryCore Büyük Logo" class="cc-welcome-logo-big" />
+      </div>
+
+      <div class="cc-welcome-hero-right">
+        <h1 class="cc-welcome-heading">CoryCore'a hoş geldin!</h1>
+
+        <div class="cc-welcome-action-box">
+          <button type="button" class="cc-welcome-btn cc-welcome-btn--white" data-open-auth="login">
+            <span class="cc-icon cc-icon--lg" data-icon="user-plus"></span>
+            <span>Giriş Yap</span>
+          </button>
+          <button type="button" class="cc-welcome-btn cc-welcome-btn--black" data-open-auth="register">
+            <span class="cc-icon cc-icon--lg" data-icon="log-in"></span>
+            <span>Kayıt Ol</span>
+          </button>
+        </div>
+
+        <div class="cc-demo-strip">
+          <button type="button" class="cc-demo-btn" data-quick-demo>
+            <span class="cc-icon cc-icon--sm" data-icon="sparkles"></span>
+            <span>Hızlı Demo Girişi</span>
+          </button>
+          <p class="cc-welcome-tagline">
+            Kıyı ve su altı temizliğini akıllı istasyonlar, bilimsel yaş analizi ve yerel kooperatif ödülleriyle buluşturuyoruz.
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       EKRAN 2: ANA UYGULAMA İSKELETİ (Figma Desktop - 1, 3, 4 Referansı)
+       ====================================================================== -->
+  <div id="view-app" class="cc-app-shell is-hidden">
+    <!-- L-Şekilli Parlak Yeşil -> Turkuaz Yumuşak Gradyan Çerçeve -->
+    <div class="cc-app-frame-bg" aria-hidden="true"></div>
+
+    <!-- Üst Bar (72px Sabit Yükseklik, Eşit Boşluklu ve Tam Dikey Ortalı) -->
+    <header class="cc-navbar">
+      <a href="#home" id="app-brand-link" class="cc-navbar__brand" aria-label="CoryCore Ana Sayfa">
+        <img src="assets/logo.svg" alt="CoryCore Logosu" class="cc-navbar__logo" />
+        <span class="cc-navbar__title">CoryCore</span>
+      </a>
+
+      <div class="cc-navbar__actions">
+        <!-- CoryCoin Hap Rozeti -->
+        <div class="cc-pill cc-pill--white cc-pill--coin" title="Mevcut CoryCoin Bakiyeniz">
+          <span class="cc-icon cc-icon--md" data-icon="fish"></span>
+          <span id="nav-coin-value" class="cc-coin-value">12345</span>
+        </div>
+
+        <!-- Sistemi Yenile İkonu -->
+        <button
+          type="button"
+          id="nav-refresh-btn"
+          class="cc-pill cc-pill--white cc-pill--icon-only"
+          title="Sistemi Yenile"
+          aria-label="Sistemi Yenile"
+        >
+          <span class="cc-icon cc-icon--sm" data-icon="refresh-cw"></span>
+        </button>
+
+        <!-- Kullanıcı Profil Hap Rozeti -->
+        <button
+          type="button"
+          id="nav-profile-btn"
+          class="cc-pill cc-pill--white cc-pill--user"
+          title="Profil ve Lisans Durumu"
+          aria-label="Kullanıcı Profilini Aç"
+        >
+          <span class="cc-user-avatar">
+            <span class="cc-icon cc-icon--xs" data-icon="user"></span>
+          </span>
+          <span id="nav-user-name" class="cc-user-name">kullanıcıadı</span>
+          <span id="nav-user-role-dot" class="cc-user-role-dot cc-user-role-dot--pending" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sol Sidebar (84px Genişlik — Mobilde Alt Menüye Dönüşür) -->
+    <nav class="cc-sidebar" aria-label="Ana Menü">
+      <div class="cc-nav-item is-active" data-nav-item="home">
+        <button type="button" class="cc-nav-btn is-active" data-nav-target="home" aria-label="Ana Sayfa">
+          <span class="cc-icon cc-icon--lg" data-icon="house"></span>
+        </button>
+        <span class="cc-nav-tooltip" role="tooltip">Ana Sayfa</span>
+        <span class="cc-nav-mobile-label">Ana Sayfa</span>
+      </div>
+
+      <div class="cc-nav-item" data-nav-item="map">
+        <button type="button" class="cc-nav-btn" data-nav-target="map" aria-label="Haritalar">
+          <span class="cc-icon cc-icon--lg" data-icon="map"></span>
+        </button>
+        <span class="cc-nav-tooltip" role="tooltip">Haritalar</span>
+        <span class="cc-nav-mobile-label">Haritalar</span>
+      </div>
+
+      <div class="cc-nav-item" data-nav-item="community">
+        <button type="button" class="cc-nav-btn" data-nav-target="community" aria-label="Etkinlikler">
+          <span class="cc-icon cc-icon--lg" data-icon="message-circle"></span>
+        </button>
+        <span class="cc-nav-tooltip" role="tooltip">Etkinlikler</span>
+        <span class="cc-nav-mobile-label">Etkinlikler</span>
+      </div>
+
+      <div class="cc-nav-item" data-nav-item="collection">
+        <button type="button" class="cc-nav-btn" data-nav-target="collection" aria-label="Koleksiyon">
+          <span class="cc-icon cc-icon--lg" data-icon="library"></span>
+        </button>
+        <span class="cc-nav-tooltip" role="tooltip">Koleksiyon</span>
+        <span class="cc-nav-mobile-label">Koleksiyon</span>
+      </div>
+
+      <div class="cc-nav-item" data-nav-item="shop">
+        <button type="button" class="cc-nav-btn" data-nav-target="shop" aria-label="Mağaza">
+          <span class="cc-icon cc-icon--lg" data-icon="shopping-cart"></span>
+        </button>
+        <span class="cc-nav-tooltip" role="tooltip">Mağaza</span>
+        <span class="cc-nav-mobile-label">Mağaza</span>
+      </div>
+    </nav>
+
+    <!-- Ana İçerik Alanı (SPA Sekmeleri) -->
+    <main class="cc-main">
+
+      <!-- SEKME 1: ANA SAYFA (Desktop - 1 Referansı) -->
+      <section class="cc-page" data-page="home" aria-labelledby="home-heading">
+        <h1 id="home-heading" class="cc-page__title">Ne yapmak istersin?</h1>
+
+        <!-- Yeşil-Turkuaz Yuvarlak Konteyner İçinde 3 Eşit Kart Buton -->
+        <div class="cc-home-actions-container">
+          <button type="button" id="action-add-waste" class="cc-home-action-card">
+            <span class="cc-icon cc-icon--hero cc-home-action-card__icon" data-icon="plus"></span>
+            <span class="cc-home-action-card__label">Ürün ekle</span>
+          </button>
+
+          <button type="button" id="action-find-station" class="cc-home-action-card">
+            <span class="cc-icon cc-icon--hero cc-home-action-card__icon" data-icon="compass"></span>
+            <span class="cc-home-action-card__label">İstasyon Bul</span>
+          </button>
+
+          <button type="button" id="action-spend-coin" class="cc-home-action-card">
+            <span class="cc-icon cc-icon--hero cc-home-action-card__icon" data-icon="fish"></span>
+            <span class="cc-home-action-card__label">CoryCoin Harca</span>
+          </button>
+        </div>
+
+        <!-- Alt Özet: Yetki Durumu & Mini İstatistikler -->
+        <div class="cc-home-overview">
+          <div id="home-access-card" class="cc-status-card cc-status-card--warning" aria-live="polite"></div>
+
+          <div class="cc-stats-grid">
+            <article class="cc-stat-card">
+              <div class="cc-stat-card__label">
+                <span class="cc-icon cc-icon--xs" data-icon="fish"></span>
+                <span>Toplam CoryCoin</span>
+              </div>
+              <div id="home-stat-coin" class="cc-stat-card__value">12.345</div>
+              <div class="cc-stat-card__sub">Kooperatif kuponlarında geçerli</div>
+            </article>
+
+            <article class="cc-stat-card">
+              <div class="cc-stat-card__label">
+                <span class="cc-icon cc-icon--xs" data-icon="award"></span>
+                <span>Temizlenen Atık</span>
+              </div>
+              <div id="home-stat-cleaned" class="cc-stat-card__value">18 Atık</div>
+              <div id="home-stat-badges-sub" class="cc-stat-card__sub">4 Rozet · 14.6 kg</div>
+            </article>
+
+            <article class="cc-stat-card">
+              <div class="cc-stat-card__label">
+                <span class="cc-icon cc-icon--xs" data-icon="waves"></span>
+                <span>Aktif Yetki Bölgesi</span>
+              </div>
+              <div id="home-stat-zone" class="cc-stat-card__value" style="font-size:1.12rem;">Yalnızca Kıyı / Sığ Su</div>
+              <div class="cc-stat-card__sub">Rol bazlı güvenlik koruması</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKME 2: HARİTALAR (Adım 2 Yer Tutucu — Desktop - 4 Referansı) -->
+      <section class="cc-page is-hidden" data-page="map" aria-labelledby="map-heading">
+        <h1 id="map-heading" class="cc-page__title">En Yakın İstasyonlar</h1>
+        <div class="cc-placeholder-box cc-placeholder-box--map">
+          <span class="cc-placeholder-badge">Adım 2’de Aktif Olacak</span>
+          <img src="assets/map-pin.svg" alt="CoryCore İstasyon Harita Pini" class="cc-placeholder-pin" />
+          <h2 class="cc-placeholder-title">İstanbul Akıllı İstasyon Haritası</h2>
+          <p class="cc-placeholder-desc">
+            Kadıköy, Karaköy, Beşiktaş, Sarıyer ve Adalar hattındaki akıllı CoryCore toplama istasyonları, doluluk oranları, rol bazlı derinlik/kıyı erişim filtreleri ve QR bağlantı akışı bu alanda yer alacaktır.
+          </p>
+          <div class="cc-placeholder-chips">
+            <span class="cc-chip">Canlı İstasyon Pinleri</span>
+            <span class="cc-chip">QR ile İstasyon Bağlantısı</span>
+            <span class="cc-chip">Kıyı / Derin Su Filtresi</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKME 3: ETKİNLİKLER & TOPLULUK (Adım 3 Yer Tutucu) -->
+      <section class="cc-page is-hidden" data-page="community" aria-labelledby="community-heading">
+        <h1 id="community-heading" class="cc-page__title">Etkinlikler &amp; Topluluk</h1>
+        <div class="cc-placeholder-box">
+          <span class="cc-placeholder-badge">Adım 3’te Aktif Olacak</span>
+          <span class="cc-icon cc-icon--xl" data-icon="message-circle"></span>
+          <h2 class="cc-placeholder-title">Toplu Temizlik Etkinlikleri &amp; CoryAI Güvenlik Danışmanı</h2>
+          <p class="cc-placeholder-desc">
+            Gönüllü kıyı temizliği buluşmaları, sertifikalı dalış ekipleri ve rolünüze göre dalış derinliği, akıntı ve ekipman önerileri sunan CoryAI danışmanı burada konumlanacaktır.
+          </p>
+          <div class="cc-placeholder-chips">
+            <span class="cc-chip">Toplu Temizlik Takvimi</span>
+            <span class="cc-chip">CoryAI Güvenlik Danışmanı</span>
+            <span class="cc-chip">Gönüllü Liderlik Tablosu</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKME 4: KOLEKSİYON / ATIK KÜTÜPHANESİ (Adım 2 Yer Tutucu — Desktop - 3 Referansı) -->
+      <section class="cc-page is-hidden" data-page="collection" aria-labelledby="collection-heading">
+        <h1 id="collection-heading" class="cc-page__title">Koleksiyon</h1>
+        <div class="cc-placeholder-box">
+          <span class="cc-placeholder-badge">Adım 2’de Aktif Olacak</span>
+          <h2 class="cc-placeholder-title">Atık Kütüphanesi &amp; Bilimsel Yaş Analizi</h2>
+          <p class="cc-placeholder-desc">
+            İstasyonların FTIR &amp; karbonil indeksi (plastik), oksit/pas kalınlığı (metal) ve lif yumuşama (ahşap) analizleriyle hesapladığı atık yaşı, AI görsel aşınma asistanı ve kişisel atık kartlarınız burada arşivlenecektir.
+          </p>
+
+          <div class="cc-collection-preview-row" aria-hidden="true">
+            <div class="cc-preview-slot">
+              <div class="cc-preview-slot__top">
+                <span class="cc-icon cc-icon--lg" data-icon="plus"></span>
+              </div>
+              <div class="cc-preview-slot__bar cc-preview-slot__bar--add">Ürün ekle</div>
+            </div>
+            <div class="cc-preview-slot">
+              <div class="cc-preview-slot__top">PET · 14 Yıl</div>
+              <div class="cc-preview-slot__bar">FTIR · 140</div>
+            </div>
+            <div class="cc-preview-slot">
+              <div class="cc-preview-slot__top">Metal · 9 Yıl</div>
+              <div class="cc-preview-slot__bar">Oksit · 95</div>
+            </div>
+            <div class="cc-preview-slot">
+              <div class="cc-preview-slot__top">Misina · 6 Yıl</div>
+              <div class="cc-preview-slot__bar">AI · 70</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKME 5: MAĞAZA & KOOPERATİFLER (Adım 4 Yer Tutucu) -->
+      <section class="cc-page is-hidden" data-page="shop" aria-labelledby="shop-heading">
+        <h1 id="shop-heading" class="cc-page__title">Mağaza &amp; Kooperatifler</h1>
+        <div class="cc-placeholder-box">
+          <span class="cc-placeholder-badge">Adım 4’te Aktif Olacak</span>
+          <span class="cc-icon cc-icon--xl" data-icon="shopping-cart"></span>
+          <h2 class="cc-placeholder-title">Kadın Kooperatifleri &amp; Dijital İndirim Kuponları</h2>
+          <p class="cc-placeholder-desc">
+            Su altı ve kıyı temizliğinden kazandığınız CoryCoin’leri yerel kadın kooperatifleri ve çevre dostu anlaşmalı işletmelerde geçerli dijital indirim kuponlarına dönüştürebileceğiniz mağaza burada yer alacaktır.
+          </p>
+          <div class="cc-placeholder-chips">
+            <span class="cc-chip">Kadın Kooperatifi Ürünleri</span>
+            <span class="cc-chip">Anında Dijital Kupon</span>
+            <span class="cc-chip">Sosyal Etki Raporu</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: GİRİŞ YAP / KAYIT OL (Çift Rol & Dalış Lisansı Yükleme)
+       ====================================================================== -->
+  <div id="auth-modal-backdrop" class="cc-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="cc-modal">
+      <div class="cc-modal__header">
+        <h2 id="auth-modal-title" class="cc-modal__title">CoryCore’a Giriş Yap</h2>
+        <button type="button" id="auth-modal-close" class="cc-modal__close" aria-label="Pencereyi Kapat">
+          <span class="cc-icon cc-icon--sm" data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="cc-auth-tabs" role="tablist">
+        <button type="button" id="tab-btn-login" class="cc-auth-tab is-active" role="tab">Giriş Yap</button>
+        <button type="button" id="tab-btn-register" class="cc-auth-tab" role="tab">Kayıt Ol</button>
+      </div>
+
+      <div id="auth-error" class="cc-form-error is-hidden" role="alert"></div>
+
+      <!-- GİRİŞ FORMU -->
+      <form id="form-login" class="cc-form" novalidate>
+        <div class="cc-field">
+          <label for="login-identifier" class="cc-label">Kullanıcı Adı veya E-posta</label>
+          <input id="login-identifier" type="text" class="cc-input" placeholder="deniz_dalgic veya demo@corycore.org" autocomplete="username" required />
+        </div>
+
+        <div class="cc-field">
+          <label for="login-password" class="cc-label">Şifre</label>
+          <input id="login-password" type="password" class="cc-input" placeholder="••••••" autocomplete="current-password" required />
+        </div>
+
+        <button type="submit" class="cc-submit-btn">
+          <span class="cc-icon cc-icon--sm" data-icon="user-plus"></span>
+          <span>Giriş Yap</span>
+        </button>
+
+        <button type="button" class="cc-submit-btn cc-submit-btn--green" data-quick-demo>
+          <span class="cc-icon cc-icon--sm" data-icon="sparkles"></span>
+          <span>Tek Tıkla Hızlı Demo Girişi</span>
+        </button>
+      </form>
+
+      <!-- KAYIT FORMU -->
+      <form id="form-register" class="cc-form is-hidden" novalidate>
+        <div class="cc-field">
+          <label for="register-username" class="cc-label">Kullanıcı Adı</label>
+          <input id="register-username" type="text" class="cc-input" placeholder="ör. ege_temizlik" autocomplete="username" required />
+        </div>
+
+        <div class="cc-field">
+          <label for="register-email" class="cc-label">E-posta</label>
+          <input id="register-email" type="email" class="cc-input" placeholder="ornek@eposta.com" autocomplete="email" required />
+        </div>
+
+        <div class="cc-field">
+          <label for="register-password" class="cc-label">Şifre</label>
+          <input id="register-password" type="password" class="cc-input" placeholder="En az 4 karakter" autocomplete="new-password" required />
+        </div>
+
+        <!-- Rol Seçimi -->
+        <div class="cc-field">
+          <span class="cc-label">Rolünüzü Seçin</span>
+          <div class="cc-role-grid">
+            <label class="cc-role-option">
+              <input type="radio" name="register-role" value="amateur" checked />
+              <span class="cc-role-card">
+                <span class="cc-role-card__title">
+                  <span class="cc-icon cc-icon--sm" data-icon="waves"></span>
+                  <span>Amatör Toplayıcı</span>
+                </span>
+                <span class="cc-role-card__desc">Kıyı &amp; Magnet Fishing gönüllüsü. Sığ su alanlarında anında aktif.</span>
+              </span>
+            </label>
+
+            <label class="cc-role-option">
+              <input type="radio" name="register-role" value="pro" />
+              <span class="cc-role-card">
+                <span class="cc-role-card__title">
+                  <span class="cc-icon cc-icon--sm" data-icon="anchor"></span>
+                  <span>Profesyonel Dalgıç</span>
+                </span>
+                <span class="cc-role-card__desc">Sertifikalı su altı dalışı. Lisans onayı gerektirir.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Profesyonel Dalgıç Seçilince Açılan Lisans Belge Yükleme Alanı -->
+        <div id="register-license-section" class="cc-license-box is-hidden">
+          <p class="cc-license-box__notice">
+            <strong>Güvenlik Kuralı:</strong> Geçerli dalış lisansınız (TSSF / CMAS / PADI / SSI) en geç <strong>3 iş günü</strong> içinde doğrulanana kadar yalnızca güvenli kıyı ve sığ su alanlarında işlem yapabilirsiniz.
+          </p>
+          <label for="register-license-file" class="cc-upload-label">
+            <span class="cc-icon cc-icon--sm" data-icon="upload"></span>
+            <span>Dalış Lisansı Belgesi Yükle (PDF / JPG / PNG)</span>
+          </label>
+          <input id="register-license-file" type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" />
+          <div id="license-file-status" class="cc-upload-file-info" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" class="cc-submit-btn">
+          <span class="cc-icon cc-icon--sm" data-icon="log-in"></span>
+          <span>Kayıt Ol ve Başla</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: KULLANICI PROFİLİ & JÜRİ DEMOSU LİSANS ONAY ANAHTARI
+       ====================================================================== -->
+  <div id="profile-modal-backdrop" class="cc-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="cc-modal">
+      <div class="cc-modal__header">
+        <h2 id="profile-modal-title" class="cc-modal__title">Profil ve Yetki Durumu</h2>
+        <button type="button" id="profile-modal-close" class="cc-modal__close" aria-label="Profili Kapat">
+          <span class="cc-icon cc-icon--sm" data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="cc-profile-summary">
+        <span class="cc-profile-avatar-lg">
+          <span class="cc-icon cc-icon--lg" data-icon="user"></span>
+        </span>
+        <div class="cc-profile-meta">
+          <h3 id="profile-username">kullanıcıadı</h3>
+          <p id="profile-email">demo@corycore.org</p>
+          <span id="profile-role-badge" class="cc-role-badge">Pro Dalgıç · Onay Bekliyor</span>
+        </div>
+      </div>
+
+      <!-- Dinamik Lisans / Yetki Uyarı Kutusu -->
+      <div id="profile-license-banner" class="cc-license-banner cc-license-banner--pending"></div>
+
+      <!-- Jüri Demosu: Tek Tıkla Lisansı Onayla Anahtarı -->
+      <div id="demo-approve-row" class="cc-demo-toggle-row">
+        <div class="cc-demo-toggle-info">
+          <strong>Demo: Lisansı Onayla</strong>
+          <span>Jüri sunumu için dalış lisansını anında doğrula</span>
+        </div>
+        <label class="cc-switch" aria-label="Demo: Lisansı Onayla">
+          <input type="checkbox" id="demo-approve-toggle" />
+          <span class="cc-switch__slider"></span>
+        </label>
+      </div>
+
+      <div class="cc-profile-actions">
+        <button type="button" id="btn-switch-demo-role" class="cc-btn-outline">
+          Demo: Amatör Toplayıcı Rolüne Geç
+        </button>
+        <button type="button" id="btn-logout" class="cc-btn-outline cc-btn-danger-outline">
+          <span class="cc-icon cc-icon--sm" data-icon="log-out"></span>
+          <span>Çıkış Yap</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirim Alanı -->
+  <div id="toast-container" class="cc-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modüler Vanilla JS Dosyaları (file:// ve HTTP uyumlu sıralı yükleme) -->
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/router.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
