@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌊 CoryCore
+# 🌊 CoryCore https://fbaranergul.github.io/CoryCore/#home
 ### *Her temiz damla, daha iyi bir gelecek*
 
 [![HTML5](https://img.shields.io/badge/HTML5-Zero_Build-0B4F5C?style=for-the-badge&logo=html5&logoColor=white)](#kurulumsuz-calistirma)
