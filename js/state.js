@@ -430,13 +430,15 @@
           ? parsed.wasteCollection
           : defaults.wasteLibrary);
 
-      // Örnek kayıtları daima birebir tutarlı yerel fotoğraflarla güncelle
-      const existingLibrary = rawLibrary.map((w) => {
-        if (SEED_WASTE_PHOTOS[w.id]) {
-          return { ...w, photoDataUrl: SEED_WASTE_PHOTOS[w.id] };
-        }
-        return w;
-      });
+      // Eski 2D SVG (data:image/svg+xml) test kayıtlarını temizle, gerçek fotoğrafları koru
+      const existingLibrary = rawLibrary
+        .filter((w) => !(typeof w.photoDataUrl === 'string' && w.photoDataUrl.startsWith('data:image/svg+xml')))
+        .map((w) => {
+          if (SEED_WASTE_PHOTOS[w.id]) {
+            return { ...w, photoDataUrl: SEED_WASTE_PHOTOS[w.id] };
+          }
+          return w;
+        });
 
       // Koordinatsız eski istasyon listesini güncel koordinatlı İstanbul ağıyla yükselt
       const hasCoords = Array.isArray(parsed.stations) && parsed.stations.length >= 6 && typeof parsed.stations[0]?.lat === 'number';
